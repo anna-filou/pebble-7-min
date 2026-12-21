@@ -1,0 +1,298 @@
+## Project Overview
+
+A 7-minute workout app for Pebble watches: a circuit of exercises with a
+moving figure, the exercise name in large type, and a circle that empties as
+the time runs out. Two built-in workouts (Classic, and Advanced with two
+dumbbells), and custom workouts written on the phone's settings page.
+
+**Status: design.** There is no code yet. The mockups are in
+`design/mockups/`; the owner picks a layout before coding starts.
+Inspired by 7-Minute+ by Ycleptic Studios (credit it in the README and the
+store listing). The figures are our own drawings; don't copy its artwork.
+
+## Read first
+
+- `notes/preferences.md` - how the owner wants Pebble apps to look, how the
+  code should be written, and how to work with them. Follow it.
+
+## Design rules for this app
+
+- Contrast first: black figures and text on white. Colour only says work or
+  rest, always with a black outline, so nothing depends on the colour alone.
+- Exercise names are the largest text that fits (Gothic 28 Bold on emery).
+- No dark reds: on a real Pebble screen they are hard to see (the owner's
+  rule from Carbon Ion). Colours come from the Pebble 64-colour palette.
+
+## Workouts
+
+- Classic: 12 exercises, 30 s each, 10 s rest.
+- Advanced (Chris Jordan, New York Times, 2014), in order: reverse lunge,
+  elbow to instep with rotation (30 s); lateral pillar bridge, left (30);
+  push-up to row to burpee (60); lateral pillar bridge, right (30);
+  single-leg Romanian deadlift to curl to press, left (30); plank with arm
+  lift (30); the deadlift, right (30); lateral lunge to overhead triceps
+  extension (60); bent-over row (60). The order and the 30 s for the deadlift
+  are not confirmed: the article can't be opened from a cloud session, and
+  the search results behind this list disagree or leave them out.
+
+## Supported Platforms
+
+Planned: basalt (Pebble Time), chalk (Pebble Time
+Round), diorite (Pebble 2), emery (Pebble Time 2, 200x228), flint (Pebble 2
+Duo) and gabbro (Pebble Round 2). See `targetPlatforms` in package.json.
+aplite (Pebble classic) is left out for now. The owner tests on emery only.
+
+## Commands
+
+```bash
+# Build the app for all platforms
+pebble build
+
+# Clean build artifacts
+pebble clean
+
+# Install the app on specific emulator
+pebble install --emulator basalt
+
+# Screenshot the running emulator
+pebble screenshot --scale 6 --no-open screenshot.png
+```
+
+If you need more information on the `pebble` command or a sub-command, append `--help`.
+
+## Verify your work
+
+After every change, build, install, look at the result and read the logs. Do not stop at a successful build.
+
+```bash
+pebble build
+pebble install --emulator emery --logs   # streams APP_LOG output; Ctrl-C once the app is up
+pebble screenshot --scale 6 --no-open screenshot.png   # then view screenshot.png
+pebble emu-button click select                          # drive the app
+pebble screenshot --scale 6 --no-open screenshot.png   # check the new state
+```
+
+`pebble logs --emulator emery` streams until Ctrl-C, so run it in a second terminal or in the background while you interact with the app, and stop it before moving on.
+
+Only keep a connection open (`pebble logs`, `--logs`) while you actually need its output. On a physical watch (`--phone` / `--cloudpebble`), an open log stream keeps Bluetooth active and drains the battery of the watch and phone. Leave out `--logs` when you only need to install, and stop any log stream as soon as you have what you need.
+
+Repeat with `--emulator <platform>` for each platform in `targetPlatforms` in package.json. Round displays (chalk, gabbro) and the smaller basalt/diorite/flint screens need their own check. The owner only has a Pebble Time 2, so the other platforms are only ever tested in the emulator.
+
+### Headless Environments
+
+If you're running in an environment without a window server (e.g., headless Linux, Docker, CI), you must add `--vnc` to **all commands that interact with the emulator**. This includes app installs, screenshots, button presses, and any `emu-*` commands:
+
+```bash
+pebble install --emulator basalt --vnc
+pebble screenshot --vnc --scale 6 --no-open screenshot.png
+pebble emu-button --emulator basalt --vnc click select
+```
+
+The `--vnc` flag enables a VNC-based display backend that doesn't require X11.
+
+## Project Structure
+
+```
+notes/preferences.md - The owner's preferences, the same in every PET Projects app
+design/mockups/      - Mockups of the screens, the figures and the settings page
+tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
+```
+
+## Lessons from all PET Projects apps
+
+This section is the same in every PET Projects Pebble repo (3 Tasks, Dial
+Timer, Notes++, this one). When you learn something that applies to every app, add it
+here and copy the section to the other repos.
+
+### Releasing
+
+- Give every build you send to the owner a new `version` in package.json
+  (and package-lock.json). The Pebble app keeps an installed app whose
+  version hasn't changed, so the owner goes on testing the old build.
+
+### App names
+
+- An app installed from the Pebble store shows the store listing's "App
+  name" in the watch's launcher, not `displayName` from package.json. The
+  Pebble app builds the watch's entry for the app from the store's locker
+  (`appName = title` in libpebble3 `database/entity/LockerEntry.kt`, in
+  github.com/coredevices/mobileapp). `displayName` is used only for a
+  sideloaded .pbw (the emulator, `pebble install --phone`, a .pbw opened on
+  the phone), so the emulator never shows the store name.
+- So the two names are not independent: make the store App name the name
+  you want on the watch (short, as `displayName`), and put search words in
+  the short description and description. Notes++ was first listed as
+  "Notes++: Dictated Notes & Reminders", and the launcher showed all of it.
+
+### Permissions (Pebble app on the phone)
+
+- SDK 4.44 builds every app with `manifestVersion` 2, so the Pebble app
+  checks permissions. Declare each one the app uses in `usesPermissions` in
+  the `pebble` block of package.json, with a `reason` (a short sentence
+  about what the app does with it). Then the Pebble app asks when the app is
+  installed. An undeclared permission is only asked about when the app
+  first uses it, and that first use fails, often silently: Notes++ lost its
+  first timeline pin this way while the watch said "Reminder set".
+- Check the built app with `unzip -p build/*.pbw appinfo.json`.
+- The rules are in the SDK docs' plugins guide:
+  https://developer.repebble.com/guides/plugins/preview.md, "Permissions".
+  `Pebble.permissions.query(name)` (a Promise of "granted", "denied" or
+  "prompt") tells the phone side where it stands.
+- The Pebble app's source is public: github.com/coredevices/mobileapp
+  (permissions in `libpebble3/.../permissions/`).
+
+### Timeline
+
+- There is no timeline web API any more. The phone side adds pins with
+  `Pebble.insertTimelinePin(pin)` (local pins; needs the `Timeline`
+  permission) and removes them with `Pebble.deleteTimelinePin(id)`.
+  https://developer.repebble.com/guides/pebble-timeline/timeline-local-pins.md
+
+### Official icons and animations
+
+- Action bar icons: the "App Assets" page (see notes/preferences.md).
+- System animations (the smiling star on "Done", sent, deleted, alarm...):
+  the `pdc-sequence` example, github.com/pebble-examples/pdc-sequence (MIT).
+  They are the same files as the watch's own (PebbleOS
+  `pebble/resources/normal/snowy/images/animated_pdcs/`): vector frames, not
+  GIFs. Add a `.pdc` as a `raw` resource and play it with
+  `gdraw_command_sequence_*`. They are black lines with a white fill.
+- To look like the watch's own result screens ("Alarm Deleted", "Snooze
+  delay set"): show the animation on a coloured background (the system uses
+  green for confirmations; Notes++ uses the lighter `GColorScreaminGreen` for
+  contrast; white on black-and-white watches), with the text in
+  `FONT_KEY_GOTHIC_28` on emery and gabbro and `FONT_KEY_GOTHIC_24_BOLD`
+  elsewhere, and the 80x80 box 42 px from the top on emery. The sparkles fly
+  up to 15 px above and 26 px right of the 80x80 box, so draw the frames in a
+  layer larger than the box, or they are cut off. Time the frames with an
+  `Animation` (duration `gdraw_command_sequence_get_total_duration`, frame
+  from `gdraw_command_sequence_get_frame_by_elapsed`), not by counting
+  timer calls, which runs slow, nor with `time_ms`, which jumps in the
+  emulator. The system closes the screen when the animation ends (at least
+  1 s), so about 1.5 s for the star. The system's layout is in
+  PebbleOS `pebble/src/ui/dialogs/simple_dialog.c` and
+  `pebble/src/shell/system_theme_style.c`; its screens are in
+  `pebble/tests/unit/support/test_images/test_simple_dialog__*`.
+- The watch's own icons (bell, alarm clock, timeline icons) are SVGs in
+  github.com/coredevices/PebbleOS, `pebble/resources/normal/base/images/`
+  (Apache 2.0). The 25x25 ones are drawn on a pixel grid: rendered 1:1 in a
+  browser and made black on transparent, they become clean PNGs. Credit them
+  in the README.
+
+### Settings page (Clay)
+
+- Start every Clay settings page from `src/pkjs/page-style.js` in 3 Tasks or
+  Dial Timer (in Notes++ the same rules are part 1 and 3 of
+  `page-script.js`). Pass it to Clay as the custom function:
+  `new Clay(clayConfig, pageStyle)`. It is a template: copy it whole.
+- What it fixes: Clay pads every item in a section 0.75rem on each side, and
+  each component's own style removes that padding again (selects, toggles,
+  inputs, colours, sliders) with a rule of the same strength. In the Pebble
+  app on the phone, Clay's main stylesheet can end up after those rules, so
+  they lose and the items look nested twice, with tap highlights that stop
+  short of the section's edges (Carbon Weather has the same fault). The
+  template's rules are one class (or the form's id) stronger, so they win in
+  any order. It also gives primary buttons (Save) black text on a lighter
+  orange, for contrast.
+- A custom component (such as `textarea.js`) that should span its section
+  needs the same strength: `.section > .component.component-<name>
+  { padding: 0; }`.
+- Desktop browsers show the page correctly either way, so test the phone's
+  order: dump the page (see "The emulator in a headless cloud session"),
+  open it with Playwright, move the longest `<style>` to the end of `<head>`
+  and check that `getComputedStyle` gives each `.section > .component` the
+  padding it had before.
+
+### The emulator in a headless cloud session
+
+- If `pebble install` ends with `[Errno 111] Connection refused`, pypkjs
+  could not listen on IPv6. Change `pywsgi.WSGIServer(("", self.port)` to
+  `("127.0.0.1", self.port)` in the installed `pypkjs/runner/websocket.py`.
+  A tooling problem, not an app problem.
+- If an install fails with "Failed to find an available port", an old
+  `qemu-pebble` is still running that `pebble kill` didn't stop: stop it by
+  its process id.
+- Touches arrive at (0, 0) whatever is tapped, so touch layouts can't be
+  tapped in the emulator.
+- Fake dictation: run `pebble transcribe --emulator emery --vnc "some text"`
+  in the background, then start dictation in the app. Stop any earlier
+  `pebble transcribe` first, or the next dictation hangs.
+- The settings page can be driven with Playwright: set `BROWSER` to a script
+  that receives the page's URL, then run `pebble emu-app-config`. The
+  emulator wraps Clay pages in an iframe; the page itself is the URL's `#`
+  part, with `$$RETURN_TO$$` replaced by the `return_to` parameter.
+- The emulator's phone (pypkjs) makes timeline pins (DOWN from the watchface
+  shows them) but has no permissions: everything is allowed.
+- `pebble emu-bt-connection --connected no` does not cut the app off from
+  the emulator's phone. Killing pypkjs stops buttons and screenshots too.
+  To test "no answer from the phone", use a temporary build whose phone
+  side doesn't answer.
+
+## SDK Documentation
+
+The full Pebble SDK documentation is available at https://developer.repebble.com.
+
+An index of every page is at https://developer.repebble.com/llms.txt. Use it to discover what's available. Every page also has a Markdown version: append `.md` to any documentation URL to fetch plain Markdown instead of HTML (e.g. `https://developer.repebble.com/guides/events-and-services/buttons.md`). Prefer the `.md` form when reading docs.
+
+Main Categories:
+- Tutorials - Step-by-step learning (C watchface tutorial in 5 parts, advanced topics)
+- Developer Guides - Comprehensive reference organized by topic
+
+Key Sections:
+- App Resources - Images, fonts, vector graphics, 256 resource limit
+- User Interfaces - Layer hierarchy, TextLayer, MenuLayer, round vs rectangular displays
+- Events & Services - Buttons, accelerometer, compass, health data, background workers
+- Communication - Bluetooth AppMessage, PebbleKit JS/Android/iOS integration
+- Graphics & Animations - Drawing APIs, property animations, vector graphics
+- Debugging - App logs, GDB, common errors and solutions
+- Best Practices - Multi-platform support, battery conservation, modular architecture
+- Design & Interaction - Glance-first design, one-click actions, platform guidelines
+- App Store Publishing - Submission requirements, assets, analytics
+
+Key Entry Points:
+- https://developer.repebble.com/tutorials/watchface-tutorial/part1 - C development start
+- https://developer.repebble.com/guides/events-and-services/buttons - Button handling
+- https://developer.repebble.com/guides/user-interfaces/layers - UI foundations
+
+## Development Best Practices
+
+- Whenever making changes, run `pebble screenshot --scale 6 --no-open screenshot.png` and view the screenshot to make sure it's what the user requested. If not, make more changes until it does what it's supposed to.
+
+## Emulator Button Control
+
+Control emulator buttons programmatically with `pebble emu-button`:
+
+```bash
+# Click a button (press and release)
+pebble emu-button click select
+
+# Long press (e.g., 2 seconds to exit app)
+pebble emu-button click back --duration 2000
+
+# Repeat clicks (e.g., scroll down 5 times)
+pebble emu-button click down --repeat 5
+
+# Faster repeat interval
+pebble emu-button click up --repeat 3 --interval 100
+```
+
+**Actions:**
+- `click` - Press then release (use `--duration` for long press)
+- `push` - Hold button down (use `release` to let go)
+- `release` - Release all buttons
+
+**Buttons:** `back`, `up`, `select`, `down`
+
+**Best Practices:**
+- Use `click` for normal navigation and selection
+- Use `click --duration 2000` for long press (e.g., back button to exit)
+- Use `--repeat` to scroll through menus instead of multiple commands
+- After making UI changes, take a screenshot to verify the result
+
+## AI Interaction Guidelines
+
+- When given an image of a watchface to replicate, describe the target watchface in precise detail. Note every visual element present, as well as size, alignment, font weight, spacing, and location.
+
+## AI Code Review Guidelines
+
+- Once you think you've fulfilled the user's request, ask yourself if you see any issues with the current screenshot, and if there are any differences between the screenshot and the reference image or the user's description. If so, fix them.
