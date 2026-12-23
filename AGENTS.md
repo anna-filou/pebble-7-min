@@ -37,11 +37,12 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Decided by the owner
 
 - Name: 7 Min Workout.
-- Layout: a white panel with the name above the figure, and the countdown as a
-  thick coloured frame around it (S2 in mockup 12), with square corners.
-  Which variation is open: mockups 14 to 17 in `design/mockups/`.
+- Layout: name above the figure, the countdown in thick colour. Two candidates:
+  a square frame around everything (mockups 14 to 17; the owner liked them) and
+  a thick bar at the bottom only (mockups 18 to 21).
 - No rounded corners: they don't fit the Pebble look (owner's rule).
-- The countdown starts full and empties counterclockwise from 12 o'clock, as in
+- A round or framed countdown starts full and empties counterclockwise from
+  12 o'clock (a bottom bar empties towards the left), as in
   the owner's current app (`11-countdown.gif`). Mockups 1, 2, 5, 7 and 8 are
   older and show it the wrong way round.
 - The rest screen shows the next exercise clearly, with "Get ready for" and its
@@ -112,7 +113,8 @@ notes/preferences.md - The owner's preferences, the same in every PET Projects a
 design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
                        (mockups 1 to 8), variations.py (9 to 11),
-                       frame.py (12 and 13) and square.py (14 to 17)
+                       frame.py (12 and 13), square.py (14 to 17) and
+                       bar.py (18 to 21)
 ```
 
 ## Lessons from all PET Projects apps
