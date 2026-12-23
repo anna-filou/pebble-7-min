@@ -1,0 +1,118 @@
+# The figures: thick limbs, a real torso, and white lines where a limb crosses the body.
+# A pose is a hip position, the torso's direction and four limbs. Bones keep their length:
+# hands and feet that stand on the floor stay there, and knees and elbows follow.
+# Units: a standing person is about 104 high, and the floor is y = 95.
+# Angles in degrees: 0 right, 90 down, 180 left, 270 up.
+import math
+ARM,FORE,THIGH,SHIN,TORSO,NECK=15,14,20,20,29,19.5
+HEAD=9.8;WA,WL,WT=9.2,11.4,18     # head radius; widths of arm, leg and torso
+FL=89.7;HAND=90.7;DB=88.3          # y of a foot, a hand and a hand with a dumbbell on the floor
+cos=lambda a:math.cos(math.radians(a));sin=lambda a:math.sin(math.radians(a))
+ang=lambda a,b:math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
+def add(p,a,l):return (p[0]+l*cos(a),p[1]+l*sin(a))
+def reach(base,t,l1,l2,bend):
+    """The middle joint for a limb from base to t. bend 1 or -1: which way it folds."""
+    d=math.dist(base,t);m=l1+l2-.05
+    if d>m:t=(base[0]+(t[0]-base[0])*m/d,base[1]+(t[1]-base[1])*m/d);d=m
+    d=max(d,abs(l1-l2)+.5);c=(l1*l1+d*d-l2*l2)/(2*l1*d)
+    j=add(base,ang(base,t)+bend*math.degrees(math.acos(max(-1,min(1,c)))),l1);return j,t
+LIMBS=('na','fa','nl','fl')        # near arm, far arm, near leg, far leg (front view: left, right)
+def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None):
+    """A key pose. A limb is (x, y): hand or foot there; or ('a', angle, angle) of its two
+    bones. t: seconds to the next pose; hold: seconds it stays."""
+    return dict(hip=hip,torso=torso,head=torso if head is None else head,na=na,fa=fa,nl=nl,fl=fl,t=t,hold=hold)
+class Move:
+    """modes: how a limb travels between poses. p: the hand or foot moves in a straight line,
+    a: the bones turn, v: as seen when an arm sweeps towards the viewer."""
+    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=()):
+        s.modes,s.front,s.hands,s.props=modes,front,hands,props
+        s.bend=(elbow,-elbow if front else elbow,knee,-knee if front else knee)
+        T=[];P=[];now=0
+        for k in keys:
+            v=s.vec(k,P[-1] if P else None);T.append(now);P.append(v)
+            if k['hold']:now+=k['hold'];T.append(now);P.append(v)
+            now+=k['t']
+        s.period=now;T.append(now);P.append(s.vec(keys[0],P[-1]));s.T=T;s.P=P
+        n=len(P);s.D=[]
+        for i in range(n):     # speed at each pose: 0 where it turns or holds, else flowing through
+            a,b=(i-1,i) if i else (n-2,n-1);c,d=(i,i+1) if i<n-1 else (0,1)
+            h1=T[b]-T[a];h2=T[d]-T[c];o=[]
+            for q in range(len(P[0])):
+                u=(P[b][q]-P[a][q])/h1;w=(P[d][q]-P[c][q])/h2
+                o.append(0 if u*w<=1e-9 else 3*(h1+h2)/((2*h2+h1)/u+(h2+2*h1)/w))
+            s.D.append(o)
+    def bases(s,hip,sh):
+        if s.front:return ((sh[0]-12,sh[1]+1),(sh[0]+12,sh[1]+1),(hip[0]-5.8,hip[1]),(hip[0]+5.8,hip[1]))
+        return (sh,sh,hip,hip)
+    def vec(s,k,prev):
+        o=[*k['hip'],k['torso'],k['head']];sh=add(k['hip'],k['torso'],TORSO)
+        for i,(l,b) in enumerate(zip(LIMBS,s.bases(k['hip'],sh))):
+            q=k[l];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
+            if q[0]=='a':j=add(b,q[1],l1);e=add(j,q[2],l2)
+            else:j,e=reach(b,q,l1,l2,s.bend[i])
+            m=s.modes[i]
+            if m=='p':o+=[*e]
+            if m=='v':o+=[j[0]-b[0],j[1]-b[1],e[0]-b[0],e[1]-b[1]]
+            if m=='a':
+                for a in(ang(b,j),ang(j,e)):
+                    if prev:a=prev[len(o)]+(a-prev[len(o)]+180)%360-180
+                    o.append(a)
+        return o
+    def at(s,t):
+        """The joints at time t (seconds)."""
+        t%=s.period;i=max(j for j in range(len(s.T)-1) if s.T[j]<=t);h=s.T[i+1]-s.T[i];u=(t-s.T[i])/h
+        A,B,DA,DB_=s.P[i],s.P[i+1],s.D[i],s.D[i+1]
+        v=[a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
+        hip=(v[0],v[1]);sh=add(hip,v[2],TORSO);J=dict(hip=hip,sh=sh,head=add(sh,v[3],NECK));q=4
+        for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh))):
+            l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN);m=s.modes[i]
+            if m=='p':j,e=reach(b,(v[q],v[q+1]),l1,l2,s.bend[i]);q+=2
+            if m=='v':j=(b[0]+v[q],b[1]+v[q+1]);e=(b[0]+v[q+2],b[1]+v[q+3]);q+=4
+            if m=='a':j=add(b,v[q],l1);e=add(j,v[q+1],l2);q+=2
+            J[l]=(b,j,e)
+        return J
+    def shapes(s,t,mirror=False):
+        """What to draw, back to front: (kind, points, width, colour 0 black 1 white 2 grey,
+        extra pixels of white edge)."""
+        J=s.at(t);o=[];L=lambda pts,w,c=0,e=0:o.append(('line',list(pts),w,c,e))
+        def bell(p):
+            if s.hands=='d':o.append(('dot',[p],13.6,1,1.5));o.append(('dot',[p],13.6,0,0));o.append(('dot',[p],4,1,0))
+            if s.hands=='b':
+                L(((p[0]-8,p[1]),(p[0]+8,p[1])),4.5)
+                for d in(-9,9):o.append(('box',[(p[0]+d-2.2,p[1]-6),(p[0]+d+2.2,p[1]+6)],0,0,0))
+        o+=[(k,list(p),w,c,0) for k,p,w,c in s.props]
+        H,S=J['hip'],J['sh']
+        if s.front:
+            L(J['nl'],WL);L(J['fl'],WL)
+            o.append(('poly',[(S[0]-10,S[1]),(S[0]+10,S[1]),(H[0]+11,H[1]+1),(H[0]-11,H[1]+1)],0,0,0))
+            o.append(('dot',[J['head']],2*HEAD,1,1.6));o.append(('dot',[J['head']],2*HEAD,0,0))
+            for l in('na','fa'):L(J[l],WA,1,1.5);L(J[l],WA)
+            L(((S[0]-12,S[1]+1),(S[0]+12,S[1]+1)),WA)
+            bell(J['na'][2]);bell(J['fa'][2])
+        else:
+            same=lambda a,b:all(math.dist(p,q)<1 for p,q in zip(J[a],J[b]))
+            if not same('na','fa'):
+                L(J['fa'],WA);bell(J['fa'][2]);L((S,H),WT,1,1.4)
+            if not same('nl','fl'):L(J['fl'],WL);L(J['nl'],WL,1,1.4)
+            L((S,H),WT);L(J['nl'],WL)
+            o.append(('dot',[J['head']],2*HEAD,1,1.6));o.append(('dot',[J['head']],2*HEAD,0,0))
+            L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+        if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
+        return o
+def draw(d,sh,ox,oy,k,S):
+    """Draws shapes with a PIL ImageDraw at S times the watch's pixels: grid 0,0 at ox,oy, k px a unit."""
+    col=((0,0,0),(255,255,255),(170,170,170))
+    for kind,pts,w,c,e in sh:
+        P=[((ox+x*k)*S,(oy+y*k)*S) for x,y in pts];r=(w*k/2+e)*S;f=col[c]
+        if kind in('line','dot'):
+            if len(P)>1:d.line(P,fill=f,width=round(2*r))
+            for x,y in P:d.ellipse([x-r,y-r,x+r,y+r],fill=f)
+        elif kind=='poly':d.polygon(P,fill=f)
+        else:
+            (x0,y0),(x1,y1)=P;x0,x1=sorted((x0,x1));d.rectangle([x0,y0,x1,y1],fill=f)
+def bounds(sh):
+    """(left, top, right, bottom) of each black or grey shape."""
+    for kind,pts,w,c,e in sh:
+        if c==1:continue
+        r=w/2
+        for x,y in pts:yield x-r,y-r,x+r,y+r

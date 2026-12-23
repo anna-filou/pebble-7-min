@@ -40,9 +40,15 @@ store listing). The figures are our own drawings; don't copy its artwork.
 - Look: P2 in mockup 22. The name above the figure on white, and the countdown
   as a thick square frame of plain colour (no black lines): Orange #FF5500 for
   work, Blue Moon #0055FF for rest. Seconds in the bottom right corner.
-- The figures move smoothly between key poses (joints interpolated); the poses
-  and the placement rule (clear of the seconds) are in `tools/mockup/moves.py`,
-  shown in mockups 24 and 25. The owner has not approved the figures yet.
+- The figures are thick, like pictograms: a real torso, white lines where a limb
+  crosses the body, no cap (the owner sent reference pictures). Bones keep their
+  length, hands and feet on the floor stay put, and a movement only stops where a
+  person would. `tools/mockup/body.py` draws and moves them (its numbers are meant
+  to be ported to C), `exercises.py` has the key poses, `moves.py` the screens and
+  the placement rule (clear of the seconds): mockups 24 and 25. The owner has not
+  approved this version yet. `poses.py` has the old thin figures of mockups 1 to 23.
+- Side plank, plank and wall sit don't move. Dumbbells stay in the hands
+  throughout, also in the burpee. The plank's arm lift goes forward.
 - No rounded corners: they don't fit the Pebble look (owner's rule).
 - A round or framed countdown starts full and empties counterclockwise from
   12 o'clock (a bottom bar empties towards the left), as in
