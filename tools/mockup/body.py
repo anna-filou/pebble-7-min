@@ -5,7 +5,8 @@
 # Angles in degrees: 0 right, 90 down, 180 left, 270 up.
 import math
 ARM,FORE,THIGH,SHIN,TORSO,NECK=15,14,20,20,29,19.5
-HEAD=9.8;WA,WL,WT=9.2,11.4,18     # head radius; widths of arm, leg and torso
+HEAD=9.8;WA,WL,WT,WH=9.2,11.4,18,12.6     # head radius; widths of arm, leg, and torso at the
+                                   # shoulders and at the hips (seen from the side)
 FL=89.7;HAND=90.7;DB=88.3          # y of a foot, a hand and a hand with a dumbbell on the floor
 cos=lambda a:math.cos(math.radians(a));sin=lambda a:math.sin(math.radians(a))
 ang=lambda a,b:math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
@@ -32,8 +33,8 @@ def spine(hip,torso,curl):
 class Move:
     """modes: how a limb travels between poses. p: the hand or foot moves in a straight line,
     a: the bones turn, v: as seen when an arm sweeps towards the viewer."""
-    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),face=False,plain=False):
-        s.modes,s.front,s.hands,s.props,s.face,s.plain=modes,front,hands,props,face,plain
+    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False):
+        s.modes,s.front,s.hands,s.props,s.plain=modes,front,hands,props,plain
         s.bend=(elbow,-elbow if front else elbow,knee,-knee if front else knee)
         T=[];P=[];now=0
         for k in keys:
@@ -105,20 +106,27 @@ class Move:
             if s.plain:                 # both arms behind the body: only their outline shows
                 L(J['fa'],WA);L(J['na'],WA)
             elif not same('na','fa'):
-                L(J['fa'],WA);bell(J['fa'][2]);L(J['back'],WT,1,1.4)
+                L(J['fa'],WA);bell(J['fa'][2]);o.append(('taper',J['back'],(WH,WT),1,1.4))
             if not same('nl','fl'):L(J['fl'],WL);L(J['nl'],WL,1,1.4)
-            L(J['back'],WT);L(J['nl'],WL)
+            o.append(('taper',J['back'],(WH,WT),0,0));L(J['nl'],WL)
             head=[('dot',[J['head']],2*HEAD,1,1.6),('dot',[J['head']],2*HEAD,0,0)]
-            if not s.face:o+=head       # face: the head in front of the arms
+            o+=head
             if not s.plain:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
-            if s.face:o+=head
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
 def draw(d,sh,ox,oy,k,S):
     """Draws shapes with a PIL ImageDraw at S times the watch's pixels: grid 0,0 at ox,oy, k px a unit."""
     col=((0,0,0),(255,255,255),(170,170,170))
     for kind,pts,w,c,e in sh:
-        P=[((ox+x*k)*S,(oy+y*k)*S) for x,y in pts];r=(w*k/2+e)*S;f=col[c]
+        P=[((ox+x*k)*S,(oy+y*k)*S) for x,y in pts];f=col[c]
+        if kind=='taper':          # a line that gets wider from its first to its last point
+            R=[((w[0]+(w[1]-w[0])*i/(len(P)-1))*k/2+e)*S for i in range(len(P))]
+            for (x,y),q in zip(P,R):d.ellipse([x-q,y-q,x+q,y+q],fill=f)
+            for (x,y),(X,Y),q,Q in zip(P,P[1:],R,R[1:]):
+                l=math.hypot(X-x,Y-y);u,v=(y-Y)/l,(X-x)/l
+                d.polygon([(x+u*q,y+v*q),(X+u*Q,Y+v*Q),(X-u*Q,Y-v*Q),(x-u*q,y-v*q)],fill=f)
+            continue
+        r=(w*k/2+e)*S
         if kind in('line','dot'):
             if len(P)>1:d.line(P,fill=f,width=round(2*r))
             for x,y in P:d.ellipse([x-r,y-r,x+r,y+r],fill=f)
@@ -129,5 +137,5 @@ def bounds(sh):
     """(left, top, right, bottom) of each black or grey shape."""
     for kind,pts,w,c,e in sh:
         if c==1:continue
-        r=w/2
+        r=(max(w) if kind=='taper' else w)/2
         for x,y in pts:yield x-r,y-r,x+r,y+r

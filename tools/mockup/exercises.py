@@ -85,9 +85,9 @@ std=dl((52,HY),UP,H0,R(90),t=.8,hold=.1)
 M['Deadlift, curl, press']=Move([std,dl((56,HY+1),192,R(90),R(-6),t=.8,hold=.15,head=200),std,dl((52,HY),UP,('a',88,215),R(90),t=.55,hold=.05),dl((52,HY),UP,('a',256,266),R(90),t=.55,hold=.15),dl((52,HY),UP,('a',88,215),R(90),t=.55)],'aapa',knee=1,hands='d')
 # one arm forward, past the head, in line with the body; the arms take turns, quickly
 pl=lambda na,fa,**o:K(hi,ha,na,fa,(98,88.5),(98,88.5),**o)
-DN=('v',0,15,0,28.4);MD=('v',-13,11,-26,21);FW=('v',-20,-4,-41,-9)
+DN=('v',0,15,0,28.4);MD=('v',-13,11,-26,21);FW=('v',-20,-.5,-41,-1)
 def lift(o):return [pl(*o(DN),t=.2,hold=.12),pl(*o(MD),t=.22),pl(*o(FW),t=.22,hold=.4),pl(*o(MD),t=.2)]
-M['Plank with arm lift']=Move(lift(lambda a:(a,DN))+lift(lambda a:(DN,a)),'vvpp',face=True)
+M['Plank with arm lift']=Move(lift(lambda a:(a,DN))+lift(lambda a:(DN,a)),'vvpp')
 def lat(x,y,l,r,up=0,**o):
     a=(('v',-3,-17,-3,-36),('v',3,-17,3,-36)) if up else (('v',-3.6,14.5,-4.1,.5),('v',3.6,14.5,4.1,.5))  # straight up
     return K((x,y),UP,*a,l,r,**o)
