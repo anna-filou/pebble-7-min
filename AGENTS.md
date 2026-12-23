@@ -37,8 +37,13 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Decided by the owner
 
 - Name: 7 Min Workout.
-- Layout B (the colour around the figure empties); which variation is open,
-  see `design/mockups/7-b-variations.png` and `8-colours-and-figure.png`.
+- Layout B with the name on a white strip below (B1 in mockup 7). Its look is
+  still open: `design/mockups/9-white-strip-variations.png`.
+- The countdown starts full and empties counterclockwise from 12 o'clock, as in
+  the owner's current app (`11-countdown.gif`). Mockups 1, 2, 5, 7 and 8 are
+  older and show it the wrong way round.
+- The rest screen shows the next exercise clearly, with "Get ready for" and its
+  name and figure. The layout is open: `10-get-ready.png`.
 - Rest: 10 s by default, a setting on the phone.
 - Custom workouts: an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
@@ -104,6 +109,7 @@ The `--vnc` flag enables a VNC-based display backend that doesn't require X11.
 notes/preferences.md - The owner's preferences, the same in every PET Projects app
 design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
+                       (mockups 1 to 8) and variations.py (9 to 11)
 ```
 
 ## Lessons from all PET Projects apps
