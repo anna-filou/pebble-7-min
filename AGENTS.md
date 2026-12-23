@@ -6,7 +6,7 @@ the time runs out. Two built-in workouts (Classic, and Advanced with two
 dumbbells), and custom workouts written on the phone's settings page.
 
 **Status: design.** There is no code yet. The mockups are in
-`design/mockups/`; the owner picks a layout before coding starts.
+`design/mockups/`; the owner picks the look before coding starts.
 Inspired by 7-Minute+ by Ycleptic Studios (credit it in the README and the
 store listing). The figures are our own drawings; don't copy its artwork.
 
@@ -26,14 +26,22 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Workouts
 
 - Classic: 12 exercises, 30 s each, 10 s rest.
-- Advanced (Chris Jordan, New York Times, 2014), in order: reverse lunge,
-  elbow to instep with rotation (30 s); lateral pillar bridge, left (30);
-  push-up to row to burpee (60); lateral pillar bridge, right (30);
-  single-leg Romanian deadlift to curl to press, left (30); plank with arm
-  lift (30); the deadlift, right (30); lateral lunge to overhead triceps
-  extension (60); bent-over row (60). The order and the 30 s for the deadlift
-  are not confirmed: the article can't be opened from a cloud session, and
-  the search results behind this list disagree or leave them out.
+- Advanced (New York Times; confirmed by the owner from the article's chart),
+  in order: reverse lunge, elbow to instep with rotation, alternating sides
+  (30 s); lateral pillar bridge, left (30); push-up to row to burpee (60);
+  lateral pillar bridge, right (30); single-leg Romanian deadlift to curl to
+  press (60 for each leg, so two steps); plank with arm lift (30); lateral
+  lunge to overhead triceps extension (60); bent-over row, alternating arms
+  (60). 7 minutes of work, 8:20 with 10 s rests.
+
+## Decided by the owner
+
+- Name: 7 Min Workout.
+- Layout B (the colour around the figure empties); which variation is open,
+  see `design/mockups/7-b-variations.png` and `8-colours-and-figure.png`.
+- Rest: 10 s by default, a setting on the phone.
+- Custom workouts: an "Add custom workout" button on the settings page, as
+  many as the owner wants within reason (proposed limit: 10).
 
 ## Supported Platforms
 

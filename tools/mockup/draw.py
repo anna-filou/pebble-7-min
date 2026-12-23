@@ -55,7 +55,8 @@ class Scr:
                 for x in range(s.w):
                     D=math.hypot(x+.5-cx,y+.5-cy);a=(math.degrees(math.atan2(y+.5-cy,x+.5-cx))+90)%360
                     if r-th+2<D<r-2 and a>360*(1-frac): px[x,y]=K if (x+y)&1 else W_
-    def fig(s,name,cx,cy,size,fr=0,side=None,lw=None,c=K,bg=W_):
+    def fig(s,name,cx,cy,size,fr=0,side=None,lw=None,c=K,bg=W_,sticker=0,whead=False):
+        if sticker:s.fig(name,cx,cy,size,fr,side,(lw or size*.075)+2*sticker,bg,bg)
         q=dict(F[name][fr],front=True)
         if side=='right': q=mir(q)
         lw=(lw or size*.075);k=size/100
@@ -73,12 +74,15 @@ class Scr:
             for a in('a2','a1'):  # white edge, so an arm in front of the body stays visible
                 ln(q[a],lw+3.2,bg);ln((q['neck'],)+q[a],lw)
             ln([q['neck'],q['hip']],lw*.9) if not q['front'] else None
-            if q['hands']:
-                for a in('a1','a2'):
-                    x,y=T(q[a][1]);u=lw*S
+            for a in(('a2','a1') if q['hands'] else ()):
+                x,y=T(q[a][1]);u=(size*.075 if c==K else size*.075+2.2)*S
+                if q['hands']=='d':
+                    for z,col in((1.35*u+1.6*S,bg),(1.35*u,c),(.4*u,bg)):d.ellipse([x-z,y-z,x+z,y+z],fill=col)
+                else:
                     d.rectangle([x-1.6*u,y-.35*u,x+1.6*u,y+.35*u],fill=c)
                     for sx in(-1,1):d.rectangle([x+sx*1.5*u-.4*u,y-.95*u,x+sx*1.5*u+.4*u,y+.95*u],fill=c)
-            x,y=T(q['head']);h=size*.095*S;g=h+1.6*S;d.ellipse([x-g,y-g,x+g,y+g],fill=bg);d.ellipse([x-h,y-h,x+h,y+h],fill=c)
+            x,y=T(q['head']);h=(size*.095+(size*.0 if c==K else 2.5))*S;g=h+1.6*S;d.ellipse([x-g,y-g,x+g,y+g],fill=bg);d.ellipse([x-h,y-h,x+h,y+h],fill=c)
+            if whead:h-=2.4*S;d.ellipse([x-h,y-h,x+h,y+h],fill=W_)
         s.vec(fn)
     def bar(s,icons):
         w=34 if s.w==200 else 30;X=s.w-w;d=ImageDraw.Draw(s.im);d.rectangle([X,0,s.w,s.h],fill=K)
@@ -122,6 +126,44 @@ def B(n,frac,sec,rest=False,side=None,fr=0):
     if rest:s.text('Next','18',100,160,'c');s.wrap(t,'28b',100,177,196,28)
     else:
         two=font('28b').width(t)>196;s.wrap(t,'28b',100,160 if two else 174,196,30)
+    return s
+PASTEL={ORG:(255,255,170),BLU:(170,255,255)}
+def V(style,n,frac,sec,rest=False,side=None,fr=0,cols=(ORG,BLU),whead=False):
+    """Variations on B. plain: B itself. full: colour to the edges, name on it.
+    flat: no lines, a pale tint for the time gone. sticker: no disc.
+    rays: the colour is a sunburst of 30 rays. dark: black for the time gone."""
+    s=Scr(200,228);col=cols[1] if rest else cols[0];band=style in('plain','flat','rays');h=160 if band else 228;cy=80 if band else 82
+    gone={'flat':PASTEL.get(col,W_),'dark':K}.get(style,W_);line=style in('plain','full','sticker','rays');R0=300
+    P=lambda t,q:((100+q*math.cos(math.radians(t)))*S,(cy+q*math.sin(math.radians(t)))*S)
+    def fn(d):
+        d.rectangle([0,0,200*S,228*S],fill=gone);a=-90+360*(1-frac)
+        if style=='rays':
+            lite=(255,255,85) if col==ORG else (170,255,255)
+            for i in range(30):
+                t=-90+12*i
+                if t>=a-6:d.polygon([P(t,0),P(t,R0),P(t+6,R0+20),P(t+12,R0)],fill=col if i%2 else lite)
+        else:d.pieslice([(100-R0)*S,(cy-R0)*S,(100+R0)*S,(cy+R0)*S],a,270,fill=col)
+        if line and style!='rays':
+            for t in(a,270):d.line([P(t,0),P(t,R0)],fill=K,width=2*S)
+            if not band:  # no line behind the name
+                d.rectangle([0,158*S,200*S,228*S],fill=gone);b=Image.new('L',(200*S,228*S),0);ImageDraw.Draw(b).pieslice([(100-R0)*S,(cy-R0)*S,(100+R0)*S,(cy+R0)*S],a,270,fill=255);ImageDraw.Draw(b).rectangle([0,0,200*S,158*S-1],fill=0);d.bitmap((0,0),b,fill=col)
+        r=71
+        if style!='sticker':
+            if line:d.ellipse([(100-r-2)*S,(cy-r-2)*S,(102+r)*S,(cy+r+2)*S],fill=K)
+            d.ellipse([(100-r)*S,(cy-r)*S,(100+r)*S,(cy+r)*S],fill=W_)
+        if band:
+            d.rectangle([0,h*S,200*S,228*S],fill=W_)
+            if line:d.rectangle([0,h*S,200*S,(h+2)*S],fill=K)
+        if style=='dark':d.rectangle([0,164*S,200*S,228*S],fill=K)
+    s.vec(fn);st=style=='sticker'
+    s.fig(n,100,cy+1,136 if st else 122,fr,side,lw=9.5 if st else None,sticker=3 if st else 0,whead=whead)
+    tc=W_ if style=='dark' else K
+    s.text(str(sec),'L26',197,2,'r',tc if frac<.95 else K);two=font('28b').width(n)>196
+    if rest:  # the side goes on the small line, so the name keeps its size
+        s.text('Next'+(', '+side+' side' if side else ''),'24' if not two else '18',100,157,'c',tc)
+        s.wrap(n,'24b' if two else '28b',100,174 if two else 182,196,24,c=tc)
+    elif side:s.text(n,'28b',100,161,'c',tc);s.text(side+' side','24',100,192,'c',tc)
+    else:s.wrap(n,'28b',100,160 if two else 174,196,30,c=tc)
     return s
 def C(n,frac,sec,rest=False,side=None,fr=0):
     s=Scr(200,228);t=label(n,side)
