@@ -45,7 +45,7 @@ class SidePlank:
     """The front view of a standing figure, tipped onto its side: the chest faces the viewer.
     top: hip, up or along (the free arm). fore: side or front (the forearm on the floor)."""
     period=1
-    def __init__(s,top='hip',fore='side',up=25):
+    def __init__(s,top='along',fore=(-10,9,10),up=25):
         s.top,s.fore,s.up=top,fore,up
     def shapes(s,t,mirror=False):
         th=next(a/10 for a in range(100,400) if 69*sin(a/10)>=s.up-1+6*cos(a/10))
@@ -54,8 +54,10 @@ class SidePlank:
         A,B=P(69,12),P(69,-12)
         L((P(40,6.6),P(0,6.6)),WL);L((P(40,-6.6),P(0,-6.6)),WL)
         o.append(('poly',[P(69,10),P(69,-10),P(39,-12),P(39,12)],0,0,0))
-        E=(B[0],HAND);L((B,E),WA)
-        L((E,(E[0]-15,E[1])) if s.fore=='side' else (E,(E[0]-3,E[1]-.5)),WA if s.fore=='side' else WA+2.5)
+        E=(B[0],HAND)
+        if s.fore=='side':L((B,E,(E[0]-15,E[1])),WA)
+        else:                       # towards the viewer: shorter, slanting down the screen
+            E=(B[0],FL+1-s.fore[1]);L((B,E),WA);L((E,(E[0]+s.fore[0],E[1]+s.fore[1])),s.fore[2])
         L((A,B),WA)
         o.append(('dot',[P(69+NECK,0)],2*HEAD,1,1.6));o.append(('dot',[P(69+NECK,0)],2*HEAD,0,0))
         if s.top=='hip':L((A,P(56,25),P(43,11)),WA)

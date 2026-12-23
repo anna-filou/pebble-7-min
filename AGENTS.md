@@ -53,10 +53,12 @@ store listing). The figures are our own drawings; don't copy its artwork.
   jacks) and a bent leg points at the viewer; the side lunge's long leg is
   completely straight, and its press goes straight up (elbows not out); the side
   plank is the front-facing figure tipped onto its side (from the side it looks like
-  a push-up), forearm on the floor, three candidates for the free arm in mockup 27;
+  a push-up), the free arm along the body (C in mockup 27), the forearm on the floor
+  towards the viewer;
   the twist has straight arms on the floor (no elbow to the instep, although the
   article's name has it); the crunch curls the upper back only; the head stays in line with
-  the body in planks. Newest: mockups 27 and 28; 24 to 26 are older.
+  the body in planks. The newest full set is mockups 24 and 25.
+  Approved by the owner: the twist and the side lunge.
 - How the Advanced exercises go (from search extracts of a playerstrust.com page
   that quotes the Times; the article itself can't be read from here): plank with
   arm lift alternates arms quickly; the side lunge is a wide step, stand up, press
