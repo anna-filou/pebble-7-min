@@ -18,7 +18,7 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Design rules for this app
 
 - Contrast first: black figures and text on white. Colour only says work or
-  rest, always with a black outline, so nothing depends on the colour alone.
+  rest, and the text says it too, so nothing depends on the colour alone.
 - Exercise names are the largest text that fits (Gothic 28 Bold on emery).
 - No dark reds: on a real Pebble screen they are hard to see (the owner's
   rule from Carbon Ion). Colours come from the Pebble 64-colour palette.
@@ -39,7 +39,8 @@ store listing). The figures are our own drawings; don't copy its artwork.
 - Name: 7 Min Workout.
 - Layout: name above the figure, the countdown in thick colour. Two candidates:
   a square frame around everything (mockups 14 to 17; the owner liked them) and
-  a thick bar at the bottom only (mockups 18 to 21).
+  a thick bar at the bottom only (mockups 18 to 21). Latest: the frame as a
+  coloured bar alone, no black lines or dots (mockups 22 and 23).
 - No rounded corners: they don't fit the Pebble look (owner's rule).
 - A round or framed countdown starts full and empties counterclockwise from
   12 o'clock (a bottom bar empties towards the left), as in
@@ -113,8 +114,8 @@ notes/preferences.md - The owner's preferences, the same in every PET Projects a
 design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
                        (mockups 1 to 8), variations.py (9 to 11),
-                       frame.py (12 and 13), square.py (14 to 17) and
-                       bar.py (18 to 21)
+                       frame.py (12 and 13), square.py (14 to 17),
+                       bar.py (18 to 21) and plain.py (22 and 23)
 ```
 
 ## Lessons from all PET Projects apps
