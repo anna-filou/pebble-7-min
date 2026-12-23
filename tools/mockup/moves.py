@@ -43,4 +43,6 @@ if __name__=='__main__':
     from multiprocessing import Pool
     for n in M:print('%-24s %4.1f s'%(n,M[n].period))
     with Pool() as pool:
+        if len(sys.argv)>2:      # only some: moves.py out four.gif "Side plank" Squats ...
+            film(pool,[(n,None,30) for n in sys.argv[3:]],2,sys.argv[2],3);sys.exit()
         film(pool,CL,3,O+'24-classic-moves.gif');film(pool,AD,3,O+'25-advanced-moves.gif')

@@ -8,16 +8,19 @@ def plank(sy,foot=98,fy=88.5):
     a=math.degrees(math.asin((fy-sy)/(TORSO+39.9)));h=add((foot,fy),180+a,39.9);return h,180+a
 M={}
 # --- Classic
-M['Jumping jacks']=Move([K((50,HY),UP,('a',102,92),('a',78,88),(44.2,FL),(55.8,FL),.42,.06),
-  K((50,HY),UP,('a',228,267),('a',312,273),(28,FL-1),(72,FL-1),.42,.06)],front=True)
+jj=lambda y,arm,x,fy,**o:K((50,y),UP,('a',*arm),('a',180-arm[0],180-arm[1]+360),(50-x,fy),(50+x,fy),**o)
+# crouch, take off, fly with the feet apart, land wide; and the same back
+M['Jumping jacks']=Move([jj(HY+3,(108,100),7.4,FL,t=.13,hold=.03),jj(HY-2,(140,136),10,FL-2,t=.16),jj(HY-11,(200,212),20,FL-13,t=.15),jj(HY+4.5,(242,258),27,FL,t=.13,hold=.03),
+  jj(HY-1,(228,244),24,FL-2,t=.16),jj(HY-11,(180,184),15,FL-13,t=.15)],front=True,props=(('box',((20,97),(80,99)),0,2),))
 wall=(('box',((76.5,-14),(83,95)),0,2),)
 M['Wall sit']=Move([K((67,FL-20),UP,('a',118,170),('a',118,170),(47,FL),(47,FL),1)],knee=1,props=wall)
 hi,ha=plank(62.3);lo,la=plank(77)
 P=lambda h,a,**o:K(h,a,(34,HAND),(34,HAND),(98,88.5),(98,88.5),**o)
 M['Push-ups']=Move([P(hi,ha,t=.7,hold=.1,head=ha-4),P(lo,la,t=.6,hold=.05,head=la+4)],'pppp',elbow=-1)
-def crunch(a,**o):
-    h=(55,86);s=add(h,a,TORSO);hd=add(s,a+6,NECK);return K(h,a,add(hd,a+30,1),add(hd,a+30,1),(83,FL),(83,FL),head=a+6,**o)
-M['Crunches']=Move([crunch(181,t=.7,hold=.1),crunch(222,t=.7,hold=.2)],'aapp',elbow=1,knee=-1)
+def crunch(curl,look,elbow,**o):   # the hips and the lower back stay on the floor, only the upper back curls
+    h=(55,85);s=spine(h,180,curl)[-1];hd=add(s,look,NECK)
+    return K(h,180,add(hd,look+elbow,4),add(hd,look+elbow,4),(80,FL),(80,FL),head=look,curl=curl,**o)
+M['Crunches']=Move([crunch(0,186,60,t=.7,hold=.15),crunch(50,236,60,t=.7,hold=.25)],'aapp',elbow=1,knee=-1)
 box=(('box',((62,76),(100,95)),0,2),);BT=76-5.3
 A1=('a',70,40);A2=('a',112,75);A0=('a',95,85)
 su=[K((44,HY),UP,A0,A0,(44,FL),(44,FL),.35,.08),K((46,HY),272,A2,A1,(56,65),(44,FL),.3),K((52,HY-1),276,A2,A1,(74,BT),(44,FL),.32),
@@ -38,14 +41,16 @@ lu=[K((38,HY),UP,AL,AL,(38,FL),(38,FL),.3,.12),K((44,HY+2),UP,AL,AL,(62,83),(38,
 M['Lunges']=Move(lu+[swap(q) for q in lu],'aapp',knee=-1)
 pr=K(hi,ha,(34,HAND),(34,HAND),(98,88.5),(98,88.5),.6,.05,head=ha-4)
 M['Push-up and rotation']=Move([pr,P(lo,la,t=.55,head=la+4),dict(pr,t=.6),K(hi,ha,R(274),(34,HAND),(98,88.5),(98,88.5),.6,.4,head=ha-4)],'vppp',elbow=-1)
-sh_,sa=plank(75.6)
-M['Side plank']=Move([K(sh_,sa,R(272),('a',90,180),(98,88.5),(98,88.5),1)])
+# elbow under the shoulder, forearm on the floor, the other hand on the hip
+h,a=plank(66)
+M['Side plank']=Move([K(h,a,('v',14,-19,26,3),('v',0,24,-15,24.6),(98,88.5),(98,88.5),1,head=a)],'vvpp',plain=True)
 # --- Advanced, after the New York Times chart
 D1=('a',93,88)
-rl=[K((55,HY),UP,D1,D1,(55,FL),(55,FL),.35,.15),K((46,HY+4),285,D1,D1,(30,82),(55,FL),.4),
-    K((36,66),350,('a',88,125),(84,HAND),(0,87.5),(55,FL),.55,.35,head=354),       # elbow down to the front foot
-    K((36,66),350,R(270),(84,HAND),(0,87.5),(55,FL),.5,.55,head=342),               # same arm up to the ceiling
-    K((46,HY+4),290,D1,D1,(30,82),(55,FL),.35)]
+EL=('v',2,16.5,16,18.5)      # elbow on the floor by the front foot, forearm forward
+rl=[K((52,HY),UP,D1,D1,(52,FL),(52,FL),.35,.15),K((44,HY+4),290,D1,D1,(52,FL),(28,82),.45),
+    K((35,64),377,EL,(86,HAND),(50,FL),(-3,87.5),.6,.4,head=368),          # elbow down to the front foot
+    K((35,66),350,('v',0,-15,0,-29),(80,HAND),(50,FL),(-3,87.5),.55,.6,head=342),   # same arm up to the ceiling
+    K((44,HY+4),295,D1,D1,(52,FL),(28,82),.4)]
 M['Reverse lunge and twist']=Move(rl+[swap(q) for q in rl],'vvpp',elbow=1,knee=-1)
 G=(34,DB);hb,hba=plank(60.5);lb,lba=plank(76)
 b=lambda h,a,na=G,fa=G,f=(98,88.5),**o:K(h,a,na,fa,f,f,**o)
@@ -57,21 +62,26 @@ H0=('a',92,95)
 dl=lambda h,a,arm,fl,**o:K(h,a,arm,arm,(52,FL),fl,**o)
 std=dl((52,HY),UP,H0,R(90),t=.8,hold=.1)
 M['Deadlift, curl, press']=Move([std,dl((56,HY+1),192,R(90),R(-6),t=.8,hold=.15,head=200),std,dl((52,HY),UP,('a',88,215),R(90),t=.55,hold=.05),dl((52,HY),UP,('a',256,266),R(90),t=.55,hold=.15),dl((52,HY),UP,('a',88,215),R(90),t=.55)],'aapa',knee=1,hands='d')
-hd=dict(head=157)
-pl=lambda na,fa,**o:K(hi,ha,na,fa,(98,88.5),(98,88.5),**hd,**o)
-DN=R(88);FW=R(208)
-M['Plank with arm lift']=Move([pl(DN,DN,t=.6,hold=.15),pl(FW,DN,t=.6,hold=.45),pl(DN,DN,t=.6,hold=.15),pl(DN,FW,t=.6,hold=.45)],'aapp',elbow=-1)
+# one arm forward, past the head, in line with the body; the arms take turns, quickly
+pl=lambda na,fa,**o:K(hi,ha,na,fa,(98,88.5),(98,88.5),**o)
+DN=('v',0,15,0,28.4);MD=('v',-13,11,-26,21);FW=('v',-20,-4,-41,-9)
+def lift(o):return [pl(*o(DN),t=.2,hold=.12),pl(*o(MD),t=.22),pl(*o(FW),t=.22,hold=.4),pl(*o(MD),t=.2)]
+M['Plank with arm lift']=Move(lift(lambda a:(a,DN))+lift(lambda a:(DN,a)),'vvpp',face=True)
 def lat(x,y,l,r,up=0,**o):
-    a=(('a',250,262),('a',290,278)) if up else (('a',138,252),('a',42,288))
+    a=(('a',258,268),('a',282,272)) if up else (('a',104,268),('a',76,272))
     return K((x,y),UP,*a,l,r,**o)
-s0=lambda **o:lat(50,HY,(44,FL),(56,FL),**o)
-M['Lunge, triceps press']=Move([s0(t=.35,hold=.05),lat(36,HY+2.3,(16,84),(56,FL),t=.35),lat(21.2,62.5,(1,FL),(56,FL),t=.4,hold=.15),lat(36,HY+2.3,(16,84),(56,FL),t=.35),s0(t=.55,hold=.05),s0(up=1,t=.55,hold=.15),
-  s0(t=.35,hold=.05),lat(64,HY+2.3,(44,FL),(84,84),t=.35),lat(78.8,62.5,(44,FL),(99,FL),t=.4,hold=.15),lat(64,HY+2.3,(44,FL),(84,84),t=.35),s0(t=.55,hold=.05),s0(up=1,t=.55,hold=.15)],'aapp',front=True,knee=1,hands='b')
+s0=lambda **o:lat(50,HY,(42.6,FL),(57.4,FL),**o)
+# a wide step to one side: that knee bends, the other leg stays straight; then the press
+def sl(m):
+    x=lambda v:50+m*(v-50);f=lambda *q,**o:lat(x(q[0]),q[1],*((q[2],q[3]) if m>0 else ((x(q[3][0]),q[3][1]),(x(q[2][0]),q[2][1]))),**o)
+    mid=lambda **o:f(35,HY+3.5,(20,82),(57.4,FL),**o)
+    return [s0(t=.4,hold=.1),mid(t=.4),f(16,69.5,(5,FL),(57.4,FL),t=.45,hold=.3),mid(t=.4),s0(t=.5,hold=.1),s0(up=1,t=.5,hold=.25)]
+M['Side lunge, press']=Move(sl(1)+sl(-1),'aapp',front=True,knee=1,hands='e')
 rw=lambda na,fa,**o:K((62,56),205,na,fa,(56,FL),(56,FL),head=200,**o)
 RU=('a',338,100)
 M['Bent-over row']=Move([rw(R(90),R(90),t=.55,hold=.1),rw(RU,R(90),t=.55,hold=.15),rw(R(90),R(90),t=.55,hold=.1),rw(R(90),RU,t=.55,hold=.15)],'aapp',knee=1,hands='d')
 CLASSIC=['Jumping jacks','Wall sit','Push-ups','Crunches','Step-ups','Squats','Triceps dips','Plank','High knees','Lunges','Push-up and rotation','Side plank']
-ADV=[('Reverse lunge and twist',30),('Side plank',30,'left'),('Push-up, row, burpee',60),('Side plank',30,'right'),('Deadlift, curl, press',60,'left'),('Deadlift, curl, press',60,'right'),('Plank with arm lift',30),('Lunge, triceps press',60),('Bent-over row',60)]
+ADV=[('Reverse lunge and twist',30),('Side plank',30,'left'),('Push-up, row, burpee',60),('Side plank',30,'right'),('Deadlift, curl, press',60,'left'),('Deadlift, curl, press',60,'right'),('Plank with arm lift',30),('Side lunge, press',60),('Bent-over row',60)]
 if __name__=='__main__':       # a check sheet: python3 exercises.py out.png [first] [last]
     import sys
     from PIL import Image,ImageDraw

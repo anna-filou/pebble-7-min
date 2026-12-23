@@ -17,15 +17,23 @@ def reach(base,t,l1,l2,bend):
     d=max(d,abs(l1-l2)+.5);c=(l1*l1+d*d-l2*l2)/(2*l1*d)
     j=add(base,ang(base,t)+bend*math.degrees(math.acos(max(-1,min(1,c)))),l1);return j,t
 LIMBS=('na','fa','nl','fl')        # near arm, far arm, near leg, far leg (front view: left, right)
-def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None):
+def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None,curl=0):
     """A key pose. A limb is (x, y): hand or foot there; or ('a', angle, angle) of its two
-    bones. t: seconds to the next pose; hold: seconds it stays."""
-    return dict(hip=hip,torso=torso,head=torso if head is None else head,na=na,fa=fa,nl=nl,fl=fl,t=t,hold=hold)
+    bones; or ('v', x, y, x, y): elbow and hand as seen from the shoulder, any length.
+    t: seconds to the next pose; hold: seconds it stays. curl: degrees the upper
+    back turns from the lower back."""
+    return dict(hip=hip,torso=torso,head=torso if head is None else head,na=na,fa=fa,nl=nl,fl=fl,t=t,hold=hold,curl=curl)
+def spine(hip,torso,curl):
+    """The points of the back, hip to shoulder: four bones that share the curl."""
+    if abs(curl)<1:return [hip,add(hip,torso,TORSO)]
+    P=[hip]
+    for i in range(4):P.append(add(P[-1],torso+curl*i/3,TORSO/4))
+    return P
 class Move:
     """modes: how a limb travels between poses. p: the hand or foot moves in a straight line,
     a: the bones turn, v: as seen when an arm sweeps towards the viewer."""
-    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=()):
-        s.modes,s.front,s.hands,s.props=modes,front,hands,props
+    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),face=False,plain=False):
+        s.modes,s.front,s.hands,s.props,s.face,s.plain=modes,front,hands,props,face,plain
         s.bend=(elbow,-elbow if front else elbow,knee,-knee if front else knee)
         T=[];P=[];now=0
         for k in keys:
@@ -42,13 +50,14 @@ class Move:
                 o.append(0 if u*w<=1e-9 else 3*(h1+h2)/((2*h2+h1)/u+(h2+2*h1)/w))
             s.D.append(o)
     def bases(s,hip,sh):
-        if s.front:return ((sh[0]-12,sh[1]+1),(sh[0]+12,sh[1]+1),(hip[0]-5.8,hip[1]),(hip[0]+5.8,hip[1]))
+        if s.front:return ((sh[0]-12,sh[1]+1),(sh[0]+12,sh[1]+1),(hip[0]-6.6,hip[1]),(hip[0]+6.6,hip[1]))
         return (sh,sh,hip,hip)
     def vec(s,k,prev):
-        o=[*k['hip'],k['torso'],k['head']];sh=add(k['hip'],k['torso'],TORSO)
+        o=[*k['hip'],k['torso'],k['head'],k['curl']];sh=spine(k['hip'],k['torso'],k['curl'])[-1]
         for i,(l,b) in enumerate(zip(LIMBS,s.bases(k['hip'],sh))):
             q=k[l];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
             if q[0]=='a':j=add(b,q[1],l1);e=add(j,q[2],l2)
+            elif q[0]=='v':j=(b[0]+q[1],b[1]+q[2]);e=(b[0]+q[3],b[1]+q[4])
             else:j,e=reach(b,q,l1,l2,s.bend[i])
             m=s.modes[i]
             if m=='p':o+=[*e]
@@ -63,12 +72,14 @@ class Move:
         t%=s.period;i=max(j for j in range(len(s.T)-1) if s.T[j]<=t);h=s.T[i+1]-s.T[i];u=(t-s.T[i])/h
         A,B,DA,DB_=s.P[i],s.P[i+1],s.D[i],s.D[i+1]
         v=[a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
-        hip=(v[0],v[1]);sh=add(hip,v[2],TORSO);J=dict(hip=hip,sh=sh,head=add(sh,v[3],NECK));q=4
+        hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=back[-1];J=dict(hip=hip,sh=sh,back=back,head=add(sh,v[3],NECK));q=5
         for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh))):
             l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN);m=s.modes[i]
             if m=='p':j,e=reach(b,(v[q],v[q+1]),l1,l2,s.bend[i]);q+=2
             if m=='v':j=(b[0]+v[q],b[1]+v[q+1]);e=(b[0]+v[q+2],b[1]+v[q+3]);q+=4
             if m=='a':j=add(b,v[q],l1);e=add(j,v[q+1],l2);q+=2
+            if s.front and i>1:  # a leg seen from the front is straight; one that bends gets shorter
+                d=math.dist(b,e);o=max(0,min(4,(34-d)*.4))*(1 if i==3 else -1);j=((b[0]+e[0])/2+o,(b[1]+e[1])/2)
             J[l]=(b,j,e)
         return J
     def shapes(s,t,mirror=False):
@@ -76,7 +87,7 @@ class Move:
         extra pixels of white edge)."""
         J=s.at(t);o=[];L=lambda pts,w,c=0,e=0:o.append(('line',list(pts),w,c,e))
         def bell(p):
-            if s.hands=='d':o.append(('dot',[p],13.6,1,1.5));o.append(('dot',[p],13.6,0,0));o.append(('dot',[p],4,1,0))
+            if s.hands in('d','e'):o.append(('dot',[p],13.6,1,1.5));o.append(('dot',[p],13.6,0,0));o.append(('dot',[p],4,1,0))
             if s.hands=='b':
                 L(((p[0]-8,p[1]),(p[0]+8,p[1])),4.5)
                 for d in(-9,9):o.append(('box',[(p[0]+d-2.2,p[1]-6),(p[0]+d+2.2,p[1]+6)],0,0,0))
@@ -84,19 +95,23 @@ class Move:
         H,S=J['hip'],J['sh']
         if s.front:
             L(J['nl'],WL);L(J['fl'],WL)
-            o.append(('poly',[(S[0]-10,S[1]),(S[0]+10,S[1]),(H[0]+11,H[1]+1),(H[0]-11,H[1]+1)],0,0,0))
+            o.append(('poly',[(S[0]-10,S[1]),(S[0]+10,S[1]),(H[0]+12,H[1]+1),(H[0]-12,H[1]+1)],0,0,0))
             o.append(('dot',[J['head']],2*HEAD,1,1.6));o.append(('dot',[J['head']],2*HEAD,0,0))
             for l in('na','fa'):L(J[l],WA,1,1.5);L(J[l],WA)
             L(((S[0]-12,S[1]+1),(S[0]+12,S[1]+1)),WA)
             bell(J['na'][2]);bell(J['fa'][2])
         else:
             same=lambda a,b:all(math.dist(p,q)<1 for p,q in zip(J[a],J[b]))
-            if not same('na','fa'):
-                L(J['fa'],WA);bell(J['fa'][2]);L((S,H),WT,1,1.4)
+            if s.plain:                 # both arms behind the body: only their outline shows
+                L(J['fa'],WA);L(J['na'],WA)
+            elif not same('na','fa'):
+                L(J['fa'],WA);bell(J['fa'][2]);L(J['back'],WT,1,1.4)
             if not same('nl','fl'):L(J['fl'],WL);L(J['nl'],WL,1,1.4)
-            L((S,H),WT);L(J['nl'],WL)
-            o.append(('dot',[J['head']],2*HEAD,1,1.6));o.append(('dot',[J['head']],2*HEAD,0,0))
-            L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+            L(J['back'],WT);L(J['nl'],WL)
+            head=[('dot',[J['head']],2*HEAD,1,1.6),('dot',[J['head']],2*HEAD,0,0)]
+            if not s.face:o+=head       # face: the head in front of the arms
+            if not s.plain:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+            if s.face:o+=head
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
 def draw(d,sh,ox,oy,k,S):

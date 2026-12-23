@@ -49,6 +49,16 @@ store listing). The figures are our own drawings; don't copy its artwork.
   approved this version yet. `poses.py` has the old thin figures of mockups 1 to 23.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.
+- From the owner's corrections: seen from the front, legs are straight (jumping
+  jacks) and a bent leg points at the viewer; the side lunge's long leg is
+  completely straight; the side plank is simple (forearm on the floor, other hand
+  on the hip); the crunch curls the upper back only; the head stays in line with
+  the body in planks. Mockup 26 shows four of these; 24 and 25 are older.
+- How the Advanced exercises go (from search extracts of a playerstrust.com page
+  that quotes the Times; the article itself can't be read from here): plank with
+  arm lift alternates arms quickly; the side lunge is a wide step, stand up, press
+  overhead, lower to the shoulders, other side; the twist brings the elbow to the
+  front foot, then an arm up to the ceiling.
 - No rounded corners: they don't fit the Pebble look (owner's rule).
 - A round or framed countdown starts full and empties counterclockwise from
   12 o'clock (a bottom bar empties towards the left), as in
