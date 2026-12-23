@@ -41,15 +41,34 @@ lu=[K((38,HY),UP,AL,AL,(38,FL),(38,FL),.3,.12),K((44,HY+2),UP,AL,AL,(62,83),(38,
 M['Lunges']=Move(lu+[swap(q) for q in lu],'aapp',knee=-1)
 pr=K(hi,ha,(34,HAND),(34,HAND),(98,88.5),(98,88.5),.6,.05,head=ha-4)
 M['Push-up and rotation']=Move([pr,P(lo,la,t=.55,head=la+4),dict(pr,t=.6),K(hi,ha,R(274),(34,HAND),(98,88.5),(98,88.5),.6,.4,head=ha-4)],'vppp',elbow=-1)
-# elbow under the shoulder, forearm on the floor, the other hand on the hip
-h,a=plank(66)
-M['Side plank']=Move([K(h,a,('v',14,-19,26,3),('v',0,24,-15,24.6),(98,88.5),(98,88.5),1,head=a)],'vvpp',plain=True)
+class SidePlank:
+    """The front view of a standing figure, tipped onto its side: the chest faces the viewer.
+    top: hip, up or along (the free arm). fore: side or front (the forearm on the floor)."""
+    period=1
+    def __init__(s,top='hip',fore='side',up=25):
+        s.top,s.fore,s.up=top,fore,up
+    def shapes(s,t,mirror=False):
+        th=next(a/10 for a in range(100,400) if 69*sin(a/10)>=s.up-1+6*cos(a/10))
+        y0=FL-6*cos(th);P=lambda u,v:(99-u*cos(th)+v*sin(th),y0-u*sin(th)-v*cos(th))  # u: from the feet, v: upwards
+        o=[];L=lambda pts,w,c=0,e=0:o.append(('line',list(pts),w,c,e))
+        A,B=P(69,12),P(69,-12)
+        L((P(40,6.6),P(0,6.6)),WL);L((P(40,-6.6),P(0,-6.6)),WL)
+        o.append(('poly',[P(69,10),P(69,-10),P(39,-12),P(39,12)],0,0,0))
+        E=(B[0],HAND);L((B,E),WA)
+        L((E,(E[0]-15,E[1])) if s.fore=='side' else (E,(E[0]-3,E[1]-.5)),WA if s.fore=='side' else WA+2.5)
+        L((A,B),WA)
+        o.append(('dot',[P(69+NECK,0)],2*HEAD,1,1.6));o.append(('dot',[P(69+NECK,0)],2*HEAD,0,0))
+        if s.top=='hip':L((A,P(56,25),P(43,11)),WA)
+        if s.top=='up':L((A,(A[0],A[1]-29)),WA)
+        if s.top=='along':L((P(66,14.5),P(38,17.5)),WA,1,1.5);L((A,P(66,14.5),P(38,17.5)),WA)
+        if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
+        return o
+M['Side plank']=SidePlank()
 # --- Advanced, after the New York Times chart
 D1=('a',93,88)
-EL=('v',2,16.5,16,18.5)      # elbow on the floor by the front foot, forearm forward
 rl=[K((52,HY),UP,D1,D1,(52,FL),(52,FL),.35,.15),K((44,HY+4),290,D1,D1,(52,FL),(28,82),.45),
-    K((35,64),377,EL,(86,HAND),(50,FL),(-3,87.5),.6,.4,head=368),          # elbow down to the front foot
-    K((35,66),350,('v',0,-15,0,-29),(80,HAND),(50,FL),(-3,87.5),.55,.6,head=342),   # same arm up to the ceiling
+    K((35,66),350,('v',2,14.5,4,29),(80,HAND),(50,FL),(-3,87.5),.6,.3,head=352),     # both hands on the floor
+    K((35,66),350,('v',0,-15,0,-29),(80,HAND),(50,FL),(-3,87.5),.55,.6,head=342),   # one arm up to the ceiling
     K((44,HY+4),295,D1,D1,(52,FL),(28,82),.4)]
 M['Reverse lunge and twist']=Move(rl+[swap(q) for q in rl],'vvpp',elbow=1,knee=-1)
 G=(34,DB);hb,hba=plank(60.5);lb,lba=plank(76)
@@ -68,7 +87,7 @@ DN=('v',0,15,0,28.4);MD=('v',-13,11,-26,21);FW=('v',-20,-4,-41,-9)
 def lift(o):return [pl(*o(DN),t=.2,hold=.12),pl(*o(MD),t=.22),pl(*o(FW),t=.22,hold=.4),pl(*o(MD),t=.2)]
 M['Plank with arm lift']=Move(lift(lambda a:(a,DN))+lift(lambda a:(DN,a)),'vvpp',face=True)
 def lat(x,y,l,r,up=0,**o):
-    a=(('a',258,268),('a',282,272)) if up else (('a',104,268),('a',76,272))
+    a=(('v',-3,-17,-3,-36),('v',3,-17,3,-36)) if up else (('v',-3.6,14.5,-4.1,.5),('v',3.6,14.5,4.1,.5))  # straight up
     return K((x,y),UP,*a,l,r,**o)
 s0=lambda **o:lat(50,HY,(42.6,FL),(57.4,FL),**o)
 # a wide step to one side: that knee bends, the other leg stays straight; then the press
@@ -76,7 +95,7 @@ def sl(m):
     x=lambda v:50+m*(v-50);f=lambda *q,**o:lat(x(q[0]),q[1],*((q[2],q[3]) if m>0 else ((x(q[3][0]),q[3][1]),(x(q[2][0]),q[2][1]))),**o)
     mid=lambda **o:f(35,HY+3.5,(20,82),(57.4,FL),**o)
     return [s0(t=.4,hold=.1),mid(t=.4),f(16,69.5,(5,FL),(57.4,FL),t=.45,hold=.3),mid(t=.4),s0(t=.5,hold=.1),s0(up=1,t=.5,hold=.25)]
-M['Side lunge, press']=Move(sl(1)+sl(-1),'aapp',front=True,knee=1,hands='e')
+M['Side lunge, press']=Move(sl(1)+sl(-1),'vvpp',front=True,knee=1,hands='e')
 rw=lambda na,fa,**o:K((62,56),205,na,fa,(56,FL),(56,FL),head=200,**o)
 RU=('a',338,100)
 M['Bent-over row']=Move([rw(R(90),R(90),t=.55,hold=.1),rw(RU,R(90),t=.55,hold=.15),rw(R(90),R(90),t=.55,hold=.1),rw(R(90),RU,t=.55,hold=.15)],'aapp',knee=1,hands='d')

@@ -51,9 +51,12 @@ store listing). The figures are our own drawings; don't copy its artwork.
   throughout, also in the burpee. The plank's arm lift goes forward.
 - From the owner's corrections: seen from the front, legs are straight (jumping
   jacks) and a bent leg points at the viewer; the side lunge's long leg is
-  completely straight; the side plank is simple (forearm on the floor, other hand
-  on the hip); the crunch curls the upper back only; the head stays in line with
-  the body in planks. Mockup 26 shows four of these; 24 and 25 are older.
+  completely straight, and its press goes straight up (elbows not out); the side
+  plank is the front-facing figure tipped onto its side (from the side it looks like
+  a push-up), forearm on the floor, three candidates for the free arm in mockup 27;
+  the twist has straight arms on the floor (no elbow to the instep, although the
+  article's name has it); the crunch curls the upper back only; the head stays in line with
+  the body in planks. Newest: mockups 27 and 28; 24 to 26 are older.
 - How the Advanced exercises go (from search extracts of a playerstrust.com page
   that quotes the Times; the article itself can't be read from here): plank with
   arm lift alternates arms quickly; the side lunge is a wide step, stand up, press
@@ -133,8 +136,8 @@ design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
                        (mockups 1 to 8), variations.py (9 to 11),
                        frame.py (12 and 13), square.py (14 to 17),
-                       bar.py (18 to 21), plain.py (22 and 23) and
-                       moves.py (24 and 25)
+                       bar.py (18 to 21), plain.py (22 and 23),
+                       moves.py (24 to 26 and 28) and sideplank.py (27)
 ```
 
 ## Lessons from all PET Projects apps
