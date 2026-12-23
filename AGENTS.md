@@ -37,10 +37,12 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Decided by the owner
 
 - Name: 7 Min Workout.
-- Layout: name above the figure, the countdown in thick colour. Two candidates:
-  a square frame around everything (mockups 14 to 17; the owner liked them) and
-  a thick bar at the bottom only (mockups 18 to 21). Latest: the frame as a
-  coloured bar alone, no black lines or dots (mockups 22 and 23).
+- Look: P2 in mockup 22. The name above the figure on white, and the countdown
+  as a thick square frame of plain colour (no black lines): Orange #FF5500 for
+  work, Blue Moon #0055FF for rest. Seconds in the bottom right corner.
+- The figures move smoothly between key poses (joints interpolated); the poses
+  and the placement rule (clear of the seconds) are in `tools/mockup/moves.py`,
+  shown in mockups 24 and 25. The owner has not approved the figures yet.
 - No rounded corners: they don't fit the Pebble look (owner's rule).
 - A round or framed countdown starts full and empties counterclockwise from
   12 o'clock (a bottom bar empties towards the left), as in
@@ -115,7 +117,8 @@ design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
                        (mockups 1 to 8), variations.py (9 to 11),
                        frame.py (12 and 13), square.py (14 to 17),
-                       bar.py (18 to 21) and plain.py (22 and 23)
+                       bar.py (18 to 21), plain.py (22 and 23) and
+                       moves.py (24 and 25)
 ```
 
 ## Lessons from all PET Projects apps

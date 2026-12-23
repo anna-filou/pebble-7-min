@@ -67,6 +67,9 @@ class Scr:
                 for a,b in P:d.ellipse([a-w*S/2,b-w*S/2,a+w*S/2,b+w*S/2],fill=c)
             for kind,pts in q['props']:
                 if kind=='line':ln(pts,lw*.5)
+                elif kind=='disc':  # a dumbbell left on the floor
+                    x,y=T(pts[0]);u=size*.075*S
+                    for z,col in((1.35*u,c),(.4*u,bg)):d.ellipse([x-z,y-z,x+z,y+z],fill=col)
                 else:
                     d.polygon([T(t) for t in pts],fill=(c if s.bw else LG));ln(pts+pts[:1],lw*.3)
             ln([q['neck'],q['hip']],lw*1.15)
