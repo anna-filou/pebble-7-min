@@ -4,6 +4,7 @@
 #
 # An exercise with two sides is drawn for the left. From the front, the left is on the left of
 # the screen, as in a mirror. From the side, the figure faces left, so its left arm and leg are near.
+# Solid ones (seen from an angle) are as in reality.
 from exercises import *
 def T(turn,x,y,X,Y):
     """An arm or leg as seen from the front ('v'), turned with a body that leans over."""
@@ -25,9 +26,9 @@ M['Inchworms']=Move([K((97,HY-.6),UP,(96,49.2),(96,49.2),(97,FL-.6),(97,FL-.6),.
 M['Supermans']=Move([K((56,87),180,R(178),R(178),R(1),R(1),.7,.15,head=182),K((56,88),186,R(203),R(203),R(341),R(341),.7,.5,head=212,curl=22)],'aaaa')
 circle=[('v',12.5+1.5*cos(a),1+4.5*sin(a),25+3*cos(a),1+9*sin(a)) for a in range(0,360,45)]
 M['Arm circles']=Move([K((50,HY),UP,flip(q),q,(42.6,FL),(57.4,FL),.15) for q in circle],'vvpp',front=True)
-toes=lambda J,t:((),[line(J['nl'][2],(J['nl'][2][0]+3,J['nl'][2][1]-9),8)])
-rh,ra=plank(62,94,FL-.5)
-M['Reverse plank']=Move([still(rh,ra,('a',86,90),('a',86,90),(94,FL-.5),(94,FL-.5),head=ra+16)],extra=toes)
+def rp(h,a,**o):return K(h,a,(35.3,HAND),(35.3,HAND),(94,FL-.5),(94,FL-.5),t=.8,**o)
+rh,ra=plank(62,94,FL-.5)                                    # from sitting up to a straight body, face up
+M['Reverse plank']=Move([rp((55,84.5),250,head=258,hold=.3),rp(rh,ra,head=ra-22,hold=2)],'pppp',elbow=-1,knee=1)
 M['Overhead arm claps']=Move([K((50,HY),UP,R(178),R(2),(42.6,FL),(57.4,FL),.42,.05),K((50,HY),UP,('a',286,302),('a',254,238),(42.6,FL),(57.4,FL),.42,.08)],'aapp',front=True,behind=True)
 
 # --- Lower body
@@ -39,10 +40,9 @@ def side_lunge(m):
 M['Side lunges']=Move(side_lunge(1)[:4]+side_lunge(-1)[:4],'vvpp',front=True)
 br=lambda h,a,**o:K(h,a,(57,HAND),(57,HAND),(75,FL),(75,FL),head=183,**o)
 M['Glute bridges']=Move([br((56,86),180,t=.6,hold=.1),br((54.4,74.5),156.5,t=.6,hold=.35)],'pppp',elbow=-1,knee=-1)
-toe=(57.5,FL+1.2)
-heel=lambda J,t:([line(J['nl'][2],toe,8)],())
+foot=lambda J,t:([line(J['nl'][2],(60,FL+.8),9)],())         # the toes stay on the floor
 ca=lambda x,y,**o:K((x,y-39.9),UP,DOWN,DOWN,(x,y),(x,y),**o)
-M['Calf raises']=Move([ca(46,FL-1,t=.5,hold=.12),ca(49.5,FL-10.5,t=.55,hold=.3)],'aapp',extra=heel)
+M['Calf raises']=Move([ca(46,FL-.6,t=.5,hold=.15),ca(50.5,FL-10.5,t=.55,hold=.35)],'aapp',extra=foot)
 QH=(62,FL-20)                                               # on hands and knees, facing left
 QS=add(QH,196.5,TORSO);QA=(QS[0],HAND);KN=('a',90,2)
 quad=lambda na=QA,fa=QA,nl=KN,fl=KN,**o:K(QH,196.5,na,fa,nl,fl,**{'head':192,**o})
@@ -69,13 +69,14 @@ FLOOR=('a',3,3)                                             # an arm on the floo
 lie=lambda nl,fl,na=FLOOR,fa=FLOOR,**o:K((55,85.5),180,na,fa,nl,fl,**{'head':182,**o})
 M['Leg raises']=Move([lie(R(2),R(2),t=.8,hold=.05),lie(R(-88),R(-88),t=.85,hold=.15)],'aaaa')
 M['Flutter kicks']=Move([lie(R(-8),R(-30),t=.28,head=204,curl=22),lie(R(-30),R(-8),t=.28,head=204,curl=22)],'aaaa')
-def twist(m,**o):                                           # seen from the front, the knees towards the viewer
-    L_,R_=('v',-9,-10,-7,8),('v',9,-10,7,8);x=50+23*m;y=71 if m else 60;a=UP+14*m;sh=add((50,80),a,TORSO+UP4);l,r=sides(sh,a,12,-1)
-    f=lambda b,o_:('v',(x-b[0])/2+o_,(y-b[1])/2+(5 if abs(m)<1 else 2),x-b[0],y-b[1])
-    return K((50,80),a,f(l,-6 if m<=0 else 0),f(r,6 if m>=0 else 0),L_,R_,**o)
-M['Russian twists']=Move([twist(-1,t=.3,hold=.12),twist(0,t=.3),twist(1,t=.3,hold=.12),twist(0,t=.3)],'vvvv',front=True,bent=True,over=True)
-ht=lambda n,f,c,**o:K((52,85),180,(n,HAND-2),(f,HAND-2),(67,FL),(67,FL),head=212+c,curl=30+c,**o)
-M['Heel touches']=Move([ht(59,47,4,t=.4,hold=.12),ht(47,59,4,t=.4,hold=.12)],'pppp',elbow=-1,knee=-1)
+ALL=('la','ra','ll','rl')
+def twist(m,**o):                                           # leaning back, both hands to one side
+    h=(-3,20,18*m) if m else (5,29,0);return K3((0,10,0),-42,h,h,(29,14,5),(29,14,-5),turn=-70*m,**o)
+M['Russian twists']=Solid([twist(1,t=.35,hold=.15),twist(0,t=.35),twist(-1,t=.35,hold=.15),twist(0,t=.35)],35,20,60,91,lines=ALL)
+def ht(m,**o):                                              # on the back, bending to one side
+    NEAR,FAR=(6,5),(-6,8);a,b=(NEAR,FAR) if m>0 else (FAR,NEAR)
+    return K3((0,9.5,0),-72,(*a,14),(*b,-14),(18,5.3,8),(18,5.3,-8),side=17*m,nod=12,**o)
+M['Heel touches']=Solid([ht(1,t=.4,hold=.15),ht(-1,t=.4,hold=.15)],180,45,42,86,lines=ALL)
 UPA,TAB=R(272),('a',274,2)                                  # arms up, and the legs like a table
 OVER,LONG=R(184),R(357)
 M['Dead bug']=Move([lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(TAB,LONG,OVER,UPA,t=.6,hold=.2),lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(LONG,TAB,UPA,OVER,t=.6,hold=.2)],'aaaa')
@@ -112,9 +113,9 @@ sky=K((50,51),UP,('v',-7,13,-12,24),('v',7,13,12,24),(36,FL-9),(64,FL-9),.24)
 M['Skaters']=Move([skate(1,t=.24,hold=.16),sky,skate(-1,t=.24,hold=.16),sky],'vvpp',front=True)
 js=lambda h,a,arm,f=FL,**o:K(h,a,arm,arm,(50,f),(50,f),**o)
 M['Jump squats']=Move([js((50,HY),UP,R(95),t=.5),js((34,70),307,R(358),t=.32,hold=.12,head=300),js((49,HY),275,R(95),t=.17),js((50,HY-13),UP,R(118),FL-13,t=.18),js((49.5,HY+1),272,R(100),t=.12)],'aapp',knee=-1)
-def jack(n,f,y=0,**o):                                      # seen a little from above, so the feet part up and down
-    return K((hi[0],hi[1]-y),ha,(34,HAND+1),(37,HAND-2),(98,n),(98,f),head=ha-4,**o)
-M['Plank jacks']=Move([jack(88.5,88.5,t=.17,hold=.06),jack(91,83,3,t=.17),jack(98,78,t=.17,hold=.06),jack(91,83,3,t=.17)],'pppp',elbow=-1)
+def jack(z,y=0,**o):                                        # seen from behind and above, so the feet part
+    a=22.4;return K3((39.9*cos(a),6+y+39.9*sin(a),0),90-a,(65,4.3,12),(65,4.3,-12),(0,6+y,z),(0,6+y,-z),nod=-6,poles=dict(la=(1,0,0),ra=(1,0,0)),**o)
+M['Plank jacks']=Solid([jack(5,t=.17,hold=.12),jack(15,4,t=.17),jack(25,t=.17,hold=.12),jack(15,4,t=.17)],-37,27,85,86)
 GN,GF=('a',72,292),('a',62,300);HIT=('a',-3,-2)             # fists up, and a punch
 box_=lambda n,f,a,x=0,**o:K((48+x,HY+2.5),a,n,f,(38,FL),(61,FL),**o)
 M['Shadow boxing']=Move([box_(GN,GF,272,t=.16,hold=.1),box_(HIT,GF,280,2,t=.18,hold=.1),box_(GN,GF,272,t=.16,hold=.1),box_(GN,HIT,280,2,t=.18,hold=.1)],'aapp',knee=-1)
@@ -141,15 +142,18 @@ def steam(m,**o):                                           # the right knee com
     k=('v',-9*m,-9,-7*m,10)
     return K((50,HY),a,l,r,k if m<0 else STL,k if m>0 else STR,**o)
 M['Steam engine']=Move([steam(0,t=.32,hold=.04),steam(1,t=.32,hold=.1),steam(0,t=.32,hold=.04),steam(-1,t=.32,hold=.1)],'vvvv',front=True,bent=True,over=True,behind=True)
-def mill(m,**o):a=UP-84*m;return K((50+5*m,HY+6),a,('a',180-88*m,180-90*m),('a',-88*m,-90*m),(26,FL),(74,FL),**o)
-M['Windmill']=Move([mill(0,t=.55,hold=.05),mill(1,t=.55,hold=.25),mill(0,t=.55,hold=.05),mill(-1,t=.55,hold=.25)],'aapp',front=True)
+def mill(m,**o):                                            # the arms stay in line with the shoulders
+    lean,side,turn=85*abs(m),28*m,-88*m;hip=(-8*abs(m),43,0);f,u,l=turned(lean,side,turn)
+    L_,R_=[tuple(hip[i]+(TORSO+1)*u[i]+q*41*l[i] for i in range(3)) for q in(1,-1)]
+    return K3(hip,lean,L_,R_,(0,5.3,24),(0,5.3,-24),side=side,turn=turn,**{'t':.2,**o})
+M['Windmill']=Solid([mill(q*m,hold=h) for m in(1,-1) for q,h in((0,.05),(.33,0),(.67,0),(1,.25),(.67,0),(.33,0))],90,5,joined=True)
 lj=[K((60,70),UP,F1,B1,(81,FL),(35,88.5),.2,.12),K((60,HY-3),UP,DOWN,DOWN,(66,FL-9),(52,FL-9),.2)]
 M['Lunge jumps']=Move(both(lj),'aapp',knee=-1)
 
 # --- Stretching
 M['Forward fold']=Move([still((44,50.2),10,(59,HAND),(59,HAND),(50,FL),(50,FL),head=78,curl=46)],'pppp',elbow=1,knee=-1)
 M['Downward dog']=Move([still((66,55),142,(20.5,HAND),(20.5,HAND),(86,FL),(86,FL),head=136)],'pppp')
-M["Child's pose"]=Move([still((82,77),173,(24,HAND),(24,HAND),('a',142,2),('a',142,2),head=168)],'ppaa',elbow=-1,behind=True)
+M["Child's pose"]=Move([still((82,77),170,(24,HAND-.5),(24,HAND-.5),('a',142,2),('a',142,2),head=172)],'ppaa',elbow=-1)
 M['Cobra']=Move([still((58,87),196,(31,HAND),(31,HAND),R(3),R(3),head=262,curl=62)],'ppaa',elbow=-1)
 cat=lambda a,c,look,**o:K(QH,a,QA,QA,KN,KN,head=look,curl=c,**o)
 M['Cat-cow']=Move([cat(234,-75,138,t=1.1,hold=.5),cat(159,75,228,t=1.1,hold=.5)],'ppaa',elbow=-1)
@@ -164,11 +168,15 @@ front=lambda na,fa,a=UP,**o:still((50,HY),a,na,fa,S_['nl'],S_['fl'],**o)
 M['Shoulder stretch']=Move([front(('v',15,6,30,9),('v',-1,15,-10.5,4))],'vvpp',front=True)
 M['Triceps stretch']=Move([front(('v',-1,-15,8,-26),('v',3,-15,-9,-23))],'vvpp',front=True,behind=True)
 M['Side bend']=Move([front(('v',-6,14,9,20),('a',250,212),246)],'vapp',front=True,behind=True)
-M['Seated twist']=Move([still((62,84),274,('v',-6,13,-19,17),('v',9,14,18,33),(42,FL),R(178),head=268)],'vvpa',knee=1)
+SIT=dict(ll=(17,5.3,-13),rl=(39,6,-6))                      # the left foot over the right leg
+M['Seated twist']=Solid([K3((0,10,0),0,(10,30,10),(16,31,-6),t=.8,hold=.3,**SIT),K3((0,10,0),-4,(-20,4.3,12),(16,24,14),turn=-65,t=.8,hold=1.8,**SIT)],30,15,65,90,lines=ALL)
 M['Pigeon pose']=Move([still((58,83.5),234,(36,HAND),(36,HAND),('v',-20,3,-4,6),R(7),head=246)],'ppva',elbow=-1,over=True)
 M['Tree pose']=Move([still((50,HY),UP,('a',286,302),('a',254,238),('v',-18,9,2,20),(52,FL))],'aavp',front=True,bent=True,behind=True)
 M['Warrior II']=Move([still((44,66),UP,R(180),R(0),(16,FL),(84,FL))],'aapp',front=True,bent=True,knee=1)
 M['Neck stretch']=Move([front(('v',-9,-12,4,-24.5),('v',3,14.5,4,29),head=246)],'vvpp',front=True,behind=True)
-M['Chest stretch']=Move([still((50,HY),268,('a',148,142),('a',148,142),(50,FL),(50,FL),head=264)],'aapp')
-M['Thread the needle']=Move([still((62,FL-20),153,('a',18,8),(8,HAND),KN,KN,head=172)],'apaa',elbow=-1)
+def door(x,lean,**o):                                       # the forearms stay on the door frame
+    return K3((x,43,0),lean,(-3,87,27),(-3,87,-27),(-14,5.3,14),(18,5.3,-14),nod=-lean*.7,poles=dict(la=(0,-1,.3),ra=(0,-1,-.3)),t=.8,**o)
+M['Chest stretch']=Solid([door(-3,0,hold=.3),door(5,15,hold=1.8)],65,6,50,91.5,joined=True,props=[(-6,z,106,6.5) for z in(36,-36)])
+AF_=dict(ll=(-20,5.3,6.6),rl=(-20,5.3,-6.6),poles=dict(ll=(0,-1,0),rl=(0,-1,0)),t=.9)
+M['Thread the needle']=Solid([K3((0,25.3,0),74,(30,4.3,12),(30,4.3,-12),hold=.3,**AF_),K3((-2,25.3,0),110,(22,4.3,-32),(44,4.3,-16),turn=55,hold=1.8,**AF_)],155,15,40,87)
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py

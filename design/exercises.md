@@ -2,7 +2,7 @@
 
 All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
 chair. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
-**Holds still** means that the figure doesn't move, so it is quick to draw and very small.
+**Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
 
@@ -103,7 +103,7 @@ those out comes later (the owner's idea).
 | Tree pose | On one leg, the other foot against it | Holds still, L/R |
 | Warrior II | Wide lunge, arms out to the sides | Holds still, L/R |
 | Neck stretch | Pull the head gently to one side | Holds still, L/R |
-| Chest stretch | Hands together behind the back, arms up | Holds still |
+| Chest stretch | Forearms on a door frame, lean forward | Holds still |
 | Thread the needle | On hands and knees, one arm under the body | Holds still, L/R |
 
 ## Left out
@@ -130,5 +130,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 77 figures take 81 KB: about 1 KB for a moving one
-of the random workouts, and 0.2 KB for one that holds still.
+The Pebble store allows 256 KB of resources. All 77 figures take 101 KB: about 1 KB for a moving one
+of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

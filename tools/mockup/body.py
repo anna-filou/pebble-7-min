@@ -78,11 +78,14 @@ class Move:
                     if prev:a=prev[len(o)]+(a-prev[len(o)]+180)%360-180
                     o.append(a)
         return o
-    def at(s,t):
-        """The joints at time t (seconds)."""
+    def values(s,t):
+        """The numbers of the pose at time t (seconds), in the order of vec."""
         t%=s.period;i=max(j for j in range(len(s.T)-1) if s.T[j]<=t);h=s.T[i+1]-s.T[i];u=(t-s.T[i])/h
         A,B,DA,DB_=s.P[i],s.P[i+1],s.D[i],s.D[i+1]
-        v=[a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
+        return [a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
+    def at(s,t):
+        """The joints at time t (seconds)."""
+        v=s.values(t)
         hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=s.shoulder(back[-1],v[2]);J=dict(hip=hip,torso=v[2],sh=sh,back=back,head=add(sh,v[3],NECKF if s.front else NECK));q=5
         for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh,v[2]))):
             l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN);m=s.modes[i]
@@ -142,6 +145,63 @@ class Move:
         o+=top
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
+def K3(hip,lean,la,ra,ll,rl,side=0,turn=0,nod=0,tilt=0,t=.5,hold=0,poles={}):
+    """A key pose in space: (forward, up, to the person's left) from a spot on the floor.
+    hip: the middle of the hips. lean: degrees the torso leans forward (90: face down, -90: on
+    the back); side: to the left; turn: the shoulders turn to the right. nod, tilt: the head,
+    forward and to the left of the torso. la, ra, ll, rl: the hands and feet. poles: which way
+    an elbow or knee points, if not back and down, or forward and up."""
+    d=dict(la=(-1,-.6,.5),ra=(-1,-.6,-.5),ll=(1,1,0),rl=(1,1,0));d.update(poles)
+    return dict(n=[*hip,lean,side,turn,nod,tilt,*la,*ra,*ll,*rl,*d['la'],*d['ra'],*d['ll'],*d['rl']],t=t,hold=hold)
+def turned(lean,side,turn):
+    """The torso's own forward, up and left."""
+    f=(cos(lean),-sin(lean),0);u=(sin(lean),cos(lean),0);l=(0,0,1);mix=lambda a,p,b,q:tuple(p*x+q*y for x,y in zip(a,b))
+    u,l=mix(u,cos(side),l,sin(side)),mix(l,cos(side),u,-sin(side))
+    return mix(f,cos(turn),l,-sin(turn)),u,mix(l,cos(turn),f,sin(turn))
+class Solid(Move):
+    """An exercise seen from an angle. view: 0 is from the person's left, as in the side views; 90
+    from the front, 180 from the right, -90 from behind. above: degrees the viewer looks down.
+    x, y: where the spot on the floor is drawn. order: the parts from back to front, or None to
+    work it out. lines: the limbs with a white edge where they cross the body. joined: no edge
+    between the arms and the shoulders. props: grey posts, (forward, left, height, width)."""
+    def __init__(s,keys,view,above=0,x=50,y=95,order=None,lines=('la','ra'),joined=False,props=()):
+        s.view,s.above,s.x,s.y,s.order,s.lines,s.joined,s.bars=view,above,x,y,order,lines,joined,props
+        Move.__init__(s,keys)
+    def vec(s,k,prev):return k['n']
+    def flat(s,p):
+        """x and y on the screen, and how close to the viewer."""
+        X,Y,Z=p;c=X*sin(s.view)+Z*cos(s.view)
+        return s.x-X*cos(s.view)+Z*sin(s.view),s.y-Y*cos(s.above)+c*sin(s.above),c*cos(s.above)+Y*sin(s.above)
+    def joints(s,t):
+        v=s.values(t);hip=v[:3];f,u,l=turned(*v[3:6]);go=lambda p,*w:tuple(p[i]+sum(k*a[i] for k,a in w) for i in range(3))
+        sh=go(hip,(TORSO+1,u));hf,hu,hl=turned(v[3]+v[6],v[4]+v[7],0);side=(0,0,1)
+        J=dict(hip=hip,sh=sh,head=go(sh,(NECK-2,hu)));b=dict(la=go(sh,(12,l)),ra=go(sh,(-12,l)),ll=go(hip,(6.6,side)),rl=go(hip,(-6.6,side)))
+        for i,n in enumerate(('la','ra','ll','rl')):
+            e=tuple(v[8+3*i:11+3*i]);p=v[20+3*i:23+3*i];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
+            d=math.dist(b[n],e);w=[(x-y)/d for x,y in zip(e,b[n])];D=min(d,l1+l2-.05);D=max(D,abs(l1-l2)+.5);e=go(b[n],(D,w))
+            q=sum(x*y for x,y in zip(p,w));p=[x-q*y for x,y in zip(p,w)];q=math.hypot(*p) or 1
+            c=(l1*l1+D*D-l2*l2)/(2*l1*D);J[n]=(b[n],go(b[n],(l1*c,w),(l1*math.sqrt(max(0,1-c*c))/q,p)),e)
+        return J
+    def shapes(s,t,mirror=False):
+        J=s.joints(t);F=lambda p:s.flat(p)[:2];z={}
+        o=[('box',[(F((X,h,Z))[0]-w/2,F((X,h,Z))[1]),(F((X,h,Z))[0]+w/2,F((X,0,Z))[1])],0,2,0) for X,Z,h,w in s.bars]
+        for n in('la','ra','ll','rl'):z[n]=s.flat(J[n][1])[2]
+        mid=[(a+b)/2 for a,b in zip(J['hip'],J['sh'])];z['body']=s.flat(mid)[2];z['head']=s.flat(J['head'])[2]
+        order=s.order or sorted(z,key=z.get);seen=set()
+        for n in order:
+            if n=='body':
+                a,b,c,d=[F(p) for p in(J['la'][0],J['ra'][0],J['rl'][0],J['ll'][0])];S,H=F(J['sh']),F(J['hip'])
+                sm=lambda p,q,k:tuple(x+(y-x)*k for x,y in zip(p,q));a_,b_=sm(S,a,.8),sm(S,b,.8)
+                if seen&{'la','ra','head'}:o.append(('line',[H,S],WT-3,1,1.4));o.append(('line',[a,b],WA,1,1.4))
+                o+=[('poly',[a_,b_,c,d],0,0,0),('line',[H,S],WH,0,0),('line',[a,b],WA,0,0),('line',[c,d],WL+1,0,0)]
+            elif n=='head':o+=[('dot',[F(J['head'])],2*HEAD,1,1.6),('dot',[F(J['head'])],2*HEAD,0,0)]
+            else:
+                w=WA if n in('la','ra') else WL;P=[F(p) for p in J[n]]
+                if n in s.lines or 'body' not in seen and seen:o.append(('line',P,w,1,1.4))
+                o.append(('line',P,w,0,0))
+                if s.joined and n in('la','ra') and 'body' in seen:o.append(('line',[P[0],F(J['sh'])],WA,0,0))
+            seen.add(n)
+        return [(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o] if mirror else o
 class Turned:
     """A move seen from the front, on its side on the floor, with the head to the right."""
     def __init__(s,move,x,y):s.move,s.x,s.y,s.period=move,x,y,move.period

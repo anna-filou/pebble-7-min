@@ -106,6 +106,11 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
+- Only calf raises shows a foot; other figures have none. An exercise that is unclear from the side or
+  the front (Russian twists, plank jacks, seated twist...) is drawn from an angle, with poses in space
+  (`Solid` in `body.py`), and a pose that is hard to read shows how to get into it. An arm passes in
+  front of the head, never behind it so that the hand comes out on the other side.
+  Arms behind the back are unreadable, so the chest stretch is the one in a doorway.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.
 - From the owner's corrections: seen from the front, legs are straight (jumping
@@ -161,7 +166,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 81 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 101 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.
