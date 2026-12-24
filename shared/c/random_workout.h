@@ -10,7 +10,7 @@ typedef enum {
   NONE  // never in a random workout
 } WorkoutType;
 
-#define MAX_RANDOM_STEPS 120  // 30 minutes of 15 seconds each, without rests
+#define MAX_RANDOM_STEPS 240  // 60 minutes of 15 seconds each, without rests
 
 typedef struct {
   unsigned char id;    // its place in exercise_list.h

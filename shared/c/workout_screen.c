@@ -108,6 +108,7 @@ static GBitmap *s_dots;        // a tile for the part of the progress bar that i
 
 static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
+static char s_name[NAME_BYTES];         // of the exercise that is shown
 static int s_count;
 
 static int s_index;            // the exercise now, or the next one during a rest
@@ -328,7 +329,7 @@ static int prv_measure_text(const char *text, const char *font, int top) {
 
 // Loads the figure in the largest size that fits under the name.
 static Figure *prv_load_figure(const Exercise *exercise) {
-  return figure_create(exercise->figure, exercise->mirror, s_resting,
+  return figure_create(exercise->figure, exercise->side == SIDE_RIGHT, s_resting,
                        s_name_top + s_name_height + FIGURE_SPACE,
                        prv_bottom() - (s_bar ? BAR_FIGURE_SPACE : 2), prv_figure_room);
 }
@@ -343,9 +344,10 @@ static void prv_layout(void) {
 
   s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : 0);
   s_name_font = NAME_FONT;
-  s_name_height = prv_measure_text(exercise->name, s_name_font, s_name_top);
+  workouts_write_name(exercise, s_name);
+  s_name_height = prv_measure_text(s_name, s_name_font, s_name_top);
   if (s_name_height > NAME_ONE_LINE && exercise->figure) {
-    const int small_height = prv_measure_text(exercise->name, SMALL_NAME_FONT, s_name_top);
+    const int small_height = prv_measure_text(s_name, SMALL_NAME_FONT, s_name_top);
     if (small_height <= NAME_ONE_LINE || s_name_height > NAME_MOST_HEIGHT) {
       s_name_font = SMALL_NAME_FONT;
       s_name_height = small_height;
@@ -476,7 +478,7 @@ static void prv_draw_progress(GContext *ctx) {
                             PBL_DISPLAY_HEIGHT - 2 * inset);
     graphics_fill_radial(ctx, box, GOvalScaleModeFitCircle, 1, 0, TRIG_MAX_ANGLE);
     graphics_fill_radial(ctx, box, GOvalScaleModeFitCircle, PROGRESS_RING, 0,
-                         TRIG_MAX_ANGLE / whole * done);
+                         TRIG_MAX_ANGLE * done / whole);
     return;
   }
 #endif
@@ -557,7 +559,7 @@ static void prv_draw(Layer *layer, GContext *ctx) {
     const int space = prv_number_top() - name_top - s_name_height;
     name_top += space > 0 ? space / 2 : 0;
   }
-  prv_draw_text(ctx, s_exercises[s_index].name, s_name_font, name_top, s_name_height + 8);
+  prv_draw_text(ctx, s_name, s_name_font, name_top, s_name_height + 8);
   if (s_figure && s_frame) {
     figure_draw(ctx, s_figure, s_frame);
   }

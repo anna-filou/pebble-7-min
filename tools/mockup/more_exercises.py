@@ -110,10 +110,10 @@ M['Dead bug']=Move([lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(TAB,LONG,OVER,UPA,t=.
 AF,LB=R(184),R(358)
 bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,t=.6,hold=.35)]
 M['Bird dog']=Move(both(bd),'aaaa')
-to=photo(.135,500,470,True)
-o0=at(80,60,Q=(660,350),N=(515,355),H=(345,358),K=(220,358),F=(100,358),E=(625,365),A=(740,362),t=.7,hold=.3,order='L B !Q !A')
-o1=at(80,60,Q=(655,270),N=(525,335),H=(360,360),K=(245,300),F=(135,235),E=(640,325),A=(750,262),t=.7,hold=1.8)
-M['Hollow body']=Traced([o0,o1],to)
+# Arms along the body and toes up: with the arms over the head, it looked like the superman.
+o0=dict(Q=(15,74),N=(33,82),H=(60,86.5),K=(66,68),F=(82,80),X=(87,72),E=(47,76),A=(60,70),t=.7,hold=.3,order='L B !Q !A')
+o1=dict(o0,Q=(14,71),N=(32,80.5),K=(79,80),F=(98,72.5),X=(97,63.5),E=(46,73.5),A=(60,70.5),hold=1.8)
+M['Hollow body']=Traced([o0,o1],foot=8)
 io=lambda a,f,**o:K((50,85),a,(26,HAND),(26,HAND),f,f,**o)
 M['In and out abs']=Move([io(236,(66,70),t=.5,hold=.12,head=252),io(228,(88,79),t=.5,hold=.12,head=240)],'pppp',elbow=1,knee=-1)
 def ears(turn,m=0):                                         # hands at the head, elbows out
@@ -135,9 +135,10 @@ M['Mountain climbers']=Move([mc((64,87),(97.5,88.5),t=.17,hold=.04),mc((80,75),(
 A_=(34,HAND);bu=lambda h,a,na=A_,f=(98,88.5),**o:K(h,a,na,na,f,f,**o)
 M['Burpees']=Move([bu((50,HY),UP,(47,HY),(50,FL),t=.45,hold=.05),bu((62,69),197,f=(50,FL),t=.2,hold=.05),bu((70,58),190,f=(74,80),t=.2),bu(hi,ha,t=.3,hold=.2,head=ha-4),
   bu((70,58),190,f=(74,80),t=.2),bu((62,69),197,f=(50,FL),t=.4,hold=.05),bu((50,HY),UP,(28,14),(50,FL),t=.18),bu((50,HY-10),UP,(39,-16),(50,FL-10),t=.2),bu((50,HY),UP,(28,14),(50,FL),t=.35)],'pppp',elbow=-1,knee=1)
-w0=dict(Q=(30,26),N=(41,46),H=(51,60),S=(31,44),s=(50,47),P=(46,62),p=(57,62),K=(30,73),F=(36,FL),k=(72,73),f=(90,80),E=(17,38),A=(6,29),e=(46,61),a=(38.5,76),t=.26,hold=.2,order='l L B !A !Q !a')
-w1=dict(Q=(50,13),N=(50,36),H=(50,55),S=(38.5,29),s=(61.5,29),P=(43.4,53),p=(56.6,53),K=(34,68),F=(25,81),k=(66,68),f=(75,81),E=(30,42),A=(27,56),e=(70,42),a=(73,56),t=.24,order='L l B !a !Q !A')
-w2=dict(mirrored(w0,50));w3=dict(w1,order='l L B !A !Q !a')
+# Traced by eye from the "super skater jump": the arm goes with the opposite leg.
+w0=dict(Q=(27,3),N=(30,26),H=(33,48),S=(19,20),s=(42.5,17.5),P=(26,51),p=(39,51),K=(20,70),F=(24,FL),k=(56,64),f=(74,76),E=(11,32),A=(13,46),e=(43,32),a=(29.5,36),t=.28,hold=.16,order='l L B !A !Q !a')
+w1=dict(Q=(50,-6),N=(50,18),H=(50,40),S=(38,9.6),s=(62,9.6),P=(43.4,41.6),p=(56.6,41.6),K=(37,59),F=(30,77),k=(63,59),f=(70,77),E=(30,22),A=(31,36),e=(70,22),a=(69,36),t=.26,order='L l B !a !Q !A')
+w2=mirrored(w0,50);w3=mirrored(w1,50)
 M['Skaters']=Traced([w0,w1,w2,w3])
 js=lambda h,a,arm,f=FL,**o:K(h,a,arm,arm,(50,f),(50,f),**o)
 M['Jump squats']=Move([js((50,HY),UP,R(95),t=.5),js((34,70),307,R(358),t=.32,hold=.12,head=300),js((49,HY),275,R(95),t=.17),js((50,HY-13),UP,R(118),FL-13,t=.18),js((49.5,HY+1),272,R(100),t=.12)],'aapp',knee=-1)
@@ -217,14 +218,15 @@ M['Triceps stretch']=Traced([u0])
 M['Side bend']=Move([still((50,HY),246,('v',-6,14,9,20),('a',250,212),(42.6,FL),(57.4,FL))],'vapp',front=True,behind=True)
 to=photo(.17,480,430)
 LG=dict(H=(530,345),K=(445,255),F=(375,352),k=(330,345),f=(150,350))
-s0=at(100,20,**LG,Q=(545,45),N=(548,165),S=(550,180),s=(545,180),E=(500,265),A=(405,268),e=(470,235),a=(392,272),t=.5,hold=.4,order='l B !a !L !Q !A')
-s1=at(100,20,**LG,Q=(548,45),N=(546,162),S=(585,172),s=(510,172),E=(600,265),A=(560,330),e=(425,155),a=(345,120),t=.4)
-s2=at(100,20,**LG,Q=(550,45),N=(545,160),S=(612,165),s=(480,165),E=(665,255),A=(695,360),e=(425,225),a=(405,130),t=.4,hold=1.8)
-front=dict(order='l B !L !Q !a !A')                         # the far arm goes over the knee, from behind the leg
-M['Seated twist']=Traced([s0,{**s1,**front},s2,dict(s1,order='l B !a !L !Q !A',t=.5)],to)
-# From the front, as the shin lies across in front: from the side, the foot seems to point down.
-u0=dict(Q=(50,20.5),N=(50,45),H=(50,66),S=(38,36),s=(62,36),P=(43.4,71),p=(56.6,71),K=(25,83),F=(56,FL),X=(67,91),k=(77,77),f=(97,80),E=(30,50),A=(29,65),e=(70,50),a=(71,66),t=.8,hold=.8,order='l B !L !Q !A !a')
-u1=dict(u0,Q=(50,31),N=(50,52),S=(38,46.5),s=(62,46.5),E=(25,57),A=(26,72),e=(75,57),a=(75,71),hold=1.8)
+s0=at(100,20,**LG,Q=(545,45),N=(548,165),S=(550,180),s=(545,180),E=(500,265),A=(405,268),e=(470,235),a=(392,272),t=.6,hold=.4,order='l !a B !L !Q !A')
+s1=at(100,20,**LG,Q=(550,45),N=(545,160),S=(608,166),s=(484,166),E=(650,255),A=(672,340),e=(400,150),a=(340,80),t=.35)
+s2=at(100,20,**LG,Q=(550,45),N=(545,160),S=(612,165),s=(480,165),E=(665,255),A=(695,360),e=(425,225),a=(405,130),t=.35,hold=1.8)
+# The far arm always comes from behind the body. Raised, it goes from behind the leg to in front of it.
+M['Seated twist']=Traced([s0,dict(s1,order='l B !L !a S !Q !A'),s2,dict(s1,order='l !a B !L !Q !A',t=.6)],to)
+# The calf is drawn on its own, flat on the floor, with the foot under the hip.
+LG=dict(H=(59,74.5),K=(39,84),F=(58,89.7),X=(67.5,91.3),k=(78,84),f=(98,89))
+u0=dict(LG,Q=(38,31),N=(45,48.5),E=(38,62),A=(32,75),e=(41,63),a=(36,76),t=.8,hold=.6,order='a l T B !C !Q !A')
+u1=dict(LG,Q=(19,46),N=(34,60),E=(26,73),A=(18,86),e=(30,73),a=(23,85),t=.8,hold=1.8)
 M['Pigeon pose']=Traced([u0,u1],foot=8)
 tree=dict(FR,**OVERHEAD,t=1,order='l !L B A a !Q');tree.update(K=(25.4,58.8),F=(46,70),k=(54.5,70),f=(52,FL))
 M['Tree pose']=Traced([tree])

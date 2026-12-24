@@ -65,7 +65,8 @@ int main(void) {
   assert(random_workout_count(10, 30, 5) == 17);
   assert(random_workout_count(5, 30, 5) == 9);
   assert(random_workout_count(5, 60, 60) == 3);
-  assert(random_workout_count(30, 15, 0) == MAX_RANDOM_STEPS);
+  assert(random_workout_count(60, 30, 5) == 103);
+  assert(random_workout_count(60, 15, 0) == MAX_RANDOM_STEPS);
 
   for (int round = 0; round < 3000; round++) {
     for (int type = FULL_BODY; type < TYPE_COUNT; type++) {

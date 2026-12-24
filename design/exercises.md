@@ -56,7 +56,7 @@ those out comes later (the owner's idea).
 | Heel touches | On the back, knees bent, reach for each heel | |
 | Dead bug | On the back, lower the opposite arm and leg | |
 | Bird dog | On hands and knees, reach out the opposite arm and leg | |
-| Hollow body | On the back, arms over the head, arms and legs off the floor | Holds still |
+| Hollow body | On the back, arms along the body, shoulders and legs off the floor | Holds still |
 | In and out abs | Sitting, pull the knees in and push them out | |
 | Standing side crunches | Standing, elbow to the knee of the same side, taking turns | |
 

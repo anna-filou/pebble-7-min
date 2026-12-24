@@ -150,7 +150,8 @@ class Traced(Move):
     keys: dicts of points, all with the same names. Q head, N neck, H hip; S and s the near and
     the far shoulder, P and p the hips (if left out: N and H); E A, e a elbow and hand; K F X,
     k f x knee, ankle and toes (X left out: no foot). Then t and hold, as in K, and order: the
-    parts from back to front (B body, Q head, A a arms, L l legs), with ! for a white edge. It
+    parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
+    the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge. It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot=to,body,foot
@@ -179,10 +180,14 @@ class Traced(Move):
                 if 'P' in J:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
                 if 'S' in J:o+=[('poly',[S,s_,*(c if 'P' in J else (p,P))],0,0,0),('line',[S,s_],WA,0,0)]
                 if 'P' in J:o.append(('line',[P,p],WL,0,0))
+            elif n=='S':
+                c=[(x+.35*(H[0]-x),y+.35*(H[1]-y)) for x,y in (s_,S)]
+                o+=[('dot',[N],s.body[1],0,0),('poly',[S,s_,*c],0,0,0),('line',[S,s_],WA,0,0)]
             elif n in 'Aa':limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
             else:
-                a='KFX' if n=='L' else 'kfx';leg=[('line',[P if n=='L' else p,J[a[0]],J[a[1]]],WL)]
-                if a[2] in J:          # the foot starts a bit nearer to the sole, so the sole is flat
+                near=n in 'LTC';a='KFX' if near else 'kfx';leg=[P if near else p,J[a[0]],J[a[1]]]
+                leg=[('line',leg[1:] if n in 'Cc' else leg[:2] if n in 'Tt' else leg,WL)]
+                if a[2] in J and n not in 'Tt':          # the foot starts a bit nearer to the sole, so the sole is flat
                     (kx,ky),(fx,fy),(tx,ty)=(J[i] for i in a);l=math.hypot(tx-fx,ty-fy);u,v=(ty-fy)/l,(fx-tx)/l
                     if u*(kx-fx)+v*(ky-fy)>0:u,v=-u,-v
                     g_=(WL-s.foot)/2;leg.insert(0,('line',[(fx+u*g_,fy+v*g_),(tx,ty)],s.foot))

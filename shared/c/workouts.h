@@ -11,11 +11,13 @@
 #define MAX_EXERCISES (ALL_WORKOUTS ? MAX_RANDOM_STEPS : MAX_CUSTOM_EXERCISES)
 #define NAME_BYTES 40          // longest name on the watch, with the closing 0
 
+// Small, because a long random workout has many. The names of the owner's own exercises stay
+// valid until workouts_get_exercises is called again.
 typedef struct {
-  char name[NAME_BYTES];       // as shown, with its side ("Side plank, left")
+  const char *name;            // without its side
   uint32_t figure;             // resource id of its animation; 0 if it has none
-  bool mirror;                 // the figure faces the other way (the right side)
   uint16_t seconds;
+  uint8_t side;                // on the right side, the figure faces the other way
 } Exercise;
 
 typedef struct {
@@ -35,6 +37,8 @@ void workouts_get_info(int workout, WorkoutInfo *info);
 // Copies the workout's exercises (up to MAX_EXERCISES) and returns how many there are.
 // WORKOUT_RANDOM has other exercises each time.
 int workouts_get_exercises(int workout, Exercise *exercises);
+// The name as shown, with its side ("Side plank, left"), in NAME_BYTES bytes.
+void workouts_write_name(const Exercise *exercise, char *name);
 
 #if ALL_WORKOUTS
 // What WORKOUT_RANDOM is: its type, and about how many minutes it takes.

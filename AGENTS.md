@@ -106,15 +106,17 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
-- Only calf raises, reverse plank, hamstring stretch and chest stretch show feet (short ones); other
+- Only calf raises, reverse plank, hamstring stretch, chest stretch, pigeon pose and hollow body show feet (short ones); other
   figures have none. In the chest stretch they show which side is the front.
 - From the owner's corrections: elbows bend the way a person's do; what is in front must not change
   abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
   and down; in the skater the opposite arm and leg go together; the side bend has one hand on the hip; the
-  pigeon pose is seen from the front, so the bent leg's foot clearly points inwards; a far arm starts
+  pigeon pose is seen from the side (from the front looked very wrong), with the calf flat on the floor;
+  hollow body has the arms along the body and toes up, so it doesn't look like the superman; a far arm
+  comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
-  rounds of odd figures). Nearly all figures were compared with photos, and 22 are traced from them: `Traced` in
+  rounds of odd figures). Nearly all figures were compared with photos, and about 20 are traced from them: `Traced` in
   `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on
   sworkit.com (`https://storage.googleapis.com/sworkit-assets/video/ios/<name>.mp4`; the names are on
   sworkit.com/exercises) and the public-domain photos of github.com/yuhonas/free-exercise-db. Only the pose
@@ -157,7 +159,7 @@ its artwork.
   same gap under the head from the front as from the side.
 - Backlight: comes on for a moment when an exercise or rest starts by itself, wanted only
   when it is dark. `light_enable_interaction` leaves that to the watch's own settings.
-- Random workouts (Work It), mockup 33: pick a type, then the minutes (5, 10, 15, 20 or 30; the
+- Random workouts (Work It), mockup 33: pick a type, then the minutes (5, 10, 20, 30, 45 or 60; the
   last choice is selected again), and the workout waits paused at its first exercise. How the
   exercises are chosen is in `design/exercises.md`. Exercises marked "jumps" in
   `tools/exercise_list.py` get a setting to leave them out later (the owner's idea).

@@ -98,7 +98,7 @@ static void prv_list_unload(List *list) {
 // The minutes of a random workout
 // ---------------------------------------------------------------------------
 
-static const int s_minutes[] = { 5, 10, 15, 20, 30 };
+static const int s_minutes[] = { 5, 10, 20, 30, 45, 60 };
 
 static List s_times;
 static WorkoutType s_type;

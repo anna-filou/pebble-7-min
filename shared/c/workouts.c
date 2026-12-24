@@ -149,14 +149,13 @@ static void prv_read_name(Reader *reader, char *name) {
 }
 
 static void prv_set_known(Exercise *exercise, int id, Side side) {
-  const Known *known = &s_known[id];
-  snprintf(exercise->name, NAME_BYTES, "%s%s", known->name,
-           side == SIDE_LEFT ? ", left" : side == SIDE_RIGHT ? ", right" : "");
-  exercise->figure = known->figure;
-  exercise->mirror = side == SIDE_RIGHT;
+  exercise->name = s_known[id].name;
+  exercise->figure = s_known[id].figure;
+  exercise->side = side;
 }
 
-static void prv_read_exercise(Reader *reader, Exercise *exercise) {
+// "own_name" gets the name that is stored with it, and must live as long as the exercise.
+static void prv_read_exercise(Reader *reader, Exercise *exercise, char *own_name) {
   const int id = prv_read_byte(reader);
   const Side side = prv_read_byte(reader);
   const int low = prv_read_byte(reader);
@@ -164,9 +163,10 @@ static void prv_read_exercise(Reader *reader, Exercise *exercise) {
   if (exercise->seconds == 0) {
     exercise->seconds = 1;
   }
-  prv_read_name(reader, exercise->name);
+  prv_read_name(reader, own_name);
+  exercise->name = own_name;
   exercise->figure = 0;
-  exercise->mirror = false;
+  exercise->side = SIDE_NONE;
   if (id < KNOWN_COUNT) {
     prv_set_known(exercise, id, side);
   }
@@ -180,7 +180,7 @@ static Reader prv_find_custom(int number) {
   while (number-- > 0) {
     prv_read_name(&reader, name);
     for (int left = prv_read_byte(&reader); left > 0; left--) {
-      prv_read_exercise(&reader, &exercise);
+      prv_read_exercise(&reader, &exercise, name);
     }
   }
   return reader;
@@ -218,7 +218,7 @@ int workouts_random_minutes(void) {
 }
 
 static int prv_choose_exercises(Exercise *exercises) {
-  RandomStep steps[MAX_RANDOM_STEPS];
+  static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
   const int count = random_workout_count(s_random_minutes, s_exercise_seconds, s_rest);
   random_workout_choose(s_random_type, count, steps);
   for (int i = 0; i < count; i++) {
@@ -228,6 +228,11 @@ static int prv_choose_exercises(Exercise *exercises) {
   return count;
 }
 #endif
+
+void workouts_write_name(const Exercise *exercise, char *name) {
+  snprintf(name, NAME_BYTES, "%s%s", exercise->name,
+           exercise->side == SIDE_LEFT ? ", left" : exercise->side == SIDE_RIGHT ? ", right" : "");
+}
 
 int workouts_get_exercises(int workout, Exercise *exercises) {
 #if ALL_WORKOUTS
@@ -244,13 +249,14 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
     }
     return built_in->count;
   }
+  static char s_own_names[MAX_CUSTOM_EXERCISES][NAME_BYTES];
   Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
   char name[NAME_BYTES];
   prv_read_name(&reader, name);
   int count = prv_read_byte(&reader);
   count = count > MAX_CUSTOM_EXERCISES ? MAX_CUSTOM_EXERCISES : count;
   for (int i = 0; i < count; i++) {
-    prv_read_exercise(&reader, &exercises[i]);
+    prv_read_exercise(&reader, &exercises[i], s_own_names[i]);
   }
   return count;
 }
@@ -271,11 +277,12 @@ void workouts_get_info(int workout, WorkoutInfo *info) {
   } else {
     Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
     Exercise exercise;
+    char name[NAME_BYTES];
     prv_read_name(&reader, info->name);
     const int count = prv_read_byte(&reader);
     int seconds = s_rest * (count - 1);
     for (int i = 0; i < count; i++) {
-      prv_read_exercise(&reader, &exercise);
+      prv_read_exercise(&reader, &exercise, name);
       seconds += exercise.seconds;
     }
     snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", count, count == 1 ? "" : "s",
