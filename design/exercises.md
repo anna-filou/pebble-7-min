@@ -3,6 +3,8 @@
 A proposal, not in the app yet. No equipment except a wall and a sturdy chair. **Has a figure**
 means that it is already in the apps. **L/R** means left and right, as two steps after each other.
 **Holds still** means that the figure doesn't move, so it is quick to draw and very small.
+**Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
+those out comes later (the owner's idea).
 
 "Full body" has no list: it takes turns between upper body, lower body, core and cardio.
 
@@ -37,6 +39,7 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Side leg raises | Lying on the side, lift the top leg | L/R |
 | Good mornings | Hands behind the head, bend forward with a straight back | |
 | Fire hydrants | On hands and knees, lift one bent knee to the side | L/R |
+| Single leg squats | Down on one leg, the other out in front | L/R |
 
 ## Core
 
@@ -61,20 +64,21 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 
 | Exercise | How | |
 | --- | --- | --- |
-| Jumping jacks | | Has a figure |
-| High knees | | Has a figure |
-| Butt kicks | Run on the spot, heels to the bottom | |
+| Jumping jacks | | Has a figure, jumps |
+| High knees | | Has a figure, jumps |
+| Butt kicks | Run on the spot, heels to the bottom | Jumps |
 | Mountain climbers | In a push-up position, run the knees to the chest | |
-| Burpees | Squat, plank, back, jump | |
-| Skaters | Leap from side to side | |
-| Jump squats | Squat, then jump | |
-| Plank jacks | In a plank, jump the feet out and in | |
+| Burpees | Squat, plank, back, jump | Jumps |
+| Skaters | Leap from side to side | Jumps |
+| Jump squats | Squat, then jump | Jumps |
+| Plank jacks | In a plank, jump the feet out and in | Jumps |
 | Shadow boxing | Punches in the air, taking turns | |
 | Front kicks | Kick forward, taking turns | |
-| Jump rope hops | Small hops, turning a rope that isn't there | |
+| Jump rope hops | Small hops, turning a rope that isn't there | Jumps |
 | Step touch | Step to the side, feet together, and back | |
 | Steam engine | Hands behind the head, elbow to the opposite knee, taking turns | |
 | Windmill | Feet wide, hand to the opposite foot, taking turns | |
+| Lunge jumps | From a lunge, jump and switch legs | Jumps |
 
 ## Stretching
 
@@ -111,7 +115,7 @@ or small variations.
 | Why | Exercises |
 | --- | --- |
 | Almost the same as one in the list | Wide push-ups, diamond push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
-| Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, single leg squats, V sit-ups, supine windshield wipers, curtsy lunges, lunge jumps, frog jumps |
+| Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
 ## How a workout is put together (proposal)

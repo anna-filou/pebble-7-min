@@ -1,13 +1,12 @@
 #include "clock_strip.h"
 
-// In both fonts of rectangular screens, digits and capitals are 14 pixels tall and start 10
-// pixels below the top of their text box. On round screens, they are 11 pixels tall and start
-// 7 pixels down.
-#define TIME_FONT PBL_IF_ROUND_ELSE(FONT_KEY_GOTHIC_18_BOLD, FONT_KEY_GOTHIC_24_BOLD)
-#define DATE_FONT FONT_KEY_GOTHIC_24
+// In both large fonts, digits and capitals are 14 pixels tall and start 10 pixels below the top
+// of their text box. In both small ones, they are 11 pixels tall and start 7 pixels down.
+#define TIME_FONT (CLOCK_STRIP_LARGE ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD)
+#define DATE_FONT (CLOCK_STRIP_LARGE ? FONT_KEY_GOTHIC_24 : FONT_KEY_GOTHIC_18)
 #define TEXT_BOX_HEIGHT 30
-#define DIGIT_HEIGHT PBL_IF_ROUND_ELSE(11, 14)
-#define DIGIT_TOP PBL_IF_ROUND_ELSE(7, 10)
+#define DIGIT_HEIGHT (CLOCK_STRIP_LARGE ? 14 : 11)
+#define DIGIT_TOP (CLOCK_STRIP_LARGE ? 10 : 7)
 #define SIDE_SPACE (PBL_DISPLAY_WIDTH >= 200 ? 10 : 5)  // level with the names in the list
 #define TIME_DATE_GAP 6        // space between the time and the date's slash
 

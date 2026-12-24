@@ -5,7 +5,7 @@ name in large type, and a thick frame that empties as the time runs out.
 
 - **7 Min Workout** (`apps/7-min-workout`): the 7-Minute Workout and nothing else. No menu: it
   opens paused at the first exercise. Meant to stay this simple (the owner's decision). Finished as far
-  as the owner is concerned (0.6.4, may become 1.0): keep its look and behaviour
+  as the owner is concerned (0.6.5, may become 1.0): keep its look and behaviour
   exactly as they are unless asked. New work is for Work It only. The code is still shared as much as
   possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
@@ -83,6 +83,8 @@ its artwork.
 - "Show time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
   seconds are in the corner as a number alone. With the strip, both are shown (on round
   screens, only the seconds).
+- The strip has large type only on Pebble Time 2; every other watch gets smaller type
+  (18 instead of 24 points), and rectangular ones a lower strip (22 instead of 28 pixels). See mockup 37.
 - The strip during a workout: the time in bold on the left, the time left in the whole workout
   on the right in regular weight. On round screens, the time is at the top and the time left
   at the bottom. The strip is a setting ("Show clock bar": always, only when paused, never); without it, "8 min" is in the
@@ -351,6 +353,15 @@ other repos.
   (Apache 2.0). The 25x25 ones are drawn on a pixel grid: rendered 1:1 in a
   browser and made black on transparent, they become clean PNGs. Credit them
   in the README.
+
+### Clock bar
+
+- The strip at the top with the time in bold and the date in regular: large
+  type (Gothic 24, 28 pixels high) on emery only. Smaller type on every other
+  platform (Gothic 18; 22 pixels high on basalt, diorite and flint, 26 on
+  round screens), or it is as large as the text under it. The code is
+  `clock_strip.c` in 7 Min Workout's `shared/c`, and `STRIP_*` in Notes++'s
+  `main.c`. 3 Tasks has the large one and runs on emery only.
 
 ### Settings page (Clay)
 

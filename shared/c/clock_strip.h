@@ -3,7 +3,10 @@
 
 #include <pebble.h>
 
-#define CLOCK_STRIP_HEIGHT PBL_IF_ROUND_ELSE(26, 28)
+// Large type only on Pebble Time 2: on the smaller screens it would be as large as the text
+// under it.
+#define CLOCK_STRIP_LARGE PBL_IF_ROUND_ELSE(false, PBL_DISPLAY_WIDTH >= 200)
+#define CLOCK_STRIP_HEIGHT PBL_IF_ROUND_ELSE(26, CLOCK_STRIP_LARGE ? 28 : 22)
 
 // Draws the time in bold and the date ("/ TUE 15") in the regular weight, centred in the box.
 // With "right", the time is on the left and this text on the right, instead of the date. Round
