@@ -6,6 +6,7 @@ var makeConfig = require('./config');
 var textareaComponent = require('./textarea');
 var pageScript = require('./page-script');
 var custom = require('./custom');
+var builtIn = require('./built-in');
 
 var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
@@ -58,7 +59,11 @@ function send(triesLeft) {
 // Clay, Pebble's settings kit, comes from the app, because it isn't found from this folder.
 module.exports = function(Clay, app) {
   // We open and close the page ourselves, because the workouts are packed for the watch first.
-  var clay = new Clay(makeConfig(app), pageScript, { autoHandleEvents: false });
+  var clay = new Clay(makeConfig(app), pageScript, {
+    autoHandleEvents: false,
+    // For the page script. 7 Min Workout has only the first one.
+    userData: { builtIn: app.customWorkouts ? builtIn : builtIn.slice(0, 1) }
+  });
   clay.registerComponent(textareaComponent);
 
   Pebble.addEventListener('ready', function() {

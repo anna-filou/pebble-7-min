@@ -62,75 +62,81 @@ function workoutSection(number) {
 }
 
 // They stand on the page itself, without a section around them.
-var settings = [
-  {
-    type: 'select',
-    messageKey: 'DURATION',
-    label: 'Exercise duration',
-    defaultValue: '30',
-    options: secondsOptions([15, 20, 30, 40, 45, 50, 60])
-  },
-  {
-    type: 'select',
-    messageKey: 'REST',
-    label: 'Rest between exercises',
-    defaultValue: '5',
-    options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
-  },
-  {
-    type: 'select',
-    messageKey: 'BAR',
-    label: 'Countdown style',
-    defaultValue: '0',
-    options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
-  },
-  {
-    type: 'color',
-    messageKey: 'COLOR',
-    label: 'Countdown color',
-    defaultValue: '000000',
-    // Only colours that stand out on white, also one shade lighter (the progress bar).
-    layout: [
-      ['000000', '555555', 'AA5500', 'FF0000'],
-      ['FF5500', 'FFAA00', '00AA00', '005500'],
-      ['005555', '00AAAA', '00AAFF', '0055AA'],
-      ['0000FF', '5500AA', 'AA00AA', 'FF00AA']
-    ],
-    capabilities: ['COLOR']
-  },
-  {
-    type: 'toggle',
-    messageKey: 'PROGRESS',
-    label: 'Show workout progress bar',
-    defaultValue: false
-  },
-  {
-    type: 'select',
-    messageKey: 'SECONDS',
-    label: 'Show time left in',
-    defaultValue: '0',
-    options: [{ label: 'The workout', value: '0' }, { label: 'The exercise', value: '1' }]
-  },
-  {
-    type: 'select',
-    messageKey: 'CLOCK',
-    label: 'Show clock bar',
-    description: 'Includes the remaining duration on rectangular&nbsp;watches.',
-    defaultValue: '1',
-    // The same numbers as in workouts.c.
-    options: [
-      { label: 'Always', value: '1' },
-      { label: 'Only when paused', value: '2' },
-      { label: 'Never', value: '0' }
-    ]
-  },
-  {
-    type: 'toggle',
-    messageKey: 'MOVE_PAUSED',
-    label: 'Animate exercise while paused',
-    defaultValue: false
-  }
-];
+function settings(app) {
+  return [
+    {
+      type: 'select',
+      messageKey: 'DURATION',
+      label: 'Exercise duration',
+      // In 7-Minute Advanced, each side takes the whole duration.
+      description: (app.customWorkouts ? 'Side plank in the 7-Minute Workout' : 'Side plank') +
+                   ': half on the left, half on the&nbsp;right.',
+      defaultValue: '30',
+      options: secondsOptions([15, 20, 30, 40, 45, 50, 60])
+    },
+    {
+      type: 'select',
+      messageKey: 'REST',
+      label: 'Rest between exercises',
+      defaultValue: '5',
+      options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
+    },
+    { type: 'text', id: 'length', defaultValue: '' },  // page-script.js fills it in
+    {
+      type: 'select',
+      messageKey: 'BAR',
+      label: 'Countdown style',
+      defaultValue: '0',
+      options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
+    },
+    {
+      type: 'color',
+      messageKey: 'COLOR',
+      label: 'Countdown color',
+      defaultValue: '000000',
+      // Only colours that stand out on white, also one shade lighter (the progress bar).
+      layout: [
+        ['000000', '555555', 'AA5500', 'FF0000'],
+        ['FF5500', 'FFAA00', '00AA00', '005500'],
+        ['005555', '00AAAA', '00AAFF', '0055AA'],
+        ['0000FF', '5500AA', 'AA00AA', 'FF00AA']
+      ],
+      capabilities: ['COLOR']
+    },
+    {
+      type: 'toggle',
+      messageKey: 'PROGRESS',
+      label: 'Show workout progress bar',
+      defaultValue: false
+    },
+    {
+      type: 'select',
+      messageKey: 'SECONDS',
+      label: 'Show time left in',
+      defaultValue: '0',
+      options: [{ label: 'The workout', value: '0' }, { label: 'The exercise', value: '1' }]
+    },
+    {
+      type: 'select',
+      messageKey: 'CLOCK',
+      label: 'Show clock bar',
+      description: 'Includes the remaining duration on rectangular&nbsp;watches.',
+      defaultValue: '1',
+      // The same numbers as in workouts.c.
+      options: [
+        { label: 'Always', value: '1' },
+        { label: 'Only when paused', value: '2' },
+        { label: 'Never', value: '0' }
+      ]
+    },
+    {
+      type: 'toggle',
+      messageKey: 'MOVE_PAUSED',
+      label: 'Animate exercise while paused',
+      defaultValue: false
+    }
+  ];
+}
 
 function customWorkouts() {
   var items = [{
@@ -148,7 +154,7 @@ function customWorkouts() {
 // app: { name, customWorkouts: true or false }
 module.exports = function(app) {
   return [{ type: 'heading', defaultValue: app.name }].concat(
-    settings,
+    settings(app),
     app.customWorkouts ? customWorkouts() : [],
     [{ type: 'submit', defaultValue: 'Save' }]
   );

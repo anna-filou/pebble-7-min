@@ -64,7 +64,8 @@ its artwork.
   almost no subtitles, and without a section around them.
 - "Exercise duration" is a setting: 30 s by default. The built-in workouts scale with it (the side
   plank takes half, the 60 s ones of Advanced twice as long). Custom exercises without a number
-  use it too.
+  use it too. The settings page shows how long the built-in workouts take with the chosen
+  durations; their steps are also in `shared/js/built-in.js` (`node test/built-in-test.js`).
 - "Show workout progress bar" is a setting, off by default: a thin bar fills from the
   left with the part of the whole workout that is done; what is left is dotted. It is one shade
   lighter than the countdown (dark grey for black), because the exercise matters most and must
@@ -240,7 +241,7 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        frame.py (12 and 13), square.py (14 to 17),
                        bar.py (18 to 21), plain.py (22 and 23),
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
-                       30 to 33 are made of screenshots of test builds
+                       30 to 34 are made of screenshots of test builds
 design/exercises.md  - Proposed exercises for Work It's random workouts, as text
 ```
 

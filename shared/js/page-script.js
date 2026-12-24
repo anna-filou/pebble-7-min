@@ -1,5 +1,5 @@
 // Runs inside the settings page. Clay calls it a "custom function", and an app can have
-// only one, so it does three jobs:
+// only one, so it does four jobs:
 //
 // 1. Button colours (the same rule as in all PET Projects apps). Clay's main ("primary")
 //    buttons, such as Save, are white text on orange, which is hard to read. This makes
@@ -14,6 +14,8 @@
 //
 // 3. The custom workouts: shows the ones in use, adds and deletes them, writes a chosen
 //    exercise into the box, and shows each workout's name above it.
+//
+// 4. How long the built-in workouts take with the chosen durations.
 //
 // Clay copies this function into the settings page and runs it there, so it must not use
 // anything defined outside itself.
@@ -41,9 +43,34 @@ module.exports = function() {
     '#main-form > .component.component-select,' +
     ' #main-form > .component.component-toggle,' +
     ' #main-form > .component.component-color { padding: 0; margin: 0 -0.75rem; }' +
+    '#main-form > .component.component-text { padding-bottom: 0.75rem; }' +
     '.section > .component.component-radio,' +
     ' .section > .component.component-checkbox { padding-right: 0.375rem; }';
   document.head.appendChild(style);
+
+  // 4. The workout length
+  clayConfig.on(clayConfig.EVENTS.AFTER_BUILD, function() {
+    var duration = clayConfig.getItemByMessageKey('DURATION');
+    var rest = clayConfig.getItemByMessageKey('REST');
+
+    function show() {
+      var workouts = clayConfig.meta.userData.builtIn;
+      var lines = workouts.map(function(workout) {
+        var seconds = Number(rest.get()) * (workout.steps.length - 1);
+        workout.steps.forEach(function(step) {
+          seconds += Math.floor(step * Number(duration.get()) / 30);  // as in workouts.c
+        });
+        var left = seconds % 60;
+        return (workouts.length > 1 ? workout.name : 'Workout length') + ': <strong>' + Math.floor(seconds / 60) + ' min' +
+               (left ? ' ' + left + ' s' : '') + '</strong>';
+      });
+      clayConfig.getItemById('length').set(lines.join('<br>'));
+    }
+
+    duration.on('change', show);
+    rest.on('change', show);
+    show();
+  });
 
   // 3. The custom workouts
   clayConfig.on(clayConfig.EVENTS.AFTER_BUILD, function() {

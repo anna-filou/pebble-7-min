@@ -48,6 +48,7 @@ there is a change in both.
 | **`shared/js/`** | **The phone side** |
 | `phone.js` | Opens the settings page, and sends the settings |
 | `config.js` | The settings page, described for Clay |
+| `built-in.js` | The built-in workouts' seconds, for the workout length on the settings page |
 | `page-script.js` | Runs in the settings page: colours, adding and deleting workouts |
 | `textarea.js` | The box with several lines (the same as in 3 Tasks) |
 | `custom.js` | Reads your workouts and packs them for the watch |
@@ -60,6 +61,7 @@ there is a change in both.
 | `tools/export-figures.py` | Turns the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
 | `tools/mockup/` | The figures themselves (`body.py`, `exercises.py`), and the scripts of the mockups |
 | `test/custom-test.js` | Tests for `custom.js`: `node test/custom-test.js` |
+| `test/built-in-test.js` | Checks that `built-in.js` matches the watch: `node test/built-in-test.js` |
 | `design/mockups/` | The mockups from the design stage |
 | `.github/workflows/release.yml` | Builds a release of one app on GitHub |
 
