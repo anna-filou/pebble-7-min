@@ -10,8 +10,9 @@
 #define FILE_UNIT 4
 #define POINT_UNIT (FILE_UNIT * 8)
 
-// Sizes tried, in hundredths of a pixel for 1 unit of the drawing.
-#define LARGEST 135
+// Sizes tried, in hundredths of a pixel for 1 unit of the drawing. Most exercises fit at the
+// largest, so it looks like the same person throughout.
+#define LARGEST (PBL_DISPLAY_HEIGHT / 2)
 #define SMALLEST 40
 
 // The rows measured, in units of the drawing: from above a raised dumbbell to below the floor.

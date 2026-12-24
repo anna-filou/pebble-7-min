@@ -5,8 +5,10 @@
 // a thick coloured frame along the edge of the screen (a ring on round screens). The frame
 // starts full and empties counterclockwise from 12 o'clock: orange for work, blue for rest.
 //
-// SELECT pauses. Then an action bar offers back, resume and skip. BACK pauses first, so one
-// wrong press doesn't end a workout; while paused, it leaves.
+// UP and DOWN go one part back or ahead: from an exercise to the rest before the next one,
+// then to that exercise, and so on. SELECT pauses, and an action bar then shows what the
+// buttons do. BACK pauses first, so one wrong press doesn't end a workout; while paused, it
+// leaves.
 //
 // One Animation as long as the part keeps the time, and its end starts the next part.
 
@@ -277,6 +279,7 @@ static void prv_draw(Layer *layer, GContext *ctx) {
 // ---------------------------------------------------------------------------
 
 static void prv_begin(int index, bool resting);
+static void prv_step(bool ahead);
 
 static void prv_update(Animation *animation, const AnimationProgress progress) {
   const uint32_t before = s_elapsed;
@@ -299,15 +302,14 @@ static void prv_stopped(Animation *animation, bool finished, void *context) {
   if (!finished) {
     return;  // paused, or the screen was closed
   }
-  if (s_resting) {
-    prv_begin(s_index, false);
+  const bool work_next = s_resting;
+  prv_step(true);
+  // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
+  // settings allow it (with the ambient light sensor on, only in the dark).
+  light_enable_interaction();
+  if (work_next) {
     vibes_double_pulse();
-  } else if (s_index + 1 < s_count) {
-    prv_begin(s_index + 1, true);
-    vibes_long_pulse();
   } else {
-    done_screen_open(s_workout);
-    window_stack_remove(s_window, false);
     vibes_long_pulse();
   }
 }
@@ -322,9 +324,17 @@ static void prv_run(void) {
   animation_schedule(s_animation);
 }
 
+// The rest before an exercise; before the first, it is the time to get ready.
+static int prv_rest_before(int index) {
+  return index == 0 ? workouts_ready_seconds() : workouts_rest_seconds();
+}
+
 // Starts the rest before an exercise, or its work. While paused, it only shows it.
 static void prv_begin(int index, bool resting) {
-  const int rest = index == 0 ? workouts_ready_seconds() : workouts_rest_seconds();
+  const int rest = prv_rest_before(index);
+  if (s_animation) {
+    animation_unschedule(s_animation);
+  }
   s_index = index;
   s_resting = resting && rest > 0;
   s_duration = 1000 * (s_resting ? rest : s_exercises[index].seconds);
@@ -336,6 +346,25 @@ static void prv_begin(int index, bool resting) {
   }
   if (!s_paused) {
     prv_run();
+  }
+}
+
+// Goes to the next part or the one before. After the last one, the workout is done; before
+// the first one, it starts again.
+static void prv_step(bool ahead) {
+  if (ahead && s_resting) {
+    prv_begin(s_index, false);
+  } else if (ahead && s_index + 1 < s_count) {
+    prv_begin(s_index + 1, true);
+  } else if (ahead) {
+    done_screen_open(s_workout);
+    window_stack_remove(s_window, false);
+  } else if (!s_resting && prv_rest_before(s_index) > 0) {
+    prv_begin(s_index, true);
+  } else if (s_index > 0) {
+    prv_begin(s_index - 1, false);
+  } else {
+    prv_begin(0, true);
   }
 }
 
@@ -389,16 +418,12 @@ static void prv_resume_click(ClickRecognizerRef recognizer, void *context) {
   prv_set_paused(false);
 }
 
-// Back to the start of this exercise, or from its start to the one before.
 static void prv_previous_click(ClickRecognizerRef recognizer, void *context) {
-  const bool at_start = s_resting || (s_elapsed == 0 && s_index > 0);
-  prv_begin(at_start && s_index > 0 ? s_index - 1 : s_index, true);
+  prv_step(false);
 }
 
 static void prv_next_click(ClickRecognizerRef recognizer, void *context) {
-  if (s_index + 1 < s_count) {
-    prv_begin(s_index + 1, true);
-  }
+  prv_step(true);
 }
 
 static void prv_leave_click(ClickRecognizerRef recognizer, void *context) {
@@ -406,6 +431,8 @@ static void prv_leave_click(ClickRecognizerRef recognizer, void *context) {
 }
 
 static void prv_running_clicks(void *context) {
+  window_single_click_subscribe(BUTTON_ID_UP, prv_previous_click);
+  window_single_click_subscribe(BUTTON_ID_DOWN, prv_next_click);
   window_single_click_subscribe(BUTTON_ID_SELECT, prv_pause_click);
   window_single_click_subscribe(BUTTON_ID_BACK, prv_pause_click);
 }

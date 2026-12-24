@@ -20,8 +20,11 @@ name in large type. A coloured frame shows the time that is left.
   for"). The frame starts full and empties counterclockwise from the top. On black and white
   watches, work is black and rest is grey.
 - The watch buzzes twice when work starts, and once, longer, when a rest starts and at the end.
-- SELECT pauses. Then UP goes back, SELECT resumes and DOWN skips. BACK pauses too, and a
-  second BACK leaves the workout.
+- DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
+  the next one, then to that exercise, and so on.
+- SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the workout.
+- At each change, the backlight comes on for a moment, as with a flick of the wrist. The
+  watch's own backlight settings decide: with its ambient light sensor on, only in the dark.
 
 ## Workouts
 

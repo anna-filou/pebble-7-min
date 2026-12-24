@@ -7,6 +7,8 @@ import math
 ARM,FORE,THIGH,SHIN,TORSO,NECK=15,14,20,20,29,19.5
 HEAD=9.8;WA,WL,WT,WH=9.2,11.4,18,12.6     # head radius; widths of arm, leg, and torso at the
                                    # shoulders and at the hips (seen from the side)
+UP4,NECKF=4,14.6                   # from the front, the shoulders are a line: higher, and closer to
+                                   # the head, so the gap under the head is the same from every side
 FL=89.7;HAND=90.7;DB=88.3          # y of a foot, a hand and a hand with a dumbbell on the floor
 cos=lambda a:math.cos(math.radians(a));sin=lambda a:math.sin(math.radians(a))
 ang=lambda a,b:math.degrees(math.atan2(b[1]-a[1],b[0]-a[0]))
@@ -50,11 +52,12 @@ class Move:
                 u=(P[b][q]-P[a][q])/h1;w=(P[d][q]-P[c][q])/h2
                 o.append(0 if u*w<=1e-9 else 3*(h1+h2)/((2*h2+h1)/u+(h2+2*h1)/w))
             s.D.append(o)
+    def shoulder(s,p):return (p[0],p[1]-UP4) if s.front else p
     def bases(s,hip,sh):
         if s.front:return ((sh[0]-12,sh[1]+1),(sh[0]+12,sh[1]+1),(hip[0]-6.6,hip[1]),(hip[0]+6.6,hip[1]))
         return (sh,sh,hip,hip)
     def vec(s,k,prev):
-        o=[*k['hip'],k['torso'],k['head'],k['curl']];sh=spine(k['hip'],k['torso'],k['curl'])[-1]
+        o=[*k['hip'],k['torso'],k['head'],k['curl']];sh=s.shoulder(spine(k['hip'],k['torso'],k['curl'])[-1])
         for i,(l,b) in enumerate(zip(LIMBS,s.bases(k['hip'],sh))):
             q=k[l];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
             if q[0]=='a':j=add(b,q[1],l1);e=add(j,q[2],l2)
@@ -73,7 +76,7 @@ class Move:
         t%=s.period;i=max(j for j in range(len(s.T)-1) if s.T[j]<=t);h=s.T[i+1]-s.T[i];u=(t-s.T[i])/h
         A,B,DA,DB_=s.P[i],s.P[i+1],s.D[i],s.D[i+1]
         v=[a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
-        hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=back[-1];J=dict(hip=hip,sh=sh,back=back,head=add(sh,v[3],NECK));q=5
+        hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=s.shoulder(back[-1]);J=dict(hip=hip,sh=sh,back=back,head=add(sh,v[3],NECKF if s.front else NECK));q=5
         for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh))):
             l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN);m=s.modes[i]
             if m=='p':j,e=reach(b,(v[q],v[q+1]),l1,l2,s.bend[i]);q+=2

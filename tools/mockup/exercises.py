@@ -48,21 +48,21 @@ class SidePlank:
     def __init__(s,top='along',fore=(-10,9,10),up=25):
         s.top,s.fore,s.up=top,fore,up
     def shapes(s,t,mirror=False):
-        th=next(a/10 for a in range(100,400) if 69*sin(a/10)>=s.up-1+6*cos(a/10))
+        th=next(a/10 for a in range(100,400) if (69+UP4)*sin(a/10)>=s.up-1+6*cos(a/10))
         y0=FL-6*cos(th);P=lambda u,v:(99-u*cos(th)+v*sin(th),y0-u*sin(th)-v*cos(th))  # u: from the feet, v: upwards
         o=[];L=lambda pts,w,c=0,e=0:o.append(('line',list(pts),w,c,e))
-        A,B=P(69,12),P(69,-12)
+        A,B=P(69+UP4,12),P(69+UP4,-12)
         L((P(40,6.6),P(0,6.6)),WL);L((P(40,-6.6),P(0,-6.6)),WL)
-        o.append(('poly',[P(69,10),P(69,-10),P(39,-12),P(39,12)],0,0,0))
+        o.append(('poly',[P(69+UP4,10),P(69+UP4,-10),P(39,-12),P(39,12)],0,0,0))
         E=(B[0],HAND)
         if s.fore=='side':L((B,E,(E[0]-15,E[1])),WA)
         else:                       # towards the viewer: shorter, slanting down the screen
             E=(B[0],FL+1-s.fore[1]);L((B,E),WA);L((E,(E[0]+s.fore[0],E[1]+s.fore[1])),s.fore[2])
         L((A,B),WA)
-        o.append(('dot',[P(69+NECK,0)],2*HEAD,1,1.6));o.append(('dot',[P(69+NECK,0)],2*HEAD,0,0))
+        o.append(('dot',[P(69+UP4+NECKF,0)],2*HEAD,1,1.6));o.append(('dot',[P(69+UP4+NECKF,0)],2*HEAD,0,0))
         if s.top=='hip':L((A,P(56,25),P(43,11)),WA)
         if s.top=='up':L((A,(A[0],A[1]-29)),WA)
-        if s.top=='along':L((P(66,14.5),P(38,17.5)),WA,1,1.5);L((A,P(66,14.5),P(38,17.5)),WA)
+        if s.top=='along':L((P(66+UP4,14.5),P(38+UP4,17.5)),WA,1,1.5);L((A,P(66+UP4,14.5),P(38+UP4,17.5)),WA)
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
 M['Side plank']=SidePlank()
