@@ -112,7 +112,9 @@ its artwork.
   `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on
   sworkit.com (`https://storage.googleapis.com/sworkit-assets/video/ios/<name>.mp4`; the names are on
   sworkit.com/exercises) and the public-domain photos of github.com/yuhonas/free-exercise-db. Only the pose
-  comes from a photo; don't add photos to the repo. A pose that is hard to read shows how to get into it.
+  comes from a photo; don't add photos to the repo. Keep our own view where it is clearer
+  than the photo's (the quad stretch stays from the side). If unsure about a redesign, ask the owner, with the
+  photo and the figure next to each other. A pose that is hard to read shows how to get into it.
   From the front, arms go around the head and not behind it (tree pose, side bend, claps). From the
   side, an arm passes in front of the head, never behind it so that the hand comes out on the other side.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
