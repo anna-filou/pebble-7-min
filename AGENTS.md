@@ -106,14 +106,15 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
-- Only calf raises and reverse plank show feet; other figures have none. Draw a pose from pictures of
-  a person doing it, not from imagination (the owner's rule, after two rounds of odd figures). The ten
-  poses that are unclear in simple side or front views (Russian twists, plank jacks, seated twist...) are
-  traced from frames of the exercise videos on sworkit.com, one of the few sites with photos that a cloud
-  session can reach (`https://storage.googleapis.com/sworkit-assets/video/ios/<name>.mp4`; the names are on
-  sworkit.com/exercises): `Traced` in `body.py`, with points in the photo's pixels. Only the pose comes from the photo; don't
-  add photos to the repo. A pose that is hard to read shows how to get into it. An arm passes in
-  front of the head, never behind it so that the hand comes out on the other side.
+- Only calf raises, reverse plank and hamstring stretch show feet; other figures have none.
+- Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
+  rounds of odd figures). Nearly all figures were compared with photos, and 22 are traced from them: `Traced` in
+  `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on
+  sworkit.com (`https://storage.googleapis.com/sworkit-assets/video/ios/<name>.mp4`; the names are on
+  sworkit.com/exercises) and the public-domain photos of github.com/yuhonas/free-exercise-db. Only the pose
+  comes from a photo; don't add photos to the repo. A pose that is hard to read shows how to get into it.
+  From the front, arms go around the head and not behind it (tree pose, side bend, claps). From the
+  side, an arm passes in front of the head, never behind it so that the hand comes out on the other side.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.
 - From the owner's corrections: seen from the front, legs are straight (jumping
@@ -169,7 +170,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 87 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 90 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

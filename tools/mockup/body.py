@@ -176,7 +176,8 @@ class Traced(Move):
                     o.append(('taper',[H,N],s.body,1,1.4))
                     if 'S' in J:o.append(('line',[S,s_],WA,1,1.4))
                 o.append(('taper',[H,N],s.body,0,0))
-                if 'S' in J:o+=[('poly',[S,s_,p,P],0,0,0),('line',[S,s_],WA,0,0)]
+                if 'P' in J:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
+                if 'S' in J:o+=[('poly',[S,s_,*(c if 'P' in J else (p,P))],0,0,0),('line',[S,s_],WA,0,0)]
                 if 'P' in J:o.append(('line',[P,p],WL,0,0))
             elif n in 'Aa':limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
             else:

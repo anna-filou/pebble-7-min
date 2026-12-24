@@ -18,6 +18,13 @@ def mirrored(k,x):
     f=lambda n:n if n in 'QNH' else n.swapcase()
     out={f(n):(2*x-v[0],v[1]) for n,v in k.items() if isinstance(v,tuple)}
     return {**k,**out,**({'order':''.join(c.swapcase() if c in 'aAlL' else c for c in k['order'])} if 'order' in k else {})}
+# The front view as points, for Traced: poses where the arms go around the head.
+FR=dict(Q=(50,2.2),N=(50,27),H=(50,47),S=(38,17.8),s=(62,17.8),P=(43.4,HY),p=(56.6,HY),K=(43,70),F=(42.6,FL),k=(57,70),f=(57.4,FL))
+def tilt(k,a,only='QNSsEAea'):
+    """The same pose, with the upper body leaning a degrees to the right of the screen."""
+    x=lambda p:(50+(p[0]-50)*cos(a)-(p[1]-HY)*sin(a),HY+(p[0]-50)*sin(a)+(p[1]-HY)*cos(a))
+    return {n:x(v) if n in only else v for n,v in k.items()}
+OVERHEAD=dict(E=(30,1),A=(46.8,-19),e=(70,1),a=(53.2,-19))    # hands together over the head
 def T(turn,x,y,X,Y):
     """An arm or leg as seen from the front ('v'), turned with a body that leans over."""
     c,s_=cos(turn),sin(turn);return ('v',x*c-y*s_,x*s_+y*c,X*c-Y*s_,X*s_+Y*c)
@@ -31,10 +38,13 @@ def both(keys):return keys+[swap(q) for q in keys]          # and then the other
 TAP=('v',-7,13,-9.5,1)                                      # the hand at the other shoulder
 def taps(o):return [pl(*o(DN),t=.2,hold=.1),pl(*o(('v',-8,13,-15,16)),t=.16),pl(*o(TAP),t=.18,hold=.22),pl(*o(('v',-8,13,-15,16)),t=.16)]
 M['Shoulder taps']=Move(taps(lambda a:(a,DN))+taps(lambda a:(DN,a)),'vvpp')
-w=lambda h,a,n,f,**o:K(h,a,(n,HAND),(f,HAND),(97,FL-.6),(97,FL-.6),**o)
-walk=[w((90,50.3),141,54,54,t=.35,head=146),w((84.5,52.2),151,42,58,t=.35,head=153),w((78,54.8),163,42,36,t=.35,head=162)]
-wh,wa=plank(62.3,97,FL-.6)
-M['Inchworms']=Move([K((97,HY-.6),UP,(96,49.2),(96,49.2),(97,FL-.6),(97,FL-.6),.8,.15)]+walk+[w(wh,wa,33,33,t=.35,hold=.2,head=wa-4)]+walk[::-1][:2]+[dict(walk[0],t=.8)],'pppp',elbow=-1,knee=1)
+to=photo(.19,450,512)
+i0=at(160,60,Q=(520,-38),N=(525,63),H=(525,215),K=(525,320),F=(525,425),E=(516,140),A=(505,212),t=.45,hold=.15,order='L B !Q !A')
+i1=at(160,60,Q=(315,345),N=(408,300),H=(520,215),K=(526,320),F=(525,425),E=(400,365),A=(395,430),t=.35)
+i2=at(160,60,Q=(243,318),N=(345,300),H=(465,224),K=(500,322),F=(525,425),E=(322,365),A=(300,430),t=.35)
+i3=at(160,60,Q=(152,305),N=(255,300),H=(395,262),K=(462,342),F=(525,425),E=(222,365),A=(195,430),t=.35)
+i4=at(160,60,Q=(85,280),N=(185,300),H=(328,348),K=(428,388),F=(525,425),E=(186,365),A=(183,430),t=.35,hold=.3)
+M['Inchworms']=Traced([i0,i1,i2,i3,i4,i3,i2,i1],to)
 M['Supermans']=Move([K((56,87),180,R(178),R(178),R(1),R(1),.7,.15,head=182),K((56,88),186,R(203),R(203),R(341),R(341),.7,.5,head=212,curl=22)],'aaaa')
 circle=[('v',12.5+1.5*cos(a),1+4.5*sin(a),25+3*cos(a),1+9*sin(a)) for a in range(0,360,45)]
 M['Arm circles']=Move([K((50,HY),UP,flip(q),q,(42.6,FL),(57.4,FL),.15) for q in circle],'vvpp',front=True)
@@ -42,7 +52,10 @@ to=photo(.125,500,450)
 r0=at(40,20,Q=(625,25),N=(645,175),H=(600,345),E=(685,275),A=(655,400),e=(640,275),a=(615,345),K=(405,345),F=(205,350),X=(185,270),k=(400,335),f=(205,340),x=(182,265),t=.8,hold=.3,order='a l !B L !Q !A')
 r1=at(80,20,Q=(868,80),N=(735,165),H=(500,238),E=(752,280),A=(735,400),e=(700,280),a=(660,335),K=(330,292),F=(170,345),X=(118,280),k=(330,285),f=(170,335),x=(115,273),t=.8,hold=2)
 M['Reverse plank']=Traced([r0,r1],to,foot=8)
-M['Overhead arm claps']=Move([K((50,HY),UP,R(178),R(2),(42.6,FL),(57.4,FL),.42,.05),K((50,HY),UP,('a',286,302),('a',254,238),(42.6,FL),(57.4,FL),.42,.08)],'aapp',front=True,behind=True)
+c0=dict(FR,E=(23,17.8),A=(9,17.8),e=(77,17.8),a=(91,17.8),t=.21,hold=.05,order='L l B A a !Q')
+c1=dict(FR,E=(24.5,8),A=(17,-6),e=(75.5,8),a=(83,-6),t=.21)
+c2=dict(FR,**OVERHEAD,t=.21,hold=.08)
+M['Overhead arm claps']=Traced([c0,c1,c2,c1])
 
 # --- Lower body
 CLASP=('v',-5,13,7.2,9)                                     # hands together in front of the chest
@@ -101,7 +114,10 @@ M['Dead bug']=Move([lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(TAB,LONG,OVER,UPA,t=.
 AF,LB=R(184),R(358)
 bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,t=.6,hold=.35)]
 M['Bird dog']=Move(both(bd),'aaaa')
-M['Hollow body']=Move([still((52,85.5),180,R(-12),R(-12),R(-16),R(-16),head=214,curl=42)],'aaaa')
+to=photo(.135,500,470,True)
+o0=at(80,60,Q=(660,350),N=(515,355),H=(345,358),K=(220,358),F=(100,358),E=(625,365),A=(740,362),t=.7,hold=.3,order='L B !Q !A')
+o1=at(80,60,Q=(655,270),N=(525,335),H=(360,360),K=(245,300),F=(135,235),E=(640,325),A=(750,262),t=.7,hold=1.8)
+M['Hollow body']=Traced([o0,o1],to)
 io=lambda a,f,**o:K((50,85),a,(26,HAND),(26,HAND),f,f,**o)
 M['In and out abs']=Move([io(236,(66,70),t=.5,hold=.12,head=252),io(228,(88,79),t=.5,hold=.12,head=240)],'pppp',elbow=1,knee=-1)
 def ears(turn,m=0):                                         # hands at the head, elbows out
@@ -172,7 +188,11 @@ lj=[K((60,70),UP,F1,B1,(81,FL),(35,88.5),.2,.12),K((60,HY-3),UP,DOWN,DOWN,(66,FL
 M['Lunge jumps']=Move(both(lj),'aapp',knee=-1)
 
 # --- Stretching
-M['Forward fold']=Move([still((44,50.2),10,(59,HAND),(59,HAND),(50,FL),(50,FL),head=78,curl=46)],'pppp',elbow=1,knee=-1)
+to=photo(.24,500,492)
+f0=at(200,0,Q=(325,92),N=(328,173),H=(328,297),K=(328,385),F=(328,470),E=(320,235),A=(310,293),t=.6,hold=.3,order='L B !Q !A')
+f1=at(200,0,Q=(155,262),N=(228,262),H=(340,300),K=(332,385),F=(328,470),E=(212,325),A=(205,385),t=.6)
+f2=at(200,0,Q=(232,430),N=(252,350),H=(335,300),K=(332,385),F=(328,470),E=(268,410),A=(285,475),t=.6,hold=1.8)
+M['Forward fold']=Traced([f0,f1,f2,f1],to)
 M['Downward dog']=Move([still((66,55),142,(20.5,HAND),(20.5,HAND),(86,FL),(86,FL),head=136)],'pppp')
 to=photo(.155,420,470,True)
 c0=at(80,60,Q=(668,85),N=(545,125),H=(310,170),E=(575,250),A=(612,365),e=(550,230),a=(580,290),K=(280,360),F=(110,350),k=(300,330),f=(130,300),t=.8,hold=.3,order='a l !B !L !Q !A')
@@ -183,25 +203,37 @@ M['Cobra']=Move([still((58,87),196,(31,HAND),(31,HAND),R(3),R(3),head=262,curl=6
 cat=lambda a,c,look,**o:K(QH,a,QA,QA,KN,KN,head=look,curl=c,**o)
 M['Cat-cow']=Move([cat(234,-75,138,t=1.1,hold=.5),cat(159,75,228,t=1.1,hold=.5)],'ppaa',elbow=-1)
 M['Butterfly']=Move([still((50,82),UP,('v',-3,14,5,31),('v',3,14,-5,31),('v',-20,-3,4,6),('v',20,-3,-4,6))],'vvvv',front=True,bent=True,over=True)
-M['Knees to chest']=Move([still((55,85),180,(43,65),(43,65),('a',229,342),('a',229,342),head=186)],'ppaa',elbow=1)
+to=photo(.165,480,460,True)
+k0=at(80,60,Q=(650,310),N=(530,320),H=(350,320),K=(235,195),F=(135,335),E=(450,345),A=(350,350),t=.8,hold=.3,order='L !B !Q !A')
+k1=at(80,60,Q=(645,300),N=(525,312),H=(365,300),K=(455,185),F=(330,170),E=(540,225),A=(465,150),t=.8,hold=1.8)
+M['Knees to chest']=Traced([k0,k1],to)
 M['Quad stretch']=Move([still((50,HY),273,(62.5,47.5),('a',172,176),('a',80,-38),R(90))],'paaa',elbow=1,over=True)
-M['Hamstring stretch']=Move([still((74,84),238,(38,80),(38,80),R(175),R(175),head=226)],'ppaa',elbow=1)
+to=photo(.165,440,460,True)
+LG=dict(H=(230,335),K=(410,340),F=(585,345),X=(603,240))
+h0=at(80,60,**LG,Q=(222,48),N=(222,170),E=(232,255),A=(330,300),t=.8,hold=.3,order='L !B !Q !A')
+h1=at(80,60,**LG,Q=(462,150),N=(358,215),E=(462,292),A=(590,268),t=.8,hold=1.8)
+M['Hamstring stretch']=Traced([h0,h1],to)
 M['Hip flexor stretch']=Move([still((52,70),268,(35,64),(35,64),('a',66,2),(33,FL),head=266)],'ppap',elbow=-1,knee=1)
 M['Calf stretch']=Move([still((68,58),238,(25,36),(25,36),(92,FL),(50,FL),head=242)],'pppp',elbow=-1,knee=1,props=(('box',((13,-6),(20.4,95)),0,2),))
-S_=dict(nl=(42.6,FL),fl=(57.4,FL))
-front=lambda na,fa,a=UP,**o:still((50,HY),a,na,fa,S_['nl'],S_['fl'],**o)
-M['Shoulder stretch']=Move([front(('v',15,6,30,9),('v',-1,15,-10.5,4))],'vvpp',front=True)
-M['Triceps stretch']=Move([front(('v',-1,-15,8,-26),('v',3,-15,-9,-23))],'vvpp',front=True,behind=True)
-M['Side bend']=Move([front(('v',-6,14,9,20),('a',250,212),246)],'vapp',front=True,behind=True)
+v0=dict(FR,E=(57,21),A=(80,20),e=(65,36),a=(53,14),t=1,order='L l B !Q !A !a')
+M['Shoulder stretch']=Traced([v0])
+u0=dict(FR,E=(36.5,-9),A=(50,8),e=(64,-10),a=(41,-14),t=1,order='L l B A !Q !a')
+M['Triceps stretch']=Traced([u0])
+b0=dict(FR,**OVERHEAD,t=.7,hold=.3,order='L l B A a !Q')
+b1=dict(tilt(b0,-27),hold=1.8)
+M['Side bend']=Traced([b0,b1])
 to=photo(.17,480,430)
 LG=dict(H=(530,345),K=(330,345),F=(150,350),k=(415,220),f=(370,300))
 s0=at(100,20,**LG,Q=(560,45),N=(560,160),S=(562,175),s=(558,175),E=(570,290),A=(440,290),e=(560,290),a=(440,280),t=.8,hold=.3,order='a l !L !B !Q !A')
 s2=at(100,20,**LG,Q=(555,48),N=(552,150),S=(478,150),s=(620,165),E=(440,250),A=(440,365),e=(665,250),a=(720,360),t=.8,hold=1.8,order='l !L !a !B !Q !A')
 M['Seated twist']=Traced([s0,s2],to)
 M['Pigeon pose']=Move([still((58,83.5),234,(36,HAND),(36,HAND),('v',-20,3,-4,6),R(7),head=246)],'ppva',elbow=-1,over=True)
-M['Tree pose']=Move([still((50,HY),UP,('a',286,302),('a',254,238),('v',-18,9,2,20),(52,FL))],'aavp',front=True,bent=True,behind=True)
+tree=dict(FR,**OVERHEAD,t=1,order='l !L B A a !Q');tree.update(K=(25.4,58.8),F=(46,70),k=(54.5,70),f=(52,FL))
+M['Tree pose']=Traced([tree])
 M['Warrior II']=Move([still((44,66),UP,R(180),R(0),(16,FL),(84,FL))],'aapp',front=True,bent=True,knee=1)
-M['Neck stretch']=Move([front(('v',-9,-12,4,-24.5),('v',3,14.5,4,29),head=246)],'vvpp',front=True,behind=True)
+n0=dict(FR,E=(23,7),A=(41,-10),e=(77,30),a=(62,43),t=.7,hold=.3,order='L l B !Q !a !A')
+n1=dict(n0,Q=(43,4.5),E=(21,6),A=(37,-9),hold=1.8)
+M['Neck stretch']=Traced([n0,n1])
 to=photo(.245,455,487)
 z0=at(260,0,Q=(203,88),N=(200,168),H=(200,275),K=(200,365),F=(197,455),E=(196,228),A=(212,284),t=.7,hold=.3,order='L B !Q !A')
 z1=at(260,0,Q=(222,90),N=(211,168),H=(206,275),K=(202,365),F=(197,455),E=(168,212),A=(120,246),t=.7,hold=1.8)

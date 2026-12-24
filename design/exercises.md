@@ -56,7 +56,7 @@ those out comes later (the owner's idea).
 | Heel touches | On the back, knees bent, reach for each heel | |
 | Dead bug | On the back, lower the opposite arm and leg | |
 | Bird dog | On hands and knees, reach out the opposite arm and leg | |
-| Hollow body | On the back, arms and legs just off the floor | Holds still |
+| Hollow body | On the back, arms over the head, arms and legs off the floor | Holds still |
 | In and out abs | Sitting, pull the knees in and push them out | |
 | Standing side crunches | Standing, elbow to the knee of the same side, taking turns | |
 
@@ -97,7 +97,7 @@ those out comes later (the owner's idea).
 | Calf stretch | Hands on a wall, one leg back | Holds still, L/R |
 | Shoulder stretch | Pull one arm across the chest | Holds still, L/R |
 | Triceps stretch | One hand down the back, pull the elbow | Holds still, L/R |
-| Side bend | Standing, one arm over the head | Holds still, L/R |
+| Side bend | Standing, hands together over the head, lean to one side | Holds still, L/R |
 | Seated twist | Sitting, turn over one bent knee | Holds still, L/R |
 | Pigeon pose | One leg bent in front, the other straight back | Holds still, L/R |
 | Tree pose | On one leg, the other foot against it | Holds still, L/R |
@@ -130,5 +130,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 77 figures take 87 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 77 figures take 90 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.
