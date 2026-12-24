@@ -10,7 +10,8 @@ var custom = require('./custom');
 var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
 // workouts: [{ name, exercises }]
-var DEFAULTS = { rest: 10, clock: 1, movePaused: false, workouts: [] };
+// bar, seconds: 0 or 1
+var DEFAULTS = { rest: 10, clock: 1, bar: 0, seconds: 0, movePaused: false, workouts: [] };
 
 function load() {
   var stored = {};
@@ -32,6 +33,8 @@ function send(triesLeft) {
   Pebble.sendAppMessage({
     REST: settings.rest,
     CLOCK: settings.clock,
+    BAR: settings.bar,
+    SECONDS: settings.seconds,
     MOVE_PAUSED: settings.movePaused ? 1 : 0,
     WORKOUTS: custom.packWorkouts(settings.workouts)
   }, function() {}, function() {
@@ -59,6 +62,8 @@ module.exports = function(Clay, app) {
     var values = {
       REST: String(settings.rest),
       CLOCK: String(settings.clock),
+      BAR: String(settings.bar),
+      SECONDS: String(settings.seconds),
       MOVE_PAUSED: settings.movePaused
     };
     for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
@@ -97,6 +102,8 @@ module.exports = function(Clay, app) {
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       rest: rest >= 0 ? rest : DEFAULTS.rest,
       clock: clock >= 0 ? clock : DEFAULTS.clock,
+      bar: Number(value('BAR')),
+      seconds: Number(value('SECONDS')),
       movePaused: Boolean(value('MOVE_PAUSED')),
       workouts: workouts
     }));

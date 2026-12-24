@@ -174,10 +174,10 @@ static void prv_snap_straight_lines(GDrawCommand *command) {
     GPoint b = gdraw_command_get_point(command, next);
     const int across = abs(b.x - a.x);
     const int down = abs(b.y - a.y);
-    if (across * 5 < down) {
+    if (across * 4 < down) {
       a.y = prv_whole_pixel(a.y);
       b.y = prv_whole_pixel(b.y);
-    } else if (down * 5 < across) {
+    } else if (down * 4 < across) {
       a.x = prv_whole_pixel(a.x);
       b.x = prv_whole_pixel(b.x);
     } else {

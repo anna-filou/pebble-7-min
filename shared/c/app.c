@@ -6,7 +6,7 @@
 #include "workouts.h"
 
 // The settings from the phone: all workouts in one message (MAX_CUSTOM_BYTES in workouts.c)
-// and three numbers.
+// and five numbers.
 #define INBOX_SIZE 3200
 #define OUTBOX_SIZE 16
 

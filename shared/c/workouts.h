@@ -33,6 +33,8 @@ int workouts_get_exercises(int workout, Exercise *exercises);
 int workouts_rest_seconds(void);
 // Whether the time and the time left are above a workout, while it is paused or running.
 bool workouts_show_clock(bool paused);
+bool workouts_show_bar(void);      // the countdown as a bar, not as a frame or ring
+bool workouts_show_seconds(void);  // the seconds left in the exercise, not the time left in all
 bool workouts_move_paused(void);   // figures keep moving during a pause
 
 // New settings from the phone. Returns whether anything changed.

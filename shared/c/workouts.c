@@ -103,6 +103,8 @@ static const BuiltIn s_built_in[] = {
 #define KEY_CUSTOM_SIZE 3        // 2 was a setting of version 0.1
 #define KEY_CLOCK 4
 #define KEY_MOVE_PAUSED 5
+#define KEY_BAR 6
+#define KEY_SECONDS 7
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 10
@@ -115,6 +117,8 @@ static const BuiltIn s_built_in[] = {
 static int s_rest = DEFAULT_REST;
 static int s_clock = CLOCK_ALWAYS;
 static int s_move_paused = 0;
+static int s_bar = 0;
+static int s_seconds = 0;
 static uint8_t *s_custom;
 static int s_custom_size;
 
@@ -240,6 +244,14 @@ bool workouts_show_clock(bool paused) {
   return s_clock == CLOCK_PAUSED ? paused : s_clock != CLOCK_NEVER;
 }
 
+bool workouts_show_bar(void) {
+  return s_bar != 0;
+}
+
+bool workouts_show_seconds(void) {
+  return s_seconds != 0;
+}
+
 bool workouts_move_paused(void) {
   return s_move_paused != 0;
 }
@@ -288,6 +300,8 @@ void workouts_init(void) {
   if (persist_exists(KEY_MOVE_PAUSED)) {
     s_move_paused = persist_read_int(KEY_MOVE_PAUSED);
   }
+  s_bar = persist_read_int(KEY_BAR);          // 0 if it was never set
+  s_seconds = persist_read_int(KEY_SECONDS);
   const int size = persist_read_int(KEY_CUSTOM_SIZE);
   if (size <= 0 || size > MAX_CUSTOM_BYTES) {
     return;
@@ -326,6 +340,8 @@ bool workouts_receive(DictionaryIterator *message) {
   bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
   changed |= prv_receive_number(message, MESSAGE_KEY_CLOCK, &s_clock, KEY_CLOCK);
   changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
+  changed |= prv_receive_number(message, MESSAGE_KEY_BAR, &s_bar, KEY_BAR);
+  changed |= prv_receive_number(message, MESSAGE_KEY_SECONDS, &s_seconds, KEY_SECONDS);
   const Tuple *custom = dict_find(message, MESSAGE_KEY_WORKOUTS);
   // The first byte is only there because an empty list can't be sent.
   if (custom && custom->type == TUPLE_BYTE_ARRAY && custom->length >= 1 &&

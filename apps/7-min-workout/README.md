@@ -34,8 +34,11 @@ between them to turn over.
 ## Settings (on the phone)
 
 - **Rest between exercises:** 10 seconds, or none to 60.
+- **Countdown:** a ring around the screen, or a bar at the bottom. The bar gets shorter during
+  an exercise, and grows during a rest.
+- **Time left in:** the workout, in minutes, or the exercise or rest, in seconds.
 - **Show the clock:** always, only when paused, or never. Without it, the figure is larger, and
-  only the minutes left are shown.
+  only one of the times left is shown.
 - **Keep moving while paused:** the figure goes on showing the exercise. Off by default, to
   save the battery.
 

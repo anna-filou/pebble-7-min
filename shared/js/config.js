@@ -75,10 +75,28 @@ var duringAWorkout = [
       },
       {
         type: 'select',
+        messageKey: 'BAR',
+        label: 'Countdown',
+        description: 'The bar is at the bottom. It gets shorter during an exercise, and grows ' +
+                     'during a&nbsp;rest.',
+        defaultValue: '0',
+        options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
+      },
+      {
+        type: 'select',
+        messageKey: 'SECONDS',
+        label: 'Time left in',
+        description: 'The minutes left in the workout, or the seconds left in the exercise ' +
+                     'or&nbsp;rest.',
+        defaultValue: '0',
+        options: [{ label: 'The workout', value: '0' }, { label: 'The exercise', value: '1' }]
+      },
+      {
+        type: 'select',
         messageKey: 'CLOCK',
         label: 'Show the clock',
         description: 'The time, and the time left in the workout. Without it, the figure is ' +
-                     'larger, and only the minutes left are&nbsp;shown.',
+                     'larger, and only one of the times left is&nbsp;shown.',
         defaultValue: '1',
         // The same numbers as in workouts.c.
         options: [

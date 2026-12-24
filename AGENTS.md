@@ -54,6 +54,12 @@ its artwork.
 - Look: the name above the figure, and the countdown as a thick square frame in black (work)
   or white (rest), without lines around it. Paused: the frame is a dotted pattern that looks
   grey, to stand apart from the action bar.
+- "Countdown" is a setting: the frame (called "Ring" there, the default) or a bar along the
+  bottom, without a frame. The bar's moving end goes from left to right: during an exercise it
+  empties from the left, and during a rest it fills from the left. Paused: dotted, like the frame.
+- "Time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
+  seconds are in the corner as a number alone. With the strip, both are shown (on round
+  screens, only the seconds).
 - The strip during a workout: the time in bold on the left, the time left in the whole workout
   on the right in regular weight. On round screens, the time is at the top and the time left
   at the bottom. The strip is a setting (always, only when paused, never); without it, "8 min" is in the
@@ -94,7 +100,7 @@ its artwork.
   front foot, then an arm up to the ceiling.
 - No rounded corners: they don't fit the Pebble look (owner's rule).
 - A round or framed countdown starts full and empties counterclockwise from
-  12 o'clock (a bottom bar empties towards the left), as in
+  12 o'clock, as in
   the owner's current app (`11-countdown.gif`). Mockups 1, 2, 5, 7 and 8 are
   older and show it the wrong way round.
 - The rest screen shows the next exercise clearly: "NEXT" in bold capitals, its name and
@@ -132,7 +138,8 @@ The files named here are in `shared/c` and `shared/js`.
    right side is the same file, mirrored.
 3. **Stray dashes**: the firmware draws a dash of a few pixels beside thick lines that
    are almost upright or almost flat and whose end lies between two pixel rows or
-   columns. So `prv_snap_straight_lines` moves such ends to whole pixels. To check a
+   columns. So `prv_snap_straight_lines` moves such ends to whole pixels (steeper than 1:4; 1:5 left
+   a tick at the raised hands in some sizes). To check a
    change, draw every frame in a test build and look for thin dark runs with white on
    both sides, along rows and columns (`graphics_capture_frame_buffer`).
 4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
