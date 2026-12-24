@@ -111,8 +111,8 @@ M['Heel touches']=Traced([a4,a2],to)
 UPA,TAB=R(272),('a',274,2)                                  # arms up, and the legs like a table
 OVER,LONG=R(218),R(357)                                    # not all the way down: the head would hide the far arm
 M['Dead bug']=Move([lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(TAB,LONG,OVER,UPA,t=.6,hold=.2),lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(LONG,TAB,UPA,OVER,t=.6,hold=.2)],'aaaa')
-AF,LB=R(179),R(358)                                        # the head looks ahead, so both arms show
-bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,head=222,t=.6,hold=.35)]
+AF,LB=R(184),R(358)
+bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,t=.6,hold=.35)]
 M['Bird dog']=Move(both(bd),'aaaa')
 # Arms along the body and toes up: with the arms over the head, it looked like the superman.
 o0=dict(Q=(15,74),N=(33,82),H=(60,86.5),K=(66,68),F=(82,80),X=(87,72),E=(47,76),A=(60.5,70.2),t=.7,hold=.3,order='L B !Q !A')
@@ -173,7 +173,9 @@ st=lambda x,l,r,arm=OUT_,ly=0,ry=0,**o:K((x,HY+1),UP,arm,flip(arm),(l,FL-ly),(r,
 M['Step touch']=Move([st(34,27,41,IN_,t=.22,hold=.06),st(43,27,57,ry=5,t=.22),st(50,33,67,t=.22,hold=.04),st(57,43,73,ly=5,t=.22),
   st(66,59,73,IN_,t=.22,hold=.06),st(57,43,73,ly=5,t=.22),st(50,33,67,t=.22,hold=.04),st(43,27,57,ry=5,t=.22)],'vvpp',front=True)
 def steam(m,**o):                                           # the right knee comes up to the left elbow
-    a=UP-9*m;l,r=ears(a-UP,-m)
+    a=UP-9*m;l,r=ears(a-UP);e=T(a-UP,-3,14.5,0,-1)
+    if m>0:l=e
+    if m<0:r=flip(T(UP-a,-3,14.5,0,-1))
     k=('v',-9*m,-9,-7*m,10)
     return K((50,HY),a,l,r,k if m<0 else STL,k if m>0 else STR,**o)
 M['Steam engine']=Move([steam(0,t=.32,hold=.04),steam(1,t=.32,hold=.1),steam(0,t=.32,hold=.04),steam(-1,t=.32,hold=.1)],'vvvv',front=True,bent=True,over=True,behind=True)

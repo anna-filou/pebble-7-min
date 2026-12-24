@@ -116,9 +116,8 @@ its artwork.
   hollow body has straight arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
   comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
-- After a new figure, check the bends: seen from the side, elbows and knees bend in opposite directions. Hands behind
-  the head stay there when the elbow comes down (steam engine). In the bird dog and the dead bug the head and the arm
-  don't cover each other, or only a hand shows on the other side of the head.
+- After a new figure, check the bends: seen from the side, elbows and knees bend in opposite directions. In the
+  steam engine the elbow comes down close to the knee. The owner likes the bird dog as it is (head in line with the body).
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
   rounds of odd figures). Nearly all figures were compared with photos, and about 20 are traced from them: `Traced` in
   `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on
