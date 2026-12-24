@@ -53,7 +53,10 @@ store listing). The figures are our own drawings; don't copy its artwork.
   stands still to save the battery, unless a setting keeps it moving.
 - Built-in workouts are called "7-Minute ..." and show no minutes in the list: with the rests
   they take about 8, which looks wrong in an app of this name.
-- The launcher icon and the store icon show the same drawing.
+- The launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
+  other candidate was a jumping jack, `design/icons/candidates/`).
+- Custom workouts stay in this app. A separate app for them only makes sense later, if it
+  does more (reps, sets, rounds).
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
   length, hands and feet on the floor stay put, and a movement only stops where a
