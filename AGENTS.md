@@ -227,7 +227,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        frame.py (12 and 13), square.py (14 to 17),
                        bar.py (18 to 21), plain.py (22 and 23),
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
-                       30, 31 and 32 are made of screenshots of test builds
+                       30 to 33 are made of screenshots of test builds
+design/exercises.md  - Proposed exercises for Work It's random workouts, as text
 ```
 
 ## Lessons from all PET Projects apps
