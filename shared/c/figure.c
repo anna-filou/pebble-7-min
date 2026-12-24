@@ -24,7 +24,7 @@
 // In the files, a shape starts with its look, and one byte of that is its number of points.
 #define LOOK_BYTES 9
 #define LOOK_POINTS 7
-#define MAX_DIFFERENT 32  // points in a figure; the most now is 21
+#define MAX_DIFFERENT 32  // points in a figure; the most now is 24
 
 struct Figure {
   GDrawCommandSequence *sequence;

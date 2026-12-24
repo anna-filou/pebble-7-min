@@ -7,8 +7,8 @@
 # dumbbells, which are only in 7-Minute Advanced. In the notes:
 #   sides   it has a left and a right side, two steps after each other
 #   jumps   both feet leave the floor. For a setting to leave those out, which comes later
-# design/exercises.md says how each one goes. The ones without a drawing in
-# tools/mockup/exercises.py show only their name.
+# design/exercises.md says how each one goes. The drawings are in
+# tools/mockup/exercises.py and more_exercises.py; one without a drawing shows only its name.
 
 # What 7 Min Workout has
 CLASSIC=[

@@ -23,62 +23,62 @@
   X(PLANK_WITH_ARM_LIFT, "Plank with arm lift", RESOURCE_ID_FIGURE_PLANK_WITH_ARM_LIFT, false, UPPER_BODY) \
   X(SIDE_LUNGE_PRESS, "Side lunge, press", RESOURCE_ID_FIGURE_SIDE_LUNGE_PRESS, false, NONE) \
   X(BENT_OVER_ROW, "Bent-over row", RESOURCE_ID_FIGURE_BENT_OVER_ROW, false, NONE) \
-  X(SHOULDER_TAPS, "Shoulder taps", 0, false, UPPER_BODY) \
-  X(INCHWORMS, "Inchworms", 0, false, UPPER_BODY) \
-  X(SUPERMANS, "Supermans", 0, false, UPPER_BODY) \
-  X(ARM_CIRCLES, "Arm circles", 0, false, UPPER_BODY) \
-  X(REVERSE_PLANK, "Reverse plank", 0, false, UPPER_BODY) \
-  X(OVERHEAD_ARM_CLAPS, "Overhead arm claps", 0, false, UPPER_BODY) \
-  X(SIDE_LUNGES, "Side lunges", 0, false, LOWER_BODY) \
-  X(GLUTE_BRIDGES, "Glute bridges", 0, false, LOWER_BODY) \
-  X(CALF_RAISES, "Calf raises", 0, false, LOWER_BODY) \
-  X(DONKEY_KICKS, "Donkey kicks", 0, true, LOWER_BODY) \
-  X(SIDE_LEG_RAISES, "Side leg raises", 0, true, LOWER_BODY) \
-  X(GOOD_MORNINGS, "Good mornings", 0, false, LOWER_BODY) \
-  X(FIRE_HYDRANTS, "Fire hydrants", 0, true, LOWER_BODY) \
-  X(SINGLE_LEG_SQUATS, "Single leg squats", 0, true, LOWER_BODY) \
-  X(BICYCLE_CRUNCHES, "Bicycle crunches", 0, false, CORE) \
-  X(SIT_UPS, "Sit-ups", 0, false, CORE) \
-  X(LEG_RAISES, "Leg raises", 0, false, CORE) \
-  X(FLUTTER_KICKS, "Flutter kicks", 0, false, CORE) \
-  X(RUSSIAN_TWISTS, "Russian twists", 0, false, CORE) \
-  X(HEEL_TOUCHES, "Heel touches", 0, false, CORE) \
-  X(DEAD_BUG, "Dead bug", 0, false, CORE) \
-  X(BIRD_DOG, "Bird dog", 0, false, CORE) \
-  X(HOLLOW_BODY, "Hollow body", 0, false, CORE) \
-  X(IN_AND_OUT_ABS, "In and out abs", 0, false, CORE) \
-  X(STANDING_SIDE_CRUNCHES, "Standing side crunches", 0, false, CORE) \
-  X(BUTT_KICKS, "Butt kicks", 0, false, CARDIO) \
-  X(MOUNTAIN_CLIMBERS, "Mountain climbers", 0, false, CARDIO) \
-  X(BURPEES, "Burpees", 0, false, CARDIO) \
-  X(SKATERS, "Skaters", 0, false, CARDIO) \
-  X(JUMP_SQUATS, "Jump squats", 0, false, CARDIO) \
-  X(PLANK_JACKS, "Plank jacks", 0, false, CARDIO) \
-  X(SHADOW_BOXING, "Shadow boxing", 0, false, CARDIO) \
-  X(FRONT_KICKS, "Front kicks", 0, false, CARDIO) \
-  X(JUMP_ROPE_HOPS, "Jump rope hops", 0, false, CARDIO) \
-  X(STEP_TOUCH, "Step touch", 0, false, CARDIO) \
-  X(STEAM_ENGINE, "Steam engine", 0, false, CARDIO) \
-  X(WINDMILL, "Windmill", 0, false, CARDIO) \
-  X(LUNGE_JUMPS, "Lunge jumps", 0, false, CARDIO) \
-  X(FORWARD_FOLD, "Forward fold", 0, false, STRETCHING) \
-  X(DOWNWARD_DOG, "Downward dog", 0, false, STRETCHING) \
-  X(CHILDS_POSE, "Child's pose", 0, false, STRETCHING) \
-  X(COBRA, "Cobra", 0, false, STRETCHING) \
-  X(CAT_COW, "Cat-cow", 0, false, STRETCHING) \
-  X(BUTTERFLY, "Butterfly", 0, false, STRETCHING) \
-  X(KNEES_TO_CHEST, "Knees to chest", 0, false, STRETCHING) \
-  X(QUAD_STRETCH, "Quad stretch", 0, true, STRETCHING) \
-  X(HAMSTRING_STRETCH, "Hamstring stretch", 0, true, STRETCHING) \
-  X(HIP_FLEXOR_STRETCH, "Hip flexor stretch", 0, true, STRETCHING) \
-  X(CALF_STRETCH, "Calf stretch", 0, true, STRETCHING) \
-  X(SHOULDER_STRETCH, "Shoulder stretch", 0, true, STRETCHING) \
-  X(TRICEPS_STRETCH, "Triceps stretch", 0, true, STRETCHING) \
-  X(SIDE_BEND, "Side bend", 0, true, STRETCHING) \
-  X(SEATED_TWIST, "Seated twist", 0, true, STRETCHING) \
-  X(PIGEON_POSE, "Pigeon pose", 0, true, STRETCHING) \
-  X(TREE_POSE, "Tree pose", 0, true, STRETCHING) \
-  X(WARRIOR_II, "Warrior II", 0, true, STRETCHING) \
-  X(NECK_STRETCH, "Neck stretch", 0, true, STRETCHING) \
-  X(CHEST_STRETCH, "Chest stretch", 0, false, STRETCHING) \
-  X(THREAD_THE_NEEDLE, "Thread the needle", 0, true, STRETCHING)
+  X(SHOULDER_TAPS, "Shoulder taps", RESOURCE_ID_FIGURE_SHOULDER_TAPS, false, UPPER_BODY) \
+  X(INCHWORMS, "Inchworms", RESOURCE_ID_FIGURE_INCHWORMS, false, UPPER_BODY) \
+  X(SUPERMANS, "Supermans", RESOURCE_ID_FIGURE_SUPERMANS, false, UPPER_BODY) \
+  X(ARM_CIRCLES, "Arm circles", RESOURCE_ID_FIGURE_ARM_CIRCLES, false, UPPER_BODY) \
+  X(REVERSE_PLANK, "Reverse plank", RESOURCE_ID_FIGURE_REVERSE_PLANK, false, UPPER_BODY) \
+  X(OVERHEAD_ARM_CLAPS, "Overhead arm claps", RESOURCE_ID_FIGURE_OVERHEAD_ARM_CLAPS, false, UPPER_BODY) \
+  X(SIDE_LUNGES, "Side lunges", RESOURCE_ID_FIGURE_SIDE_LUNGES, false, LOWER_BODY) \
+  X(GLUTE_BRIDGES, "Glute bridges", RESOURCE_ID_FIGURE_GLUTE_BRIDGES, false, LOWER_BODY) \
+  X(CALF_RAISES, "Calf raises", RESOURCE_ID_FIGURE_CALF_RAISES, false, LOWER_BODY) \
+  X(DONKEY_KICKS, "Donkey kicks", RESOURCE_ID_FIGURE_DONKEY_KICKS, true, LOWER_BODY) \
+  X(SIDE_LEG_RAISES, "Side leg raises", RESOURCE_ID_FIGURE_SIDE_LEG_RAISES, true, LOWER_BODY) \
+  X(GOOD_MORNINGS, "Good mornings", RESOURCE_ID_FIGURE_GOOD_MORNINGS, false, LOWER_BODY) \
+  X(FIRE_HYDRANTS, "Fire hydrants", RESOURCE_ID_FIGURE_FIRE_HYDRANTS, true, LOWER_BODY) \
+  X(SINGLE_LEG_SQUATS, "Single leg squats", RESOURCE_ID_FIGURE_SINGLE_LEG_SQUATS, true, LOWER_BODY) \
+  X(BICYCLE_CRUNCHES, "Bicycle crunches", RESOURCE_ID_FIGURE_BICYCLE_CRUNCHES, false, CORE) \
+  X(SIT_UPS, "Sit-ups", RESOURCE_ID_FIGURE_SIT_UPS, false, CORE) \
+  X(LEG_RAISES, "Leg raises", RESOURCE_ID_FIGURE_LEG_RAISES, false, CORE) \
+  X(FLUTTER_KICKS, "Flutter kicks", RESOURCE_ID_FIGURE_FLUTTER_KICKS, false, CORE) \
+  X(RUSSIAN_TWISTS, "Russian twists", RESOURCE_ID_FIGURE_RUSSIAN_TWISTS, false, CORE) \
+  X(HEEL_TOUCHES, "Heel touches", RESOURCE_ID_FIGURE_HEEL_TOUCHES, false, CORE) \
+  X(DEAD_BUG, "Dead bug", RESOURCE_ID_FIGURE_DEAD_BUG, false, CORE) \
+  X(BIRD_DOG, "Bird dog", RESOURCE_ID_FIGURE_BIRD_DOG, false, CORE) \
+  X(HOLLOW_BODY, "Hollow body", RESOURCE_ID_FIGURE_HOLLOW_BODY, false, CORE) \
+  X(IN_AND_OUT_ABS, "In and out abs", RESOURCE_ID_FIGURE_IN_AND_OUT_ABS, false, CORE) \
+  X(STANDING_SIDE_CRUNCHES, "Standing side crunches", RESOURCE_ID_FIGURE_STANDING_SIDE_CRUNCHES, false, CORE) \
+  X(BUTT_KICKS, "Butt kicks", RESOURCE_ID_FIGURE_BUTT_KICKS, false, CARDIO) \
+  X(MOUNTAIN_CLIMBERS, "Mountain climbers", RESOURCE_ID_FIGURE_MOUNTAIN_CLIMBERS, false, CARDIO) \
+  X(BURPEES, "Burpees", RESOURCE_ID_FIGURE_BURPEES, false, CARDIO) \
+  X(SKATERS, "Skaters", RESOURCE_ID_FIGURE_SKATERS, false, CARDIO) \
+  X(JUMP_SQUATS, "Jump squats", RESOURCE_ID_FIGURE_JUMP_SQUATS, false, CARDIO) \
+  X(PLANK_JACKS, "Plank jacks", RESOURCE_ID_FIGURE_PLANK_JACKS, false, CARDIO) \
+  X(SHADOW_BOXING, "Shadow boxing", RESOURCE_ID_FIGURE_SHADOW_BOXING, false, CARDIO) \
+  X(FRONT_KICKS, "Front kicks", RESOURCE_ID_FIGURE_FRONT_KICKS, false, CARDIO) \
+  X(JUMP_ROPE_HOPS, "Jump rope hops", RESOURCE_ID_FIGURE_JUMP_ROPE_HOPS, false, CARDIO) \
+  X(STEP_TOUCH, "Step touch", RESOURCE_ID_FIGURE_STEP_TOUCH, false, CARDIO) \
+  X(STEAM_ENGINE, "Steam engine", RESOURCE_ID_FIGURE_STEAM_ENGINE, false, CARDIO) \
+  X(WINDMILL, "Windmill", RESOURCE_ID_FIGURE_WINDMILL, false, CARDIO) \
+  X(LUNGE_JUMPS, "Lunge jumps", RESOURCE_ID_FIGURE_LUNGE_JUMPS, false, CARDIO) \
+  X(FORWARD_FOLD, "Forward fold", RESOURCE_ID_FIGURE_FORWARD_FOLD, false, STRETCHING) \
+  X(DOWNWARD_DOG, "Downward dog", RESOURCE_ID_FIGURE_DOWNWARD_DOG, false, STRETCHING) \
+  X(CHILDS_POSE, "Child's pose", RESOURCE_ID_FIGURE_CHILDS_POSE, false, STRETCHING) \
+  X(COBRA, "Cobra", RESOURCE_ID_FIGURE_COBRA, false, STRETCHING) \
+  X(CAT_COW, "Cat-cow", RESOURCE_ID_FIGURE_CAT_COW, false, STRETCHING) \
+  X(BUTTERFLY, "Butterfly", RESOURCE_ID_FIGURE_BUTTERFLY, false, STRETCHING) \
+  X(KNEES_TO_CHEST, "Knees to chest", RESOURCE_ID_FIGURE_KNEES_TO_CHEST, false, STRETCHING) \
+  X(QUAD_STRETCH, "Quad stretch", RESOURCE_ID_FIGURE_QUAD_STRETCH, true, STRETCHING) \
+  X(HAMSTRING_STRETCH, "Hamstring stretch", RESOURCE_ID_FIGURE_HAMSTRING_STRETCH, true, STRETCHING) \
+  X(HIP_FLEXOR_STRETCH, "Hip flexor stretch", RESOURCE_ID_FIGURE_HIP_FLEXOR_STRETCH, true, STRETCHING) \
+  X(CALF_STRETCH, "Calf stretch", RESOURCE_ID_FIGURE_CALF_STRETCH, true, STRETCHING) \
+  X(SHOULDER_STRETCH, "Shoulder stretch", RESOURCE_ID_FIGURE_SHOULDER_STRETCH, true, STRETCHING) \
+  X(TRICEPS_STRETCH, "Triceps stretch", RESOURCE_ID_FIGURE_TRICEPS_STRETCH, true, STRETCHING) \
+  X(SIDE_BEND, "Side bend", RESOURCE_ID_FIGURE_SIDE_BEND, true, STRETCHING) \
+  X(SEATED_TWIST, "Seated twist", RESOURCE_ID_FIGURE_SEATED_TWIST, true, STRETCHING) \
+  X(PIGEON_POSE, "Pigeon pose", RESOURCE_ID_FIGURE_PIGEON_POSE, true, STRETCHING) \
+  X(TREE_POSE, "Tree pose", RESOURCE_ID_FIGURE_TREE_POSE, true, STRETCHING) \
+  X(WARRIOR_II, "Warrior II", RESOURCE_ID_FIGURE_WARRIOR_II, true, STRETCHING) \
+  X(NECK_STRETCH, "Neck stretch", RESOURCE_ID_FIGURE_NECK_STRETCH, true, STRETCHING) \
+  X(CHEST_STRETCH, "Chest stretch", RESOURCE_ID_FIGURE_CHEST_STRETCH, false, STRETCHING) \
+  X(THREAD_THE_NEEDLE, "Thread the needle", RESOURCE_ID_FIGURE_THREAD_THE_NEEDLE, true, STRETCHING)

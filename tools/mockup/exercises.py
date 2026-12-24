@@ -104,13 +104,14 @@ RU=('a',338,100)
 M['Bent-over row']=Move([rw(R(90),R(90),t=.55,hold=.1),rw(RU,R(90),t=.55,hold=.15),rw(R(90),R(90),t=.55,hold=.1),rw(R(90),RU,t=.55,hold=.15)],'aapp',knee=1,hands='d')
 CLASSIC=['Jumping jacks','Wall sit','Push-ups','Crunches','Step-ups','Squats','Triceps dips','Plank','High knees','Lunges','Push-up and rotation','Side plank']
 ADV=[('Reverse lunge and twist',30),('Side plank',30,'left'),('Push-up, row, burpee',60),('Side plank',30,'right'),('Deadlift, curl, press',60,'left'),('Deadlift, curl, press',60,'right'),('Plank with arm lift',30),('Side lunge, press',60),('Bent-over row',60)]
-if __name__=='__main__':       # a check sheet: python3 exercises.py out.png [first] [last]
+def sheet(names):              # a check sheet: python3 exercises.py out.png [first] [last]
     import sys
     from PIL import Image,ImageDraw
-    names=list(M)[int(sys.argv[2]) if len(sys.argv)>2 else 0:int(sys.argv[3]) if len(sys.argv)>3 else 99]
+    names=names[int(sys.argv[2]) if len(sys.argv)>2 else 0:int(sys.argv[3]) if len(sys.argv)>3 else 99]
     C=12;S=4;W=Image.new('RGB',(C*130,len(names)*126),(255,255,255))
     for r,n in enumerate(names):
         for c in range(C):
             im=Image.new('RGB',(130*S,126*S),(255,255,255));draw(ImageDraw.Draw(im),M[n].shapes(M[n].period*c/C),14,22,1,S)
             W.paste(im.resize((130,126),Image.BOX),(c*130,r*126))
     W.save(sys.argv[1])
+if __name__=='__main__':sheet(list(M))

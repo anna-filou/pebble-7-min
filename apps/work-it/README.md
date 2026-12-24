@@ -2,8 +2,6 @@
 
 Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, and your own.
 
-**Not finished:** most exercises of the random workouts have no moving figure yet, only their name.
-
 <img src="screenshots/emery_1_list.png" alt="The list of workouts" width="200">
 
 ## How it works

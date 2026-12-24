@@ -10,7 +10,7 @@ name in large type, and a thick frame that empties as the time runs out.
   possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: random workouts, as in the old
   Sworkit app (the name is a wordplay on it), both 7-minute workouts, and custom workouts written
-  on the phone. Most exercises of the random workouts have no figure yet: only their name is shown.
+  on the phone. Every exercise in the app has a figure; other names in custom workouts are shown alone.
 
 What both use (the workout screen, the exercises with their names and figures, the settings
 page) is in `shared/`, once. Never copy code between the apps: put it in `shared/`. See "Files"
@@ -103,7 +103,7 @@ its artwork.
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
   length, hands and feet on the floor stay put, and a movement only stops where a
   person would. `tools/mockup/body.py` draws and moves them,
-  `exercises.py` has the key poses, `moves.py` the screens of mockups 24 and 25, and
+  `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
@@ -160,8 +160,8 @@ The files named here are in `shared/c` and `shared/js`.
 
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
-   draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: 32 KB instead
-   of 149 KB for the 18 figures. `pack` in `export-figures.py` describes the format, and
+   draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 81 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.
@@ -195,7 +195,7 @@ The files named here are in `shared/c` and `shared/js`.
 8. **Exercises**: `tools/exercise_list.py` lists them all; `tools/export-figures.py` makes the
    lists for the watch and the phone from it. An exercise's place in the list is stored in custom
    workouts, so add new ones at the end only. To give one a figure, draw it in
-   `tools/mockup/exercises.py` under the same name and run the export.
+   `tools/mockup/more_exercises.py` under the same name and run the export.
 9. **Random workouts**: `random_workout.c` chooses the steps (tests: `test/random-test.c`).
    `workouts.c` has them as the workout `WORKOUT_RANDOM`, made anew each time it is opened.
 10. **Sharing**: each app has symbolic links to `shared/`. `ALL_WORKOUTS` in an app's
@@ -265,7 +265,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        bar.py (18 to 21), plain.py (22 and 23),
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
                        30 to 37 are made of screenshots of test builds (35 and 36: the whole
-                       7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time)
+                       7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time);
+                       figures.py (38 to 42: all figures of the random workouts, by type)
 design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 

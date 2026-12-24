@@ -1,5 +1,5 @@
 # Turns the list of exercises (tools/exercise_list.py) and the drawn ones
-# (tools/mockup/exercises.py) into what the apps use:
+# (tools/mockup/exercises.py and more_exercises.py) into what the apps use:
 #
 #   shared/figures/*.bin        one moving figure per drawn exercise: Pebble's own vector format
 #                               for animations (Pebble Draw Commands), packed
@@ -17,7 +17,7 @@ ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode=True
 sys.path[:0]=[ROOT+'/tools',ROOT+'/tools/mockup']
 from exercise_list import CLASSIC,MORE
-from exercises import M
+from more_exercises import M
 SCALE=4                        # units in the file for 1 unit of the drawing
 FPS=16                         # frames a second
 EDGE=1/1.15                    # the white edges are drawn for the size on a Pebble Time 2

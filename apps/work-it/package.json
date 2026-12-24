@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "keywords": [
     "pebble-app"
   ],
@@ -161,6 +161,301 @@
           "type": "raw",
           "name": "FIGURE_BENT_OVER_ROW",
           "file": "figures/bent_over_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SHOULDER_TAPS",
+          "file": "figures/shoulder_taps.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_INCHWORMS",
+          "file": "figures/inchworms.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SUPERMANS",
+          "file": "figures/supermans.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ARM_CIRCLES",
+          "file": "figures/arm_circles.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_REVERSE_PLANK",
+          "file": "figures/reverse_plank.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_OVERHEAD_ARM_CLAPS",
+          "file": "figures/overhead_arm_claps.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_LUNGES",
+          "file": "figures/side_lunges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_GLUTE_BRIDGES",
+          "file": "figures/glute_bridges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CALF_RAISES",
+          "file": "figures/calf_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DONKEY_KICKS",
+          "file": "figures/donkey_kicks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_LEG_RAISES",
+          "file": "figures/side_leg_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_GOOD_MORNINGS",
+          "file": "figures/good_mornings.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FIRE_HYDRANTS",
+          "file": "figures/fire_hydrants.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SINGLE_LEG_SQUATS",
+          "file": "figures/single_leg_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BICYCLE_CRUNCHES",
+          "file": "figures/bicycle_crunches.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIT_UPS",
+          "file": "figures/sit_ups.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_LEG_RAISES",
+          "file": "figures/leg_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FLUTTER_KICKS",
+          "file": "figures/flutter_kicks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_RUSSIAN_TWISTS",
+          "file": "figures/russian_twists.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HEEL_TOUCHES",
+          "file": "figures/heel_touches.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DEAD_BUG",
+          "file": "figures/dead_bug.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BIRD_DOG",
+          "file": "figures/bird_dog.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HOLLOW_BODY",
+          "file": "figures/hollow_body.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_IN_AND_OUT_ABS",
+          "file": "figures/in_and_out_abs.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STANDING_SIDE_CRUNCHES",
+          "file": "figures/standing_side_crunches.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BUTT_KICKS",
+          "file": "figures/butt_kicks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_MOUNTAIN_CLIMBERS",
+          "file": "figures/mountain_climbers.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BURPEES",
+          "file": "figures/burpees.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SKATERS",
+          "file": "figures/skaters.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_JUMP_SQUATS",
+          "file": "figures/jump_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PLANK_JACKS",
+          "file": "figures/plank_jacks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SHADOW_BOXING",
+          "file": "figures/shadow_boxing.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FRONT_KICKS",
+          "file": "figures/front_kicks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_JUMP_ROPE_HOPS",
+          "file": "figures/jump_rope_hops.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STEP_TOUCH",
+          "file": "figures/step_touch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STEAM_ENGINE",
+          "file": "figures/steam_engine.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WINDMILL",
+          "file": "figures/windmill.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_LUNGE_JUMPS",
+          "file": "figures/lunge_jumps.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FORWARD_FOLD",
+          "file": "figures/forward_fold.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DOWNWARD_DOG",
+          "file": "figures/downward_dog.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CHILDS_POSE",
+          "file": "figures/childs_pose.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_COBRA",
+          "file": "figures/cobra.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CAT_COW",
+          "file": "figures/cat_cow.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BUTTERFLY",
+          "file": "figures/butterfly.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KNEES_TO_CHEST",
+          "file": "figures/knees_to_chest.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_QUAD_STRETCH",
+          "file": "figures/quad_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HAMSTRING_STRETCH",
+          "file": "figures/hamstring_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HIP_FLEXOR_STRETCH",
+          "file": "figures/hip_flexor_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CALF_STRETCH",
+          "file": "figures/calf_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SHOULDER_STRETCH",
+          "file": "figures/shoulder_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TRICEPS_STRETCH",
+          "file": "figures/triceps_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_BEND",
+          "file": "figures/side_bend.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SEATED_TWIST",
+          "file": "figures/seated_twist.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PIGEON_POSE",
+          "file": "figures/pigeon_pose.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TREE_POSE",
+          "file": "figures/tree_pose.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WARRIOR_II",
+          "file": "figures/warrior_ii.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_NECK_STRETCH",
+          "file": "figures/neck_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CHEST_STRETCH",
+          "file": "figures/chest_stretch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_THREAD_THE_NEEDLE",
+          "file": "figures/thread_the_needle.bin"
         }
       ]
     }

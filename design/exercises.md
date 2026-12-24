@@ -1,7 +1,7 @@
 # Exercises for Work It's random workouts
 
 All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
-chair. **Has a figure** means that it is drawn; the others show only their name. **L/R** means left and right, as two steps after each other.
+chair. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that the figure doesn't move, so it is quick to draw and very small.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
@@ -12,10 +12,10 @@ those out comes later (the owner's idea).
 
 | Exercise | How | |
 | --- | --- | --- |
-| Push-ups | | Has a figure |
-| Push-up and rotation | | Has a figure |
-| Triceps dips | On a chair | Has a figure |
-| Plank with arm lift | | Has a figure |
+| Push-ups | | |
+| Push-up and rotation | | |
+| Triceps dips | On a chair | |
+| Plank with arm lift | | |
 | Shoulder taps | In a push-up position, tap the opposite shoulder, taking turns | |
 | Inchworms | Bend down, walk the hands out to a plank, and back | |
 | Supermans | On the stomach, lift arms and legs | |
@@ -27,11 +27,11 @@ those out comes later (the owner's idea).
 
 | Exercise | How | |
 | --- | --- | --- |
-| Squats | | Has a figure |
-| Lunges | | Has a figure |
-| Wall sit | | Has a figure, holds still |
-| Step-ups | On a chair | Has a figure |
-| Reverse lunge and twist | | Has a figure |
+| Squats | | |
+| Lunges | | |
+| Wall sit | | holds still |
+| Step-ups | On a chair | |
+| Reverse lunge and twist | | |
 | Side lunges | Wide step to one side, taking turns | |
 | Glute bridges | On the back, lift the hips | |
 | Calf raises | Up on the toes and down | |
@@ -45,9 +45,9 @@ those out comes later (the owner's idea).
 
 | Exercise | How | |
 | --- | --- | --- |
-| Crunches | | Has a figure |
-| Plank | | Has a figure, holds still |
-| Side plank | | Has a figure, holds still, L/R |
+| Crunches | | |
+| Plank | | holds still |
+| Side plank | | holds still, L/R |
 | Bicycle crunches | Elbow to the opposite knee, taking turns | |
 | Sit-ups | All the way up | |
 | Leg raises | On the back, straight legs up and down | |
@@ -64,8 +64,8 @@ those out comes later (the owner's idea).
 
 | Exercise | How | |
 | --- | --- | --- |
-| Jumping jacks | | Has a figure, jumps |
-| High knees | | Has a figure, jumps |
+| Jumping jacks | | jumps |
+| High knees | | jumps |
 | Butt kicks | Run on the spot, heels to the bottom | Jumps |
 | Mountain climbers | In a push-up position, run the knees to the chest | |
 | Burpees | Squat, plank, back, jump | Jumps |
@@ -130,5 +130,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. The 18 figures take 32 KB (they were 149 KB before they
-were packed), and a simple moving exercise takes 1 to 2 KB. So all of these fit, moving.
+The Pebble store allows 256 KB of resources. All 77 figures take 81 KB: about 1 KB for a moving one
+of the random workouts, and 0.2 KB for one that holds still.

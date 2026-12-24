@@ -32,11 +32,18 @@ def spine(hip,torso,curl):
     P=[hip]
     for i in range(4):P.append(add(P[-1],torso+curl*i/3,TORSO/4))
     return P
+def sides(p,torso,w,up=0):
+    """The points w to the left and right of p for a body seen from the front."""
+    p=add(p,torso,up);return add(p,torso-90,w),add(p,torso+90,w)
 class Move:
     """modes: how a limb travels between poses. p: the hand or foot moves in a straight line,
-    a: the bones turn, v: as seen when an arm sweeps towards the viewer."""
-    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False):
+    a: the bones turn, v: as seen when an arm sweeps towards the viewer.
+    From the front: bent: the knees go out to the sides, instead of pointing at the viewer;
+    behind: the arms are behind the head. over: a raised leg (from the side, the near leg) is
+    in front of the body. extra(joints, seconds): more to draw, (shapes under, shapes on top)."""
+    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False,bent=False,behind=False,over=False,extra=None):
         s.modes,s.front,s.hands,s.props,s.plain=modes,front,hands,props,plain
+        s.bent,s.behind,s.over,s.extra=bent,behind,over,extra
         s.bend=(elbow,-elbow if front else elbow,knee,-knee if front else knee)
         T=[];P=[];now=0
         for k in keys:
@@ -52,13 +59,13 @@ class Move:
                 u=(P[b][q]-P[a][q])/h1;w=(P[d][q]-P[c][q])/h2
                 o.append(0 if u*w<=1e-9 else 3*(h1+h2)/((2*h2+h1)/u+(h2+2*h1)/w))
             s.D.append(o)
-    def shoulder(s,p):return (p[0],p[1]-UP4) if s.front else p
-    def bases(s,hip,sh):
-        if s.front:return ((sh[0]-12,sh[1]+1),(sh[0]+12,sh[1]+1),(hip[0]-6.6,hip[1]),(hip[0]+6.6,hip[1]))
+    def shoulder(s,p,torso):return add(p,torso,UP4) if s.front else p
+    def bases(s,hip,sh,torso):
+        if s.front:return (*sides(sh,torso,12,-1),(hip[0]-6.6,hip[1]),(hip[0]+6.6,hip[1]))
         return (sh,sh,hip,hip)
     def vec(s,k,prev):
-        o=[*k['hip'],k['torso'],k['head'],k['curl']];sh=s.shoulder(spine(k['hip'],k['torso'],k['curl'])[-1])
-        for i,(l,b) in enumerate(zip(LIMBS,s.bases(k['hip'],sh))):
+        o=[*k['hip'],k['torso'],k['head'],k['curl']];sh=s.shoulder(spine(k['hip'],k['torso'],k['curl'])[-1],k['torso'])
+        for i,(l,b) in enumerate(zip(LIMBS,s.bases(k['hip'],sh,k['torso']))):
             q=k[l];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
             if q[0]=='a':j=add(b,q[1],l1);e=add(j,q[2],l2)
             elif q[0]=='v':j=(b[0]+q[1],b[1]+q[2]);e=(b[0]+q[3],b[1]+q[4])
@@ -76,13 +83,13 @@ class Move:
         t%=s.period;i=max(j for j in range(len(s.T)-1) if s.T[j]<=t);h=s.T[i+1]-s.T[i];u=(t-s.T[i])/h
         A,B,DA,DB_=s.P[i],s.P[i+1],s.D[i],s.D[i+1]
         v=[a*(2*u**3-3*u*u+1)+da*h*(u**3-2*u*u+u)+b*(3*u*u-2*u**3)+db*h*(u**3-u*u) for a,b,da,db in zip(A,B,DA,DB_)]
-        hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=s.shoulder(back[-1]);J=dict(hip=hip,sh=sh,back=back,head=add(sh,v[3],NECKF if s.front else NECK));q=5
-        for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh))):
+        hip=(v[0],v[1]);back=spine(hip,v[2],v[4]);sh=s.shoulder(back[-1],v[2]);J=dict(hip=hip,torso=v[2],sh=sh,back=back,head=add(sh,v[3],NECKF if s.front else NECK));q=5
+        for i,(l,b) in enumerate(zip(LIMBS,s.bases(hip,sh,v[2]))):
             l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN);m=s.modes[i]
             if m=='p':j,e=reach(b,(v[q],v[q+1]),l1,l2,s.bend[i]);q+=2
             if m=='v':j=(b[0]+v[q],b[1]+v[q+1]);e=(b[0]+v[q+2],b[1]+v[q+3]);q+=4
             if m=='a':j=add(b,v[q],l1);e=add(j,v[q+1],l2);q+=2
-            if s.front and i>1:  # a leg seen from the front is straight; one that bends gets shorter
+            if s.front and i>1 and not s.bent:  # a leg seen from the front is straight; one that bends gets shorter
                 d=math.dist(b,e);o=max(0,min(4,(34-d)*.4))*(1 if i==3 else -1);j=((b[0]+e[0])/2+o,(b[1]+e[1])/2)
             J[l]=(b,j,e)
         return J
@@ -96,13 +103,27 @@ class Move:
                 L(((p[0]-8,p[1]),(p[0]+8,p[1])),4.5)
                 for d in(-9,9):o.append(('box',[(p[0]+d-2.2,p[1]-6),(p[0]+d+2.2,p[1]+6)],0,0,0))
         o+=[(k,list(p),w,c,0) for k,p,w,c in s.props]
+        under,top=s.extra(J,t%s.period) if s.extra else ((),())
+        o+=under
         H,S=J['hip'],J['sh']
         if s.front:
-            L(J['nl'],WL);L(J['fl'],WL)
-            o.append(('poly',[(S[0]-10,S[1]),(S[0]+10,S[1]),(H[0]+12,H[1]+1),(H[0]-12,H[1]+1)],0,0,0))
+            legs=['nl','fl']
+            if s.bent and not s.over:legs.sort(key=lambda l:J[l][2][1])   # the lower foot is closer
+            def arms():
+                for l in('na','fa'):L(J[l],WA,1,1.5);L(J[l],WA)
+            for l in legs:
+                if s.bent and not s.over:L(J[l],WL,1,1.4)
+                L(J[l],WL)
+            (a,b),(d,c)=sides(S,J['torso'],10),((H[0]-12,H[1]+1),(H[0]+12,H[1]+1))
+            o.append(('poly',[a,b,c,d],0,0,0))
+            if s.behind:arms()
             o.append(('dot',[J['head']],2*HEAD,1,1.6));o.append(('dot',[J['head']],2*HEAD,0,0))
-            for l in('na','fa'):L(J[l],WA,1,1.5);L(J[l],WA)
-            L(((S[0]-12,S[1]+1),(S[0]+12,S[1]+1)),WA)
+            if s.over:
+                for l in legs:          # the edge grows as the knee comes up
+                    e=max(0,min(1.4,(THIGH-1-J[l][1][1]+J[l][0][1])/5))
+                    if e>.1:L(J[l],WL,1,e);L(J[l],WL)
+            if not s.behind:arms()
+            L(sides(S,J['torso'],12,-1),WA)
             bell(J['na'][2]);bell(J['fa'][2])
         else:
             same=lambda a,b:all(math.dist(p,q)<1 for p,q in zip(J[a],J[b]))
@@ -111,12 +132,23 @@ class Move:
             elif not same('na','fa'):
                 L(J['fa'],WA);bell(J['fa'][2]);o.append(('taper',J['back'],(WH,WT),1,1.4))
             if not same('nl','fl'):L(J['fl'],WL);L(J['nl'],WL,1,1.4)
-            o.append(('taper',J['back'],(WH,WT),0,0));L(J['nl'],WL)
+            o.append(('taper',J['back'],(WH,WT),0,0))
+            if s.over:L(J['nl'],WL,1,1.4)
+            L(J['nl'],WL)
             head=[('dot',[J['head']],2*HEAD,1,1.6),('dot',[J['head']],2*HEAD,0,0)]
+            if s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA)
             o+=head
-            if not s.plain:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+            if not s.plain and not s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+        o+=top
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
+class Turned:
+    """A move seen from the front, on its side on the floor, with the head to the right."""
+    def __init__(s,move,x,y):s.move,s.x,s.y,s.period=move,x,y,move.period
+    def shapes(s,t,mirror=False):
+        o=[(k,[(s.x-(y-HIPY),s.y+x-50) for x,y in p],w,c,e) for k,p,w,c,e in s.move.shapes(t)]
+        return [(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o] if mirror else o
+HIPY=FL-39.9
 def draw(d,sh,ox,oy,k,S):
     """Draws shapes with a PIL ImageDraw at S times the watch's pixels: grid 0,0 at ox,oy, k px a unit."""
     col=((0,0,0),(255,255,255),(170,170,170))
