@@ -64,7 +64,7 @@ var config = [
   {
     type: 'section',
     items: [
-      { type: 'heading', defaultValue: 'Timing' },
+      { type: 'heading', defaultValue: 'During a workout' },
       {
         type: 'select',
         messageKey: 'REST',
@@ -73,18 +73,26 @@ var config = [
         options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
       },
       {
-        type: 'select',
-        messageKey: 'READY',
-        label: 'Get ready before the start',
-        defaultValue: '10',
-        options: secondsOptions([0, 5, 10, 15, 20, 30])
+        type: 'toggle',
+        messageKey: 'CLOCK',
+        label: 'Show the clock',
+        description: 'The time, and the time left in the workout. Off leaves more room for ' +
+                     'the figure, and shows only the minutes&nbsp;left.',
+        defaultValue: true
+      },
+      {
+        type: 'toggle',
+        messageKey: 'MOVE_PAUSED',
+        label: 'Keep moving while paused',
+        description: 'The figure goes on showing the exercise. Uses more&nbsp;battery.',
+        defaultValue: false
       }
     ]
   },
   {
     type: 'text',
-    defaultValue: 'Classic and Advanced are built in. Your own workouts appear below them ' +
-                  'in the list on the&nbsp;watch.'
+    defaultValue: 'The 7-Minute Workout and 7-Minute Advanced are built in. Your own workouts ' +
+                  'appear below them in the list on the&nbsp;watch.'
   }
 ];
 for (var number = 0; number < MAX_WORKOUTS; number++) {

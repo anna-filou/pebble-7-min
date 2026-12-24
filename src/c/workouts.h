@@ -1,4 +1,4 @@
-// The workouts: Classic and Advanced, which are built in, and the owner's own ones, which
+// The workouts: the two that are built in, and the owner's own ones, which
 // the phone sends and the watch keeps.
 #pragma once
 
@@ -16,9 +16,7 @@ typedef struct {
 
 typedef struct {
   char name[NAME_BYTES];
-  char summary[NAME_BYTES];    // "12 exercises, 8 min"
-  uint16_t minutes;            // work and rests, rounded
-  uint8_t count;               // number of exercises
+  char summary[NAME_BYTES];    // "12 exercises", "5 exercises, 4 min"
 } WorkoutInfo;
 
 // Reads what is stored on the watch. Call once, at the start.
@@ -31,7 +29,8 @@ void workouts_get_info(int workout, WorkoutInfo *info);
 int workouts_get_exercises(int workout, Exercise *exercises);
 
 int workouts_rest_seconds(void);
-int workouts_ready_seconds(void);
+bool workouts_show_clock(void);    // the time and date above a running workout
+bool workouts_move_paused(void);   // figures keep moving during a pause
 
 // New settings from the phone. Returns whether anything changed.
 bool workouts_receive(DictionaryIterator *message);

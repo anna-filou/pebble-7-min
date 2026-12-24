@@ -1,21 +1,29 @@
 // The workout itself.
 //
-// Each exercise has two parts: a rest, which shows what comes next ("Get ready for"), and
-// the work. Both look the same: the name, the moving figure, the seconds in the corner, and
-// a thick coloured frame along the edge of the screen (a ring on round screens). The frame
-// starts full and empties counterclockwise from 12 o'clock: orange for work, blue for rest.
+// Each exercise but the first has two parts: a rest, which shows what comes next ("NEXT"),
+// and the work. Both look the same: the name, the moving figure, the time left in the whole
+// workout, and a thick frame along the edge of the screen (a ring on round screens) for the
+// time left in this part. The frame starts full and empties counterclockwise from 12 o'clock.
+// Work is black on white, and rest is white on black.
 //
-// UP and DOWN go one part back or ahead: from an exercise to the rest before the next one,
-// then to that exercise, and so on. SELECT pauses, and an action bar then shows what the
-// buttons do. BACK pauses first, so one wrong press doesn't end a workout; while paused, it
-// leaves.
+// The strip at the top has the clock and the time left in minutes and seconds (on round
+// screens, the time left is at the bottom). Without the strip, as set on the phone, only the
+// minutes left are shown, in the corner.
 //
-// One Animation as long as the part keeps the time, and its end starts the next part.
+// A workout opens paused at its first exercise, with the figure moving, so there is time to
+// look, and the action bar shows what the buttons do: UP and DOWN go one part back or ahead,
+// and SELECT resumes. While it runs, there is no action bar, but UP and DOWN do the same.
+// SELECT pauses, and so does BACK, so one wrong press doesn't end a workout; while paused,
+// BACK leaves.
+//
+// One Animation as long as the part keeps the time, and its end starts the next part. While
+// paused, another one may move the figure (prv_run_figure).
 
 #include "workout_screen.h"
 
 #include <pebble.h>
 
+#include "clock_strip.h"
 #include "done_screen.h"
 #include "figure.h"
 #include "workouts.h"
@@ -27,29 +35,36 @@
 // Pebble Time 2 and Pebble Round 2 have larger screens than the others.
 #define LARGE PBL_IF_RECT_ELSE(PBL_DISPLAY_WIDTH >= 200, PBL_DISPLAY_WIDTH >= 260)
 
-#define FRAME (LARGE ? 22 : 14)          // thickness of the coloured frame
+#define FRAME (LARGE ? 22 : 14)          // thickness of the frame
 #define SIDE_SPACE 3                     // between the frame and anything inside it
 
-// Names use the first font if they need no more than two lines in it (one on Pebble Time
-// Round, or no room is left for the figure), and otherwise the second.
+// Names use the first font, and the second if that puts them on one line instead of two, or if
+// they need too many lines in the first (on Pebble Time Round, more than one, or no room is
+// left for the figure).
 #define NAME_FONT (LARGE ? FONT_KEY_GOTHIC_28_BOLD : FONT_KEY_GOTHIC_24_BOLD)
 #define SMALL_NAME_FONT (LARGE ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD)
+#define NAME_ONE_LINE (LARGE ? 40 : 34)  // the most height of a single line
 #define NAME_MOST_HEIGHT PBL_IF_RECT_ELSE(LARGE ? 60 : 52, LARGE ? 60 : 30)
-#define READY_FONT (LARGE ? FONT_KEY_GOTHIC_24 : FONT_KEY_GOTHIC_18)
-#define READY_TEXT "Get ready for"
-#define READY_HEIGHT (LARGE ? 25 : 18)
+#define NEXT_FONT (LARGE ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD)
+#define NEXT_HEIGHT (LARGE ? 25 : 18)
 // Where the text starts, down from the frame. The fonts leave empty space above the letters.
 #define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -3 : -4, LARGE ? 10 : 7)
 #define NAME_EXTRA_TOP PBL_IF_RECT_ELSE(LARGE ? 8 : 3, 0)  // when the name is alone
+#define ROUND_CLOCK_HEIGHT PBL_IF_RECT_ELSE(0, LARGE ? 15 : 13)  // moves the text down
 #define FIGURE_SPACE (LARGE ? 8 : 5)                   // between the name and the figure
 
-#define SECONDS_FONT (LARGE ? FONT_KEY_LECO_26_BOLD_NUMBERS_AM_PM : FONT_KEY_LECO_20_BOLD_NUMBERS)
-#define SECONDS_HEIGHT (LARGE ? 26 : 20)
-#define SECONDS_SPACE (LARGE ? 5 : 4)    // between the seconds and the frame
-
-// On black and white screens, work is black and rest is grey (a pattern of dots).
-#define WORK_COLOR PBL_IF_COLOR_ELSE(GColorOrange, GColorBlack)
-#define REST_COLOR PBL_IF_COLOR_ELSE(GColorBlueMoon, GColorLightGray)
+#define MINUTES_FONT (LARGE ? FONT_KEY_LECO_26_BOLD_NUMBERS_AM_PM : FONT_KEY_LECO_20_BOLD_NUMBERS)
+#define MINUTES_HEIGHT (LARGE ? 26 : 20)
+#define MINUTES_FONT_TOP (LARGE ? 5 : 4)  // empty space above the digits in the font
+#define MINUTES_SPACE (LARGE ? 5 : 4)    // between the minutes and the frame
+#define UNIT_FONT (LARGE ? FONT_KEY_GOTHIC_18_BOLD : FONT_KEY_GOTHIC_14_BOLD)
+#define UNIT_TOP (LARGE ? 4 : 3)         // puts "min" on the baseline of the digits
+#define UNIT_GAP 3
+// On round screens with the clock, the time left ("7:50") is at the bottom instead.
+#define LEFT_FONT (LARGE ? FONT_KEY_GOTHIC_24 : FONT_KEY_GOTHIC_18)
+#define LEFT_HEIGHT (LARGE ? 14 : 11)    // of its digits
+#define LEFT_SPACE (LARGE ? 5 : 3)       // between the figure and the digits
+#define LEFT_FONT_TOP (LARGE ? 10 : 7)   // empty space above the digits in the font
 
 #define REDRAW_MS 62                     // 16 times a second, as the figures
 
@@ -63,6 +78,8 @@ static ActionBarLayer *s_action_bar;
 static GBitmap *s_icon_previous;
 static GBitmap *s_icon_resume;
 static GBitmap *s_icon_next;
+static GBitmap *s_dots_white;
+static GBitmap *s_dots_black;
 
 static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
@@ -71,19 +88,22 @@ static int s_count;
 static int s_index;            // the exercise now, or the next one during a rest
 static bool s_resting;
 static bool s_paused;
+static bool s_started;         // false until SELECT starts the workout
+static bool s_clock;           // whether the time and date are at the top
 static uint32_t s_duration;    // of this part, in milliseconds
 static uint32_t s_elapsed;
 static uint32_t s_start;       // s_elapsed when the animation started (after a pause, not 0)
 static Animation *s_animation;
+static uint32_t s_extra;       // how far the figure moved during pauses, in milliseconds
+static uint32_t s_extra_start; // s_extra when this pause started
 
 static Figure *s_figure;
 static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
 static int s_name_top;         // set by prv_layout
 static int s_name_height;
 static const char *s_name_font;
-static int s_seconds_shown;
 #if defined(PBL_RECT)
-static int s_seconds_width;    // of the widest number, set by prv_layout
+static int s_minutes_width;    // of "12 min", set by prv_layout
 #endif
 
 // ---------------------------------------------------------------------------
@@ -100,6 +120,16 @@ static int prv_side_space(void) {
   return PBL_IF_ROUND_ELSE(s_paused ? ACTION_BAR_WIDTH : FRAME, FRAME) + SIDE_SPACE;
 }
 
+// The top of the frame, under the clock. On round screens the ring stays along the edge, and
+// the clock is inside it.
+static int prv_frame_top(void) {
+  return s_clock ? PBL_IF_RECT_ELSE(CLOCK_STRIP_HEIGHT, 0) : 0;
+}
+
+static int prv_text_top(void) {
+  return prv_frame_top() + FRAME + TEXT_TOP + (s_clock ? ROUND_CLOCK_HEIGHT : 0);
+}
+
 static GRect prv_text_box(int top, int height) {
   const int space = prv_side_space();
   return GRect(space, top, prv_width() - 2 * space, height);
@@ -114,17 +144,43 @@ static GTextAttributes *prv_text_attributes(void) {
   return attributes;
 }
 
-#if defined(PBL_RECT)
-static int prv_measure_seconds(void) {
-  return graphics_text_layout_get_content_size(
-      s_duration >= 100000 ? "000" : "00", fonts_get_system_font(SECONDS_FONT),
-      GRect(0, 0, PBL_DISPLAY_WIDTH, 60), GTextOverflowModeWordWrap, GTextAlignmentRight).w;
+// The time left in the whole workout.
+static int prv_seconds_left(void) {
+  int seconds = (s_duration - s_elapsed + 999) / 1000;
+  if (s_resting) {
+    seconds += s_exercises[s_index].seconds;
+  }
+  for (int i = s_index + 1; i < s_count; i++) {
+    seconds += workouts_rest_seconds() + s_exercises[i].seconds;
+  }
+  return seconds;
 }
-#endif
 
-// The top of the seconds' digits, with a little space above them.
-static int prv_seconds_top(void) {
-  return PBL_DISPLAY_HEIGHT - FRAME - SECONDS_SPACE - SECONDS_HEIGHT - PBL_IF_RECT_ELSE(0, 2);
+static int prv_minutes_left(void) {
+  const int seconds = prv_seconds_left();
+  return seconds < 60 ? 1 : (seconds + 30) / 60;
+}
+
+static int prv_text_width(const char *text, const char *font) {
+  return graphics_text_layout_get_content_size(
+      text, fonts_get_system_font(font), GRect(0, 0, PBL_DISPLAY_WIDTH, 60),
+      GTextOverflowModeWordWrap, GTextAlignmentLeft).w;
+}
+
+static int prv_measure_minutes(void) {
+  char digits[12];
+  snprintf(digits, sizeof(digits), "%d", prv_minutes_left());
+  return prv_text_width(digits, MINUTES_FONT) + UNIT_GAP + prv_text_width("min", UNIT_FONT);
+}
+
+// The top of the digits of the time left, with a little space above them. With the strip on
+// rectangular screens they are up there, and the figure may use the corner.
+static int prv_minutes_top(void) {
+  if (s_clock) {
+    return PBL_DISPLAY_HEIGHT - FRAME -
+           PBL_IF_RECT_ELSE(0, MINUTES_SPACE + 2 + LEFT_HEIGHT + LEFT_SPACE);
+  }
+  return PBL_DISPLAY_HEIGHT - FRAME - MINUTES_SPACE - MINUTES_HEIGHT - PBL_IF_RECT_ELSE(0, 2);
 }
 
 #if defined(PBL_ROUND)
@@ -137,19 +193,19 @@ static int prv_square_root(int n) {
 }
 #endif
 
-// Where the figure may be in row y: inside the frame and clear of the seconds.
+// Where the figure may be in row y: inside the frame and clear of the time left.
 static bool prv_figure_room(int y, int *left, int *right) {
 #if defined(PBL_RECT)
   *left = FRAME + SIDE_SPACE;
   *right = prv_width() - FRAME - SIDE_SPACE;
-  if (y >= prv_seconds_top()) {
-    *right = prv_width() - FRAME - SECONDS_SPACE - s_seconds_width - 4;
+  if (y >= prv_minutes_top()) {
+    *right = prv_width() - FRAME - MINUTES_SPACE - s_minutes_width - 4;
   }
   return y < PBL_DISPLAY_HEIGHT - FRAME;
 #else
   const int radius = PBL_DISPLAY_WIDTH / 2 - FRAME - SIDE_SPACE;
   const int away = y - PBL_DISPLAY_HEIGHT / 2;
-  if (away <= -radius || away >= radius || y >= prv_seconds_top()) {
+  if (away <= -radius || away >= radius || y >= prv_minutes_top()) {
     return false;
   }
   const int half = prv_square_root(radius * radius - away * away);
@@ -178,18 +234,21 @@ static void prv_layout(void) {
   s_figure = NULL;
   s_frame = NULL;
 
-  s_name_top = FRAME + TEXT_TOP + (s_resting ? READY_HEIGHT : NAME_EXTRA_TOP);
+  s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : NAME_EXTRA_TOP);
   s_name_font = NAME_FONT;
   s_name_height = prv_measure_name(s_name_font, s_name_top);
-  if (s_name_height > NAME_MOST_HEIGHT && exercise->figure) {
-    s_name_font = SMALL_NAME_FONT;
-    s_name_height = prv_measure_name(s_name_font, s_name_top);
+  if (s_name_height > NAME_ONE_LINE && exercise->figure) {
+    const int small_height = prv_measure_name(SMALL_NAME_FONT, s_name_top);
+    if (small_height <= NAME_ONE_LINE || s_name_height > NAME_MOST_HEIGHT) {
+      s_name_font = SMALL_NAME_FONT;
+      s_name_height = small_height;
+    }
   }
 #if defined(PBL_RECT)
-  s_seconds_width = prv_measure_seconds();
+  s_minutes_width = prv_measure_minutes();
 #endif
   if (exercise->figure) {
-    s_figure = figure_create(exercise->figure, exercise->mirror,
+    s_figure = figure_create(exercise->figure, exercise->mirror, s_resting,
                              s_name_top + s_name_height + FIGURE_SPACE,
                              PBL_DISPLAY_HEIGHT - FRAME - 2, prv_figure_room);
   }
@@ -202,31 +261,42 @@ static void prv_layout(void) {
 
 // What is left of the frame. "left" goes down from "whole" to 0.
 static void prv_draw_frame(GContext *ctx, uint32_t left, uint32_t whole) {
-  graphics_context_set_fill_color(ctx, s_resting ? REST_COLOR : WORK_COLOR);
+  graphics_context_set_fill_color(ctx, s_resting ? GColorWhite : GColorBlack);
 #if defined(PBL_ROUND)
-  graphics_fill_radial(ctx, GRect(0, 0, PBL_DISPLAY_WIDTH, PBL_DISPLAY_HEIGHT),
-                       GOvalScaleModeFitCircle, FRAME, 0,
+  // One pixel larger than the screen, or a thin line stays outside the ring.
+  graphics_fill_radial(ctx, GRect(-1, -1, PBL_DISPLAY_WIDTH + 2, PBL_DISPLAY_HEIGHT + 2),
+                       GOvalScaleModeFitCircle, FRAME + 1, 0,
                        (int32_t)((uint64_t)TRIG_MAX_ANGLE * left / whole));
 #else
   // Five straight pieces, clockwise from 12 o'clock. Each owns one corner, so the moving
   // end is always a straight cut.
   const int w = prv_width();
-  const int h = PBL_DISPLAY_HEIGHT;
+  const int top = prv_frame_top();
+  const int h = PBL_DISPLAY_HEIGHT - top;
   const int lengths[] = { w - w / 2, h - FRAME, w - FRAME, h - FRAME, w / 2 - FRAME };
   int length = (int)((uint64_t)(2 * w + 2 * h - 4 * FRAME) * left / whole);
   for (int i = 0; i < 5 && length > 0; i++) {
     const int part = length < lengths[i] ? length : lengths[i];
     const GRect pieces[] = {
-      GRect(w / 2, 0, part, FRAME),
-      GRect(w - FRAME, FRAME, FRAME, part),
-      GRect(w - FRAME - part, h - FRAME, part, FRAME),
-      GRect(0, h - FRAME - part, FRAME, part),
-      GRect(FRAME, 0, part, FRAME),
+      GRect(w / 2, top, part, FRAME),
+      GRect(w - FRAME, top + FRAME, FRAME, part),
+      GRect(w - FRAME - part, top + h - FRAME, part, FRAME),
+      GRect(0, top + h - FRAME - part, FRAME, part),
+      GRect(FRAME, top, part, FRAME),
     };
     graphics_fill_rect(ctx, pieces[i], 0, GCornerNone);
     length -= part;
   }
 #endif
+}
+
+// While paused, the frame is a pattern of dots that looks grey, so it stands apart from the
+// black action bar. The tile repeats all over the screen, but its dots have the colour of the
+// background, so they only show on the frame.
+static void prv_draw_dots(GContext *ctx) {
+  graphics_context_set_compositing_mode(ctx, GCompOpSet);
+  graphics_draw_bitmap_in_rect(ctx, s_resting ? s_dots_black : s_dots_white,
+                               GRect(0, 0, PBL_DISPLAY_WIDTH, PBL_DISPLAY_HEIGHT));
 }
 
 static void prv_draw_text(GContext *ctx, const char *text, const char *font, int top, int height) {
@@ -236,42 +306,63 @@ static void prv_draw_text(GContext *ctx, const char *text, const char *font, int
   graphics_text_attributes_destroy(attributes);
 }
 
-static int prv_seconds_left(void) {
-  return (s_duration - s_elapsed + 999) / 1000;
+static void prv_draw_minutes(GContext *ctx) {
+  char digits[12];
+  snprintf(digits, sizeof(digits), "%d", prv_minutes_left());
+  const int width = prv_measure_minutes();
+  const int x = PBL_IF_RECT_ELSE(prv_width() - FRAME - MINUTES_SPACE - width,
+                                 (PBL_DISPLAY_WIDTH - width) / 2);
+  const int digits_width = prv_text_width(digits, MINUTES_FONT);
+  const int y = prv_minutes_top();
+  graphics_draw_text(ctx, digits, fonts_get_system_font(MINUTES_FONT),
+                     GRect(x, y - MINUTES_FONT_TOP, digits_width + 4, MINUTES_HEIGHT + 12),
+                     GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
+  graphics_draw_text(ctx, "min", fonts_get_system_font(UNIT_FONT),
+                     GRect(x + digits_width + UNIT_GAP, y + UNIT_TOP, PBL_DISPLAY_WIDTH, 24),
+                     GTextOverflowModeWordWrap, GTextAlignmentLeft, NULL);
 }
 
 static void prv_draw(Layer *layer, GContext *ctx) {
-  graphics_context_set_fill_color(ctx, GColorWhite);
+  const GColor text_color = s_resting ? GColorWhite : GColorBlack;
+  graphics_context_set_fill_color(ctx, s_resting ? GColorBlack : GColorWhite);
   graphics_fill_rect(ctx, layer_get_bounds(layer), 0, GCornerNone);
   prv_draw_frame(ctx, s_duration - s_elapsed, s_duration);
+  if (s_paused) {
+    prv_draw_dots(ctx);
+  }
+  if (s_clock) {
+    char left[16];
+    const int seconds = prv_seconds_left();
+    snprintf(left, sizeof(left), "%d:%02d", seconds / 60, seconds % 60);
+    clock_strip_draw(ctx, GRect(0, PBL_IF_RECT_ELSE(0, FRAME), prv_width(), CLOCK_STRIP_HEIGHT),
+                     text_color, left);
+#if defined(PBL_ROUND)
+    graphics_draw_text(ctx, left, fonts_get_system_font(LEFT_FONT),
+                       GRect(0, prv_minutes_top() + LEFT_SPACE - LEFT_FONT_TOP,
+                             PBL_DISPLAY_WIDTH, 30),
+                       GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
+#endif
+  }
 
-  graphics_context_set_text_color(ctx, GColorBlack);
+  graphics_context_set_text_color(ctx, text_color);
   if (s_resting) {
-    graphics_draw_text(ctx, READY_TEXT, fonts_get_system_font(READY_FONT),
-                       prv_text_box(FRAME + TEXT_TOP, READY_HEIGHT + 8),
+    graphics_draw_text(ctx, "NEXT", fonts_get_system_font(NEXT_FONT),
+                       prv_text_box(prv_text_top(), NEXT_HEIGHT + 8),
                        GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
   }
   int name_top = s_name_top;
   if (!s_exercises[s_index].figure) {
     // Without a figure, the name stands in the middle.
-    const int space = prv_seconds_top() - name_top - s_name_height;
+    const int space = prv_minutes_top() - name_top - s_name_height;
     name_top += space > 0 ? space / 2 : 0;
   }
   prv_draw_text(ctx, s_exercises[s_index].name, s_name_font, name_top, s_name_height + 8);
-
   if (s_figure && s_frame) {
     figure_draw(ctx, s_figure, s_frame);
   }
-
-  char seconds[8];
-  snprintf(seconds, sizeof(seconds), "%d", prv_seconds_left());
-  const int font_top = LARGE ? 5 : 4;  // empty space above the digits in the font
-  const GRect box = GRect(0, prv_seconds_top() - font_top,
-                          prv_width() - PBL_IF_RECT_ELSE(FRAME + SECONDS_SPACE, 0),
-                          SECONDS_HEIGHT + 12);
-  graphics_draw_text(ctx, seconds, fonts_get_system_font(SECONDS_FONT), box,
-                     GTextOverflowModeWordWrap,
-                     PBL_IF_RECT_ELSE(GTextAlignmentRight, GTextAlignmentCenter), NULL);
+  if (!s_clock) {
+    prv_draw_minutes(ctx);
+  }
 }
 
 // ---------------------------------------------------------------------------
@@ -281,18 +372,20 @@ static void prv_draw(Layer *layer, GContext *ctx) {
 static void prv_begin(int index, bool resting);
 static void prv_step(bool ahead);
 
+static void prv_show_frame(void) {
+  if (s_figure) {
+    s_frame = figure_frame_at(s_figure, s_elapsed + s_extra);
+  }
+  layer_mark_dirty(s_layer);
+}
+
 static void prv_update(Animation *animation, const AnimationProgress progress) {
   const uint32_t before = s_elapsed;
   s_elapsed = s_start + (uint32_t)((uint64_t)(s_duration - s_start) * progress /
                                    ANIMATION_NORMALIZED_MAX);
-  if (s_elapsed / REDRAW_MS == before / REDRAW_MS && s_seconds_shown == prv_seconds_left()) {
-    return;
+  if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
+    prv_show_frame();
   }
-  s_seconds_shown = prv_seconds_left();
-  if (s_figure) {
-    s_frame = figure_frame_at(s_figure, s_elapsed);
-  }
-  layer_mark_dirty(s_layer);
 }
 
 static const AnimationImplementation s_implementation = { .update = prv_update };
@@ -314,7 +407,29 @@ static void prv_stopped(Animation *animation, bool finished, void *context) {
   }
 }
 
-static void prv_run(void) {
+static void prv_update_figure(Animation *animation, const AnimationProgress progress) {
+  const uint32_t before = s_extra;
+  s_extra = s_extra_start + (uint32_t)((uint64_t)figure_duration(s_figure) * progress /
+                                       ANIMATION_NORMALIZED_MAX);
+  if (s_extra / REDRAW_MS != before / REDRAW_MS) {
+    prv_show_frame();
+  }
+}
+
+static const AnimationImplementation s_figure_implementation = { .update = prv_update_figure };
+
+// Moves the figure while the time stands still, over and over.
+static void prv_run_figure(void) {
+  s_extra_start = s_extra;
+  s_animation = animation_create();
+  animation_set_implementation(s_animation, &s_figure_implementation);
+  animation_set_curve(s_animation, AnimationCurveLinear);
+  animation_set_duration(s_animation, figure_duration(s_figure));
+  animation_set_play_count(s_animation, ANIMATION_PLAY_COUNT_INFINITE);
+  animation_schedule(s_animation);
+}
+
+static void prv_run_time(void) {
   s_start = s_elapsed;
   s_animation = animation_create();
   animation_set_implementation(s_animation, &s_implementation);
@@ -324,29 +439,33 @@ static void prv_run(void) {
   animation_schedule(s_animation);
 }
 
-// The rest before an exercise; before the first, it is the time to get ready.
-static int prv_rest_before(int index) {
-  return index == 0 ? workouts_ready_seconds() : workouts_rest_seconds();
+static void prv_stop(void) {
+  if (s_animation) {
+    animation_unschedule(s_animation);
+    s_animation = NULL;
+  }
+}
+
+// Lays out the screen and sets in motion what should move.
+static void prv_show(void) {
+  prv_layout();
+  prv_show_frame();
+  if (!s_paused) {
+    prv_run_time();
+  } else if (s_figure && (!s_started || workouts_move_paused())) {
+    prv_run_figure();
+  }
 }
 
 // Starts the rest before an exercise, or its work. While paused, it only shows it.
 static void prv_begin(int index, bool resting) {
-  const int rest = prv_rest_before(index);
-  if (s_animation) {
-    animation_unschedule(s_animation);
-  }
+  prv_stop();
   s_index = index;
-  s_resting = resting && rest > 0;
-  s_duration = 1000 * (s_resting ? rest : s_exercises[index].seconds);
+  s_resting = resting && workouts_rest_seconds() > 0;
+  s_duration = 1000 * (s_resting ? workouts_rest_seconds() : s_exercises[index].seconds);
   s_elapsed = 0;
-  s_seconds_shown = prv_seconds_left();
-  prv_layout();
-  if (s_figure) {
-    s_frame = figure_frame_at(s_figure, 0);
-  }
-  if (!s_paused) {
-    prv_run();
-  }
+  s_extra = 0;
+  prv_show();
 }
 
 // Goes to the next part or the one before. After the last one, the workout is done; before
@@ -359,12 +478,12 @@ static void prv_step(bool ahead) {
   } else if (ahead) {
     done_screen_open(s_workout);
     window_stack_remove(s_window, false);
-  } else if (!s_resting && prv_rest_before(s_index) > 0) {
+  } else if (s_index == 0) {
+    prv_begin(0, false);
+  } else if (!s_resting && workouts_rest_seconds() > 0) {
     prv_begin(s_index, true);
-  } else if (s_index > 0) {
-    prv_begin(s_index - 1, false);
   } else {
-    prv_begin(0, true);
+    prv_begin(s_index - 1, false);
   }
 }
 
@@ -384,11 +503,9 @@ static void prv_remove_action_bar(void) {
 }
 
 static void prv_set_paused(bool paused) {
+  prv_stop();
   s_paused = paused;
   if (paused) {
-    if (s_animation) {
-      animation_unschedule(s_animation);
-    }
     // A new one each time: a bar that is taken away while its button is down keeps that
     // icon in its pressed place.
     s_action_bar = action_bar_layer_create();
@@ -398,16 +515,11 @@ static void prv_set_paused(bool paused) {
     action_bar_layer_add_to_window(s_action_bar, s_window);
     action_bar_layer_set_click_config_provider(s_action_bar, prv_paused_clicks);
   } else {
+    s_started = true;
     prv_remove_action_bar();
     window_set_click_config_provider(s_window, prv_running_clicks);
   }
-  prv_layout();  // the action bar takes a part of the width
-  if (s_figure) {
-    s_frame = figure_frame_at(s_figure, s_elapsed);
-  }
-  if (!paused) {
-    prv_run();
-  }
+  prv_show();  // the action bar takes a part of the width
 }
 
 static void prv_pause_click(ClickRecognizerRef recognizer, void *context) {
@@ -457,21 +569,28 @@ static void prv_load(Window *window) {
   s_icon_previous = gbitmap_create_with_resource(RESOURCE_ID_ICON_PREVIOUS);
   s_icon_resume = gbitmap_create_with_resource(RESOURCE_ID_ICON_RESUME);
   s_icon_next = gbitmap_create_with_resource(RESOURCE_ID_ICON_NEXT);
-  window_set_click_config_provider(window, prv_running_clicks);
+  s_dots_white = gbitmap_create_with_resource(RESOURCE_ID_DOTS_WHITE);
+  s_dots_black = gbitmap_create_with_resource(RESOURCE_ID_DOTS_BLACK);
 
-  s_paused = false;
   s_count = workouts_get_exercises(s_workout, s_exercises);
-  prv_begin(0, true);
+  s_clock = workouts_show_clock();
+  s_index = 0;
+  s_resting = false;
+  s_duration = 1000 * s_exercises[0].seconds;
+  s_elapsed = 0;
+  s_extra = 0;
+  s_started = false;
+  prv_set_paused(true);
 }
 
 static void prv_unload(Window *window) {
-  if (s_animation) {
-    animation_unschedule(s_animation);
-  }
+  prv_stop();
   prv_remove_action_bar();
   gbitmap_destroy(s_icon_previous);
   gbitmap_destroy(s_icon_resume);
   gbitmap_destroy(s_icon_next);
+  gbitmap_destroy(s_dots_white);
+  gbitmap_destroy(s_dots_black);
   figure_destroy(s_figure);
   s_figure = NULL;
   s_frame = NULL;

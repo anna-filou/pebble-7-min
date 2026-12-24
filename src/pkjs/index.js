@@ -12,21 +12,29 @@ var clay = new Clay(clayConfig, pageScript, { autoHandleEvents: false });
 clay.registerComponent(textareaComponent);
 
 var STORAGE_KEY = 'settings';
-var DEFAULTS = { rest: 10, ready: 10, workouts: [] };  // workouts: [{ name, exercises }]
+// workouts: [{ name, exercises }]
+var DEFAULTS = { rest: 10, clock: true, movePaused: false, workouts: [] };
 
 function load() {
+  var stored = {};
   try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || DEFAULTS;
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
   } catch (e) {
-    return DEFAULTS;
+    console.log('Could not read the stored settings: ' + e);
   }
+  var settings = {};
+  Object.keys(DEFAULTS).forEach(function(key) {
+    settings[key] = stored[key] === undefined ? DEFAULTS[key] : stored[key];
+  });
+  return settings;
 }
 
 function send(triesLeft) {
   var settings = load();
   Pebble.sendAppMessage({
     REST: settings.rest,
-    READY: settings.ready,
+    CLOCK: settings.clock ? 1 : 0,
+    MOVE_PAUSED: settings.movePaused ? 1 : 0,
     WORKOUTS: custom.packWorkouts(settings.workouts)
   }, function() {}, function() {
     if (triesLeft > 0) {
@@ -43,7 +51,11 @@ Pebble.addEventListener('ready', function() {
 
 Pebble.addEventListener('showConfiguration', function() {
   var settings = load();
-  var values = { REST: String(settings.rest), READY: String(settings.ready) };
+  var values = {
+    REST: String(settings.rest),
+    CLOCK: settings.clock,
+    MOVE_PAUSED: settings.movePaused
+  };
   for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
     var workout = settings.workouts[i] || { name: '', exercises: '' };
     values['NAME' + i] = workout.name;
@@ -68,10 +80,6 @@ Pebble.addEventListener('webviewclosed', function(e) {
   function value(key) {
     return page[key] && page[key].value !== undefined ? page[key].value : '';
   }
-  function seconds(key, fallback) {
-    var number = parseInt(value(key), 10);
-    return number >= 0 ? number : fallback;
-  }
   var workouts = [];
   for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
     var workout = { name: value('NAME' + i).trim(), exercises: value('EXERCISES' + i) };
@@ -79,9 +87,11 @@ Pebble.addEventListener('webviewclosed', function(e) {
       workouts.push(workout);
     }
   }
+  var rest = parseInt(value('REST'), 10);
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
-    rest: seconds('REST', DEFAULTS.rest),
-    ready: seconds('READY', DEFAULTS.ready),
+    rest: rest >= 0 ? rest : DEFAULTS.rest,
+    clock: Boolean(value('CLOCK')),
+    movePaused: Boolean(value('MOVE_PAUSED')),
     workouts: workouts
   }));
   send(3);

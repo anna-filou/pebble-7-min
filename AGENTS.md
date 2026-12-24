@@ -1,9 +1,9 @@
 ## Project Overview
 
 A 7-minute workout app for Pebble watches: a circuit of exercises with a
-moving figure, the exercise name in large type, and a coloured frame that empties
-as the time runs out. Two built-in workouts (Classic, and Advanced with two
-dumbbells), and custom workouts written on the phone's settings page.
+moving figure, the exercise name in large type, and a thick frame that empties
+as the time runs out. Two built-in workouts (7-Minute Workout, and 7-Minute Advanced
+with two dumbbells), and custom workouts written on the phone's settings page.
 
 **Status: first builds.** The app works in the emulator on all platforms; the
 owner tests it on the watch. The mockups are in `design/mockups/`.
@@ -17,16 +17,16 @@ store listing). The figures are our own drawings; don't copy its artwork.
 
 ## Design rules for this app
 
-- Contrast first: black figures and text on white. Colour only says work or
-  rest, and the text says it too, so nothing depends on the colour alone.
+- Contrast first, and no colour during a workout: work is black on white, rest is white on
+  black. The owner uses a red backlight at night, which hides red and orange.
 - Exercise names are the largest text that fits (Gothic 28 Bold on emery).
 - No dark reds: on a real Pebble screen they are hard to see (the owner's
   rule from Carbon Ion). Colours come from the Pebble 64-colour palette.
 
 ## Workouts
 
-- Classic: 12 exercises, 30 s each, 10 s rest.
-- Advanced (New York Times; confirmed by the owner from the article's chart),
+- 7-Minute Workout ("Classic" in the code): 12 exercises, 30 s each, 10 s rest.
+- 7-Minute Advanced (New York Times; confirmed by the owner from the article's chart),
   in order: reverse lunge, elbow to instep with rotation, alternating sides
   (30 s); lateral pillar bridge, left (30); push-up to row to burpee (60);
   lateral pillar bridge, right (30); single-leg Romanian deadlift to curl to
@@ -37,9 +37,19 @@ store listing). The figures are our own drawings; don't copy its artwork.
 ## Decided by the owner
 
 - Name: 7 Min Workout.
-- Look: P2 in mockup 22. The name above the figure on white, and the countdown
-  as a thick square frame of plain colour (no black lines): Orange #FF5500 for
-  work, Blue Moon #0055FF for rest. Seconds in the bottom right corner.
+- Look: the name above the figure, and the countdown as a thick square frame in black (work)
+  or white (rest), without lines around it. Paused: the frame is a dotted pattern that looks
+  grey, to stand apart from the action bar.
+- The strip during a workout: the time in bold on the left, the time left in the whole workout
+  on the right in regular weight. On round screens, the time is at the top and the time left
+  at the bottom. The strip is a setting; without it, "8 min" is in the corner. In the list,
+  the time and the date are centred (on round screens, the time alone).
+- A workout opens paused at its first exercise, with the figure moving, so people see the
+  exercise and what the buttons do. No countdown before the start. In later pauses the figure
+  stands still to save the battery, unless a setting keeps it moving.
+- Built-in workouts are called "7-Minute ..." and show no minutes in the list: with the rests
+  they take almost 8, which looks wrong in an app of this name.
+- The launcher icon and the store icon show the same drawing.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
   length, hands and feet on the floor stay put, and a movement only stops where a
@@ -70,8 +80,8 @@ store listing). The figures are our own drawings; don't copy its artwork.
   12 o'clock (a bottom bar empties towards the left), as in
   the owner's current app (`11-countdown.gif`). Mockups 1, 2, 5, 7 and 8 are
   older and show it the wrong way round.
-- The rest screen shows the next exercise clearly, with "Get ready for" and its
-  name and figure, in the same layout as the work screen.
+- The rest screen shows the next exercise clearly: "NEXT" in bold capitals, its name and
+  figure, in the same layout as the work screen.
 - Rest: 10 s by default, a setting on the phone.
 - Buttons: DOWN goes to the next part and UP to the one before, also while running
   (exercise, rest, exercise...). SELECT pauses.
@@ -108,7 +118,9 @@ aplite (Pebble classic) is left out for now. The owner tests on emery only.
    both sides, along rows and columns (`graphics_capture_frame_buffer`).
 4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
    the work; its end starts the next part. Pausing unschedules it.
-5. **Pause**: a new `ActionBarLayer` each time. One that is removed while its
+5. **Pause**: the dots are a tile (`resources/images/dots_*.png`) over the whole screen in
+   the background colour, so they only show on the frame. Drawing lines instead was too slow:
+   the buttons stopped responding. A new `ActionBarLayer` each time. One that is removed while its
    button is down keeps that icon nudged when it is shown again.
 6. **Settings**: the phone keeps them (localStorage), and sends them in one
    message when saved and whenever the watch app opens. The custom workouts are
@@ -306,6 +318,8 @@ here and copy the section to the other repos.
   shows them) but has no permissions: everything is allowed.
 - `pebble emu-app-config` gives `BROWSER` a local file whose refresh address
   holds the page; undo its HTML escapes (`&#x27;`, `&amp;`) before using it.
+- If an install on diorite fails, try again: the emulator's transfer fails about every
+  second time, whatever the version of the app.
 - Only one emulator can run with `--vnc` at a time: `pebble kill` before the
   next platform.
 - `pebble emu-bt-connection --connected no` does not cut the app off from

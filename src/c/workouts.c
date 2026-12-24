@@ -60,14 +60,17 @@ static const Step s_advanced[] = {
 
 typedef struct {
   const char *name;
-  const char *kit;             // shown in the list instead of the number of exercises
+  const char *summary;         // without minutes: with the rests, it is almost 8
   const Step *steps;
   uint8_t count;
 } BuiltIn;
 
+// Shorter on the narrow screens, where the list would cut it off.
+#define ADVANCED_NAME (PBL_DISPLAY_WIDTH >= 200 ? "7-Minute Advanced" : "7-Min Advanced")
+
 static const BuiltIn s_built_in[] = {
-  { "Classic", NULL, s_classic, ARRAY_LENGTH(s_classic) },
-  { "Advanced", "Dumbbells", s_advanced, ARRAY_LENGTH(s_advanced) },
+  { "7-Minute Workout", "12 exercises", s_classic, ARRAY_LENGTH(s_classic) },
+  { ADVANCED_NAME, "With dumbbells", s_advanced, ARRAY_LENGTH(s_advanced) },
 };
 #define BUILT_IN_COUNT ((int)ARRAY_LENGTH(s_built_in))
 
@@ -84,15 +87,16 @@ static const BuiltIn s_built_in[] = {
 #define MAX_CUSTOM_BYTES 3000  // the same limit as in src/pkjs/custom.js
 
 #define KEY_REST 1
-#define KEY_READY 2
-#define KEY_CUSTOM_SIZE 3
+#define KEY_CUSTOM_SIZE 3        // 2 was a setting of version 0.1
+#define KEY_CLOCK 4
+#define KEY_MOVE_PAUSED 5
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 10
-#define DEFAULT_READY 10
 
 static int s_rest = DEFAULT_REST;
-static int s_ready = DEFAULT_READY;
+static int s_clock = 1;
+static int s_move_paused = 0;
 static uint8_t *s_custom;
 static int s_custom_size;
 
@@ -191,33 +195,22 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
 }
 
 void workouts_get_info(int workout, WorkoutInfo *info) {
-  const char *kit = NULL;
-  int seconds = 0;
   if (workout < BUILT_IN_COUNT) {
     const BuiltIn *built_in = &s_built_in[workout];
     snprintf(info->name, NAME_BYTES, "%s", built_in->name);
-    kit = built_in->kit;
-    info->count = built_in->count;
-    for (int i = 0; i < built_in->count; i++) {
-      seconds += built_in->steps[i].seconds;
-    }
+    snprintf(info->summary, NAME_BYTES, "%s", built_in->summary);
   } else {
     Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
     Exercise exercise;
     prv_read_name(&reader, info->name);
-    info->count = prv_read_byte(&reader);
-    for (int i = 0; i < info->count; i++) {
+    const int count = prv_read_byte(&reader);
+    int seconds = s_rest * (count - 1);
+    for (int i = 0; i < count; i++) {
       prv_read_exercise(&reader, &exercise);
       seconds += exercise.seconds;
     }
-  }
-  seconds += s_rest * (info->count - 1);
-  info->minutes = seconds < 60 ? 1 : (seconds + 30) / 60;
-  if (kit) {
-    snprintf(info->summary, NAME_BYTES, "%s, %d min", kit, info->minutes);
-  } else {
-    snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", info->count,
-             info->count == 1 ? "" : "s", info->minutes);
+    snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", count, count == 1 ? "" : "s",
+             seconds < 60 ? 1 : (seconds + 30) / 60);
   }
 }
 
@@ -225,8 +218,12 @@ int workouts_rest_seconds(void) {
   return s_rest;
 }
 
-int workouts_ready_seconds(void) {
-  return s_ready;
+bool workouts_show_clock(void) {
+  return s_clock != 0;
+}
+
+bool workouts_move_paused(void) {
+  return s_move_paused != 0;
 }
 
 // ---------------------------------------------------------------------------
@@ -267,8 +264,11 @@ void workouts_init(void) {
   if (persist_exists(KEY_REST)) {
     s_rest = persist_read_int(KEY_REST);
   }
-  if (persist_exists(KEY_READY)) {
-    s_ready = persist_read_int(KEY_READY);
+  if (persist_exists(KEY_CLOCK)) {
+    s_clock = persist_read_int(KEY_CLOCK);
+  }
+  if (persist_exists(KEY_MOVE_PAUSED)) {
+    s_move_paused = persist_read_int(KEY_MOVE_PAUSED);
   }
   const int size = persist_read_int(KEY_CUSTOM_SIZE);
   if (size <= 0 || size > MAX_CUSTOM_BYTES) {
@@ -292,7 +292,7 @@ void workouts_deinit(void) {
   s_custom_size = 0;
 }
 
-static bool prv_receive_seconds(DictionaryIterator *message, uint32_t message_key, int *value,
+static bool prv_receive_number(DictionaryIterator *message, uint32_t message_key, int *value,
                                 uint32_t storage_key) {
   const Tuple *tuple = dict_find(message, message_key);
   if (!tuple || tuple->value->int32 < 0 || tuple->value->int32 > 600 ||
@@ -305,8 +305,9 @@ static bool prv_receive_seconds(DictionaryIterator *message, uint32_t message_ke
 }
 
 bool workouts_receive(DictionaryIterator *message) {
-  bool changed = prv_receive_seconds(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
-  changed |= prv_receive_seconds(message, MESSAGE_KEY_READY, &s_ready, KEY_READY);
+  bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
+  changed |= prv_receive_number(message, MESSAGE_KEY_CLOCK, &s_clock, KEY_CLOCK);
+  changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
   const Tuple *custom = dict_find(message, MESSAGE_KEY_WORKOUTS);
   // The first byte is only there because an empty list can't be sent.
   if (custom && custom->type == TUPLE_BYTE_ARRAY && custom->length >= 1 &&

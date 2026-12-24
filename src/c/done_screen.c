@@ -34,10 +34,8 @@ static void prv_draw(Layer *layer, GContext *ctx) {
   graphics_draw_text(ctx, "Done", fonts_get_system_font(TITLE_FONT),
                      GRect(0, title_top, bounds.size.w, TITLE_HEIGHT),
                      GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
-  char detail[2 * NAME_BYTES];
-  snprintf(detail, sizeof(detail), "%s, %d min", s_info.name, s_info.minutes);
   const int margin = PBL_IF_RECT_ELSE(4, LARGE ? 40 : 28);
-  graphics_draw_text(ctx, detail, fonts_get_system_font(DETAIL_FONT),
+  graphics_draw_text(ctx, s_info.name, fonts_get_system_font(DETAIL_FONT),
                      GRect(margin, title_top + TITLE_HEIGHT, bounds.size.w - 2 * margin,
                            DETAIL_HEIGHT),
                      GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, NULL);

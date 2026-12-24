@@ -30,6 +30,7 @@ typedef struct {
   int16_t left[ROW_COUNT];
   int16_t right[ROW_COUNT];
   bool mirror;
+  bool white;
   // The scale and place chosen.
   int scale;
   int x;
@@ -187,6 +188,17 @@ static void prv_snap_straight_lines(GDrawCommand *command) {
   }
 }
 
+// The colours of a white figure on black: everything the other way round.
+static GColor prv_reversed(GColor color) {
+  if (gcolor_equal(color, GColorBlack)) {
+    return GColorWhite;
+  }
+  if (gcolor_equal(color, GColorWhite)) {
+    return GColorBlack;
+  }
+  return gcolor_equal(color, GColorLightGray) ? GColorDarkGray : color;
+}
+
 static bool prv_scale_command(GDrawCommand *command, uint32_t index, void *context) {
   const Fit *fit = context;
   const int count = gdraw_command_get_num_points(command);
@@ -199,6 +211,10 @@ static bool prv_scale_command(GDrawCommand *command, uint32_t index, void *conte
                fit->y * 8 + prv_floor_div(point.y * fit->scale + half, 100 * FILE_UNIT)));
   }
   prv_snap_straight_lines(command);
+  if (fit->white) {
+    gdraw_command_set_stroke_color(command, prv_reversed(gdraw_command_get_stroke_color(command)));
+    gdraw_command_set_fill_color(command, prv_reversed(gdraw_command_get_fill_color(command)));
+  }
   const int width = gdraw_command_get_stroke_width(command);
   if (width > 0) {
     gdraw_command_set_stroke_width(command, (width * fit->scale + 50 * FILE_UNIT) / (100 * FILE_UNIT));
@@ -215,7 +231,7 @@ static void prv_for_all_commands(GDrawCommandSequence *sequence, GDrawCommandLis
   }
 }
 
-Figure *figure_create(uint32_t resource_id, bool mirror, int top, int bottom,
+Figure *figure_create(uint32_t resource_id, bool mirror, bool white, int top, int bottom,
                       FigureRoomFunc room) {
   Fit *fit = malloc(sizeof(Fit));
   Figure *figure = malloc(sizeof(Figure));
@@ -223,6 +239,7 @@ Figure *figure_create(uint32_t resource_id, bool mirror, int top, int bottom,
   bool ready = fit && figure && sequence;
   if (ready) {
     fit->mirror = mirror;
+    fit->white = white;
     for (int row = 0; row < ROW_COUNT; row++) {
       fit->left[row] = NOTHING;
       fit->right[row] = -NOTHING;
@@ -251,6 +268,10 @@ void figure_destroy(Figure *figure) {
     gdraw_command_sequence_destroy(figure->sequence);
     free(figure);
   }
+}
+
+uint32_t figure_duration(const Figure *figure) {
+  return figure->duration;
 }
 
 GDrawCommandFrame *figure_frame_at(const Figure *figure, uint32_t elapsed_ms) {

@@ -1,7 +1,7 @@
 {
   "name": "7-min-workout",
   "author": "PET Projects",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "keywords": [
     "pebble-app"
   ],
@@ -30,7 +30,8 @@
     ],
     "messageKeys": [
       "REST",
-      "READY",
+      "CLOCK",
+      "MOVE_PAUSED",
       "WORKOUTS"
     ],
     "resources": {
@@ -55,6 +56,16 @@
           "type": "bitmap",
           "name": "ICON_NEXT",
           "file": "images/music_icon_skip_forward.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "DOTS_WHITE",
+          "file": "images/dots_white.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "DOTS_BLACK",
+          "file": "images/dots_black.png"
         },
         {
           "type": "raw",
