@@ -61,7 +61,7 @@ its artwork.
 - While paused, the frame or bar keeps its colour. The action bar beside it is black, or white
   with black icons when the frame is black.
 - Settings page: the names and the order are the owner's, in American English ("color"), with
-  almost no subtitles, and without a section around them.
+  almost no subtitles, in two sections without headings: the durations, and everything else.
 - "Exercise duration" is a setting: 30 s by default. The built-in workouts scale with it (the side
   plank takes half, the 60 s ones of Advanced twice as long). Custom exercises without a number
   use it too. The settings page shows how long the built-in workouts take with the chosen
@@ -70,7 +70,8 @@ its artwork.
   left with the part of the whole workout that is done; what is left is dotted. It is one shade
   lighter than the countdown (dark grey for black), because the exercise matters most and must
   stand out most. It is under the clock; without the clock it is at the top and thicker, because
-  the watch's edge hides a thin one from some angles. On round screens with the ring, it is a
+  the watch's edge hides a thin one from some angles. The small gap between it and the frame
+  stays (the owner saw mockup 34 without it). On round screens with the ring, it is a
   thin second ring.
 - Buzzes: an exercise ends with a countdown of three, a second apart: mild, mild, and strong
   exactly at the end. A rest ends with a double buzz. The SDK can't set the strength, so mild is

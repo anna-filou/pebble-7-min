@@ -61,9 +61,8 @@ function workoutSection(number) {
   };
 }
 
-// They stand on the page itself, without a section around them.
-function settings(app) {
-  return [
+function durationSection(app) {
+  return { type: 'section', items: [
     {
       type: 'select',
       messageKey: 'DURATION',
@@ -82,6 +81,11 @@ function settings(app) {
       options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
     },
     { type: 'text', id: 'length', defaultValue: '' },  // page-script.js fills it in
+  ] };
+}
+
+function settingsSection() {
+  return { type: 'section', items: [
     {
       type: 'select',
       messageKey: 'BAR',
@@ -135,7 +139,7 @@ function settings(app) {
       label: 'Animate exercise while paused',
       defaultValue: false
     }
-  ];
+  ] };
 }
 
 function customWorkouts() {
@@ -153,8 +157,11 @@ function customWorkouts() {
 
 // app: { name, customWorkouts: true or false }
 module.exports = function(app) {
-  return [{ type: 'heading', defaultValue: app.name }].concat(
-    settings(app),
+  return [
+    { type: 'heading', defaultValue: app.name },
+    durationSection(app),
+    settingsSection()
+  ].concat(
     app.customWorkouts ? customWorkouts() : [],
     [{ type: 'submit', defaultValue: 'Save' }]
   );
