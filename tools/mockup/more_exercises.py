@@ -109,10 +109,10 @@ a4=at(80,20,**LG,Q=(580,325),N=(545,415),S=(550,428),s=(505,380),E=(440,430),A=(
 a2=at(80,20,**LG,Q=(565,270),N=(535,368),S=(552,388),s=(490,350),E=(495,425),A=(400,435),e=(430,360),a=(320,395),t=.4,hold=.15,order='a l B !Q !L !A')
 M['Heel touches']=Traced([a4,a2],to)
 UPA,TAB=R(272),('a',274,2)                                  # arms up, and the legs like a table
-OVER,LONG=R(184),R(357)
+OVER,LONG=R(218),R(357)                                    # not all the way down: the head would hide the far arm
 M['Dead bug']=Move([lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(TAB,LONG,OVER,UPA,t=.6,hold=.2),lie(TAB,TAB,UPA,UPA,t=.6,hold=.08),lie(LONG,TAB,UPA,OVER,t=.6,hold=.2)],'aaaa')
-AF,LB=R(184),R(358)
-bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,t=.6,hold=.35)]
+AF,LB=R(179),R(358)                                        # the head looks ahead, so both arms show
+bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,head=222,t=.6,hold=.35)]
 M['Bird dog']=Move(both(bd),'aaaa')
 # Arms along the body and toes up: with the arms over the head, it looked like the superman.
 o0=dict(Q=(15,74),N=(33,82),H=(60,86.5),K=(66,68),F=(82,80),X=(87,72),E=(47,76),A=(60.5,70.2),t=.7,hold=.3,order='L B !Q !A')
@@ -122,8 +122,8 @@ io=lambda a,f,**o:K((50,85),a,(26,HAND),(26,HAND),f,f,**o)
 M['In and out abs']=Move([io(236,(66,70),t=.5,hold=.12,head=252),io(228,(88,79),t=.5,hold=.12,head=240)],'pppp',elbow=1,knee=-1)
 def ears(turn,m=0):                                         # hands at the head, elbows out
     l=T(turn,-9,-8,3,-13);r=T(turn,9,-8,-3,-13)
-    if m<0:l=T(turn,-8,12,-2,-3)                            # that elbow comes down
-    if m>0:r=T(turn,8,12,2,-3)
+    if m<0:l=T(turn,-13,6,2,-13)                            # that elbow comes down; the hand stays at the head
+    if m>0:r=T(turn,13,6,-2,-13)
     return l,r
 STL,STR=('v',0,20,0,39.9),('v',0,20,0,39.9)
 def crunch_side(m,**o):
@@ -151,7 +151,7 @@ to=photo(.135,480,485,True)
 U=dict(E=(608,280),A=(605,385),e=(565,270),a=(568,335))
 up=at(120,20,**U,Q=(715,122),N=(612,165),H=(408,150),K=(280,222),F=(155,310),k=(280,205),f=(150,265),t=.15,order='a l B !Q !L !A')
 j1=at(120,20,**U,Q=(715,108),N=(612,165),H=(410,205),K=(270,285),F=(125,345),k=(270,285),f=(125,345),t=.15,hold=.1,order='a l B !Q !L !A')
-j2=at(120,20,**U,Q=(715,108),N=(612,165),H=(412,218),K=(300,340),F=(185,445),k=(285,252),f=(160,248),t=.15,hold=.1)
+j2=at(120,20,**U,Q=(715,108),N=(612,165),H=(412,218),K=(300,340),F=(185,445),k=(290,262),f=(165,300),t=.15,hold=.1)
 M['Plank jacks']=Traced([j1,up,j2,up],to)
 GN,GF=('a',72,292),('a',62,300);HIT=('a',-3,-2)             # fists up, and a punch
 box_=lambda n,f,a,x=0,**o:K((48+x,HY+2.5),a,n,f,(38,FL),(61,FL),**o)
@@ -173,16 +173,14 @@ st=lambda x,l,r,arm=OUT_,ly=0,ry=0,**o:K((x,HY+1),UP,arm,flip(arm),(l,FL-ly),(r,
 M['Step touch']=Move([st(34,27,41,IN_,t=.22,hold=.06),st(43,27,57,ry=5,t=.22),st(50,33,67,t=.22,hold=.04),st(57,43,73,ly=5,t=.22),
   st(66,59,73,IN_,t=.22,hold=.06),st(57,43,73,ly=5,t=.22),st(50,33,67,t=.22,hold=.04),st(43,27,57,ry=5,t=.22)],'vvpp',front=True)
 def steam(m,**o):                                           # the right knee comes up to the left elbow
-    a=UP-9*m;l,r=ears(a-UP);e=T(a-UP,-3,14.5,0,-1)
-    if m>0:l=e
-    if m<0:r=flip(T(UP-a,-3,14.5,0,-1))
+    a=UP-9*m;l,r=ears(a-UP,-m)
     k=('v',-9*m,-9,-7*m,10)
     return K((50,HY),a,l,r,k if m<0 else STL,k if m>0 else STR,**o)
 M['Steam engine']=Move([steam(0,t=.32,hold=.04),steam(1,t=.32,hold=.1),steam(0,t=.32,hold=.04),steam(-1,t=.32,hold=.1)],'vvvv',front=True,bent=True,over=True,behind=True)
 to=photo(.24,500,485)
 F_=dict(P=(216,240),p=(264,240),K=(188,355),F=(162,460),k=(292,355),f=(318,460))
-w0=at(260,0,**F_,Q=(240,68),N=(240,135),H=(240,235),S=(205,130),s=(275,130),E=(130,135),A=(60,138),e=(350,135),a=(420,138),t=.25,hold=.05,order='L l B A a !Q')
-w1=at(260,0,**F_,Q=(345,175),N=(290,205),H=(240,235),S=(272,235),s=(305,180),E=(250,330),A=(238,400),e=(320,110),a=(315,45),t=.22,order='L l B a !Q !A')
+w0=at(260,0,**F_,Q=(240,68),N=(240,135),H=(240,235),S=(205,130),s=(275,130),E=(130,135),A=(60,138),e=(350,135),a=(420,138),t=.25,hold=.05,order='L l B a !Q !A')
+w1=at(260,0,**F_,Q=(345,175),N=(290,205),H=(240,235),S=(272,235),s=(305,180),E=(208,275),A=(145,320),e=(338,112),a=(392,62),t=.22)
 w2=at(260,0,**F_,Q=(398,300),N=(318,262),H=(240,232),S=(338,288),s=(332,245),E=(345,370),A=(343,452),e=(334,165),a=(322,85),t=.22,hold=.3)
 M['Windmill']=Traced([w0,w1,w2,w1]+[mirrored(q,500) for q in (w0,w1,w2,w1)],to)
 lj=[K((60,70),UP,F1,B1,(81,FL),(35,88.5),.2,.12),K((60,HY-3),UP,DOWN,DOWN,(66,FL-9),(52,FL-9),.2)]
@@ -194,11 +192,11 @@ f0=at(200,0,Q=(325,92),N=(328,173),H=(328,297),K=(328,385),F=(328,470),E=(320,23
 f1=at(200,0,Q=(155,262),N=(228,262),H=(340,300),K=(332,385),F=(328,470),E=(212,325),A=(205,385),t=.6)
 f2=at(200,0,Q=(232,430),N=(252,350),H=(335,300),K=(332,385),F=(328,470),E=(268,410),A=(285,475),t=.6,hold=1.8)
 M['Forward fold']=Traced([f0,f1,f2,f1],to)
-M['Downward dog']=Move([still((66,55),142,(20.5,HAND),(20.5,HAND),(86,FL),(86,FL),head=136)],'pppp')
+M['Downward dog']=Move([still((66,55),142,(20.2,HAND),(20.2,HAND),(86,FL),(86,FL),head=136)],'pppp',elbow=-1)
 to=photo(.155,420,470,True)
 c0=at(80,60,Q=(668,85),N=(545,125),H=(310,170),E=(575,250),A=(612,365),e=(550,230),a=(580,290),K=(280,360),F=(110,350),k=(300,330),f=(130,300),t=.8,hold=.3,order='a l !B !L !Q !A')
-c1=at(80,60,Q=(560,200),N=(440,180),H=(220,185),E=(528,280),A=(625,365),e=(545,245),a=(600,290),K=(265,355),F=(110,350),k=(300,330),f=(130,300),t=.7)
-c3=at(80,60,Q=(505,270),N=(385,262),H=(175,210),E=(500,335),A=(620,365),e=(540,255),a=(610,290),K=(262,355),F=(110,350),k=(300,330),f=(130,300),t=.7,hold=1.8)
+c1=at(80,60,Q=(560,200),N=(440,180),H=(220,185),E=(528,280),A=(625,365),e=(530,250),a=(600,290),K=(265,355),F=(110,350),k=(300,330),f=(130,300),t=.7)
+c3=at(80,60,Q=(505,270),N=(385,262),H=(175,210),E=(500,335),A=(620,365),e=(535,285),a=(610,292),K=(262,355),F=(110,350),k=(300,330),f=(130,300),t=.7,hold=1.8)
 M["Child's pose"]=Traced([c0,c1,c3,c1],to,body=(15,18))
 M['Cobra']=Move([still((58,87),196,(31,HAND),(31,HAND),R(3),R(3),head=262,curl=62)],'ppaa',elbow=-1)
 cat=lambda a,c,look,**o:K(QH,a,QA,QA,KN,KN,head=look,curl=c,**o)
@@ -208,7 +206,7 @@ to=photo(.165,480,460,True)
 k0=at(80,60,Q=(650,310),N=(530,320),H=(350,320),K=(235,195),F=(135,335),E=(450,345),A=(350,350),t=.8,hold=.3,order='L !B !Q !A')
 k1=at(80,60,Q=(645,300),N=(525,312),H=(365,300),K=(462,185),F=(335,165),E=(440,265),A=(420,170),t=.8,hold=1.8)
 M['Knees to chest']=Traced([k0,k1],to)
-M['Quad stretch']=Move([still((50,HY),273,(62.5,47.5),('a',172,176),('a',80,-38),R(90))],'paaa',elbow=1,over=True)
+M['Quad stretch']=Move([still((50,HY),273,(62.8,46.3),('a',172,176),('a',80,-50),R(90))],'paaa',elbow=-1,over=True)
 to=photo(.165,440,460,True)
 LG=dict(H=(230,335),K=(410,340),F=(585,345),X=(594,284))
 h0=at(80,60,**LG,Q=(222,48),N=(222,170),E=(232,255),A=(330,300),t=.8,hold=.3,order='L !B !Q !A')
@@ -241,7 +239,7 @@ n1=dict(n0,Q=(43,4.5),E=(21,6),A=(37,-9),hold=1.8)
 M['Neck stretch']=Traced([n0,n1])
 to=photo(.245,455,487,True)
 z0=at(260,0,Q=(210,88),N=(200,168),H=(200,275),K=(200,365),F=(197,455),X=(232,461),E=(200,228),A=(228,280),t=.7,hold=.3,order='L B !Q !A')
-z1=at(260,0,Q=(230,88),N=(213,168),H=(204,275),K=(201,365),F=(197,455),X=(232,461),E=(168,212),A=(120,246),t=.7,hold=1.8)
+z1=at(260,0,Q=(230,88),N=(213,168),H=(204,275),K=(201,365),F=(197,455),X=(232,461),E=(168,212),A=(125,258),t=.7,hold=1.8)
 M['Chest stretch']=Traced([z0,z1],to,body=(12.6,17),foot=8.6)
 to=photo(.15,460,480,True)
 LG=dict(H=(325,185),K=(320,375),F=(150,365),k=(330,340),f=(160,310))
