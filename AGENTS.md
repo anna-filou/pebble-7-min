@@ -7,8 +7,7 @@ name in large type, and a thick frame that empties as the time runs out.
   opens paused at the first exercise. Meant to stay this simple (the owner's decision).
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
   custom workouts written on the phone, and later random ones, as in the old Sworkit app (the
-  name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3, with a
-  provisional icon; the randomizer is to be designed with mockups first.
+  name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3; the randomizer is to be designed with mockups first.
 
 What both use (the workout screen, the exercises with their names and figures, the settings
 page) is in `shared/`, once. Never copy code between the apps: put it in `shared/`. See "Files"
@@ -72,6 +71,7 @@ its artwork.
   they take about 8, which looks wrong in an app of this name.
 - 7 Min Workout: the launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
   other candidate was a jumping jack, `apps/7-min-workout/design/icons/candidates/`).
+- Work It: the launcher and store icons are a jumping jack (on light blue in the store).
 - 7 Min Workout has no menu, no advanced workout and no custom workouts; Work It has them.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
@@ -221,7 +221,7 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        frame.py (12 and 13), square.py (14 to 17),
                        bar.py (18 to 21), plain.py (22 and 23),
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
-                       30 is made of screenshots of a test build
+                       30, 31 and 32 are made of screenshots of test builds
 ```
 
 ## Lessons from all PET Projects apps

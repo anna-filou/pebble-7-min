@@ -1,7 +1,10 @@
-# Draws the launcher icon (25 x 25, black on transparent): a jumping jack, for now. It was the
-# other candidate for 7 Min Workout's icon.
+# Draws the launcher icon (25 x 25, black on transparent), a jumping jack, and the store icons
+# that match it: the same pixels scaled x2 (80 x 80) and x4 (144 x 144) on one flat light colour
+# from the Pebble palette, as in the other PET Projects apps. candidates/ has the other ideas.
 # Run from apps/work-it: python3 design/icons/draw-icons.py
 from PIL import Image
+
+BACKGROUND = '#55AAFF'  # Picton Blue
 
 JACK = '''
 .........................
@@ -37,3 +40,10 @@ for y, row in enumerate(JACK):
         if cell == '#':
             icon.putpixel((x, y), (0, 0, 0, 255))
 icon.save('resources/images/menu_icon.png')
+
+art = icon.crop((1, 1, 24, 24))
+for size, scale in ((80, 2), (144, 4)):
+    big = art.resize((23 * scale, 23 * scale), Image.NEAREST)
+    out = Image.new('RGB', (size, size), BACKGROUND)
+    out.paste(big, ((size - 23 * scale) // 2,) * 2, big)
+    out.save('design/icons/store-icon-%d.png' % size)

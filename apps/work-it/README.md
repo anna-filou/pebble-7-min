@@ -4,7 +4,6 @@ Workouts on your Pebble: the 7-Minute Workout, 7-Minute Advanced, and your own. 
 are planned.
 
 **Not finished:** this is the start of the app, with what 7 Min Workout had up to version 0.2.3.
-The icon is provisional.
 
 <img src="screenshots/emery_1_list.png" alt="The list of workouts" width="200">
 
