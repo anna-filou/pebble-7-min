@@ -151,7 +151,7 @@ class Traced(Move):
     the far shoulder, P and p the hips (if left out: N and H); E A, e a elbow and hand; K F X,
     k f x knee, ankle and toes (X left out: no foot). Then t and hold, as in K, and order: the
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
-    the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge. It
+    the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot=to,body,foot
@@ -191,7 +191,10 @@ class Traced(Move):
                     (kx,ky),(fx,fy),(tx,ty)=(J[i] for i in a);l=math.hypot(tx-fx,ty-fy);u,v=(ty-fy)/l,(fx-tx)/l
                     if u*(kx-fx)+v*(ky-fy)>0:u,v=-u,-v
                     g_=(WL-s.foot)/2;leg.insert(0,('line',[(fx+u*g_,fy+v*g_),(tx,ty)],s.foot))
-                if e:o+=[(*q,1,1.4) for q in leg]
+                w=1.4
+                if n in 'Tt':          # the thigh in front of a calf that is bent backwards: its edge grows with the bend
+                    (x,y),(X,Y),(u,v)=(P if near else p,J[a[0]],J[a[1]]);w=round(3*max(0,min(1,(abs((ang((X,Y),(u,v))-ang((x,y),(X,Y))+180)%360-180)-15)/50)))*1.4/3
+                if e and w:o+=[(*q,1,w) for q in leg]
                 o+=[(*q,0,0) for q in leg]
         return [(k,[(100-x,y) for x,y in q],w,c,e) for k,q,w,c,e in o] if mirror else o
 class Turned:

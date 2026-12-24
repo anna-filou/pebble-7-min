@@ -110,9 +110,10 @@ its artwork.
   figures have none. In the chest stretch they show which side is the front.
 - From the owner's corrections: elbows bend the way a person's do; what is in front must not change
   abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
-  and down; in the skater the opposite arm and leg go together (hand to foot), and the free leg is bent backwards; the side bend has one hand on the hip; the
+  and down; in the skater the opposite arm and leg go together (hand to foot), the thigh hides most of the free foot, and
+  the raised arm is behind the body; the side bend has one hand on the hip; the
   pigeon pose is seen from the side (from the front looked very wrong), with the calf flat on the floor;
-  hollow body has the arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
+  hollow body has straight arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
   comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two

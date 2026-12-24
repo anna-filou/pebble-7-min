@@ -17,7 +17,7 @@ def mirrored(k,x):
     """The same key pose to the other side, mirrored at x: near and far change places."""
     f=lambda n:n if n in 'QNH' else n.swapcase()
     out={f(n):(2*x-v[0],v[1]) for n,v in k.items() if isinstance(v,tuple)}
-    return {**k,**out,**({'order':''.join(c.swapcase() if c in 'aAlL' else c for c in k['order'])} if 'order' in k else {})}
+    return {**k,**out,**({'order':''.join(c.swapcase() if c in 'aAlLtTcC' else c for c in k['order'])} if 'order' in k else {})}
 # The front view as points, for Traced: poses where the arms go around the head.
 FR=dict(Q=(50,2.2),N=(50,27),H=(50,47),S=(38,17.8),s=(62,17.8),P=(43.4,HY),p=(56.6,HY),K=(43,70),F=(42.6,FL),k=(57,70),f=(57.4,FL))
 OVERHEAD=dict(E=(30,1),A=(46.8,-19),e=(70,1),a=(53.2,-19))    # hands together over the head
@@ -115,8 +115,8 @@ AF,LB=R(184),R(358)
 bd=[quad(R(90),R(90),t=.6,hold=.1),quad(AF,R(90),KN,LB,t=.6,hold=.35)]
 M['Bird dog']=Move(both(bd),'aaaa')
 # Arms along the body and toes up: with the arms over the head, it looked like the superman.
-o0=dict(Q=(15,74),N=(33,82),H=(60,86.5),K=(66,68),F=(82,80),X=(87,72),E=(47,76),A=(60,70),t=.7,hold=.3,order='L B !Q !A')
-o1=dict(o0,Q=(14,71),N=(32,80.5),K=(79,80),F=(98,72.5),X=(97,63.5),E=(46,73.5),A=(60,70.5),hold=1.8)
+o0=dict(Q=(15,74),N=(33,82),H=(60,86.5),K=(66,68),F=(82,80),X=(87,72),E=(47,76),A=(60.5,70.2),t=.7,hold=.3,order='L B !Q !A')
+o1=dict(o0,Q=(14,71),N=(32,80.5),K=(79,80),F=(98,72.5),X=(97,63.5),E=(46.5,76.2),A=(60,72.2),hold=1.8)
 M['Hollow body']=Traced([o0,o1],foot=8)
 io=lambda a,f,**o:K((50,85),a,(26,HAND),(26,HAND),f,f,**o)
 M['In and out abs']=Move([io(236,(66,70),t=.5,hold=.12,head=252),io(228,(88,79),t=.5,hold=.12,head=240)],'pppp',elbow=1,knee=-1)
@@ -139,9 +139,10 @@ M['Mountain climbers']=Move([mc((64,87),(97.5,88.5),t=.17,hold=.04),mc((80,75),(
 A_=(34,HAND);bu=lambda h,a,na=A_,f=(98,88.5),**o:K(h,a,na,na,f,f,**o)
 M['Burpees']=Move([bu((50,HY),UP,(47,HY),(50,FL),t=.45,hold=.05),bu((62,69),197,f=(50,FL),t=.2,hold=.05),bu((70,58),190,f=(74,80),t=.2),bu(hi,ha,t=.3,hold=.2,head=ha-4),
   bu((70,58),190,f=(74,80),t=.2),bu((62,69),197,f=(50,FL),t=.4,hold=.05),bu((50,HY),UP,(28,14),(50,FL),t=.18),bu((50,HY-10),UP,(39,-16),(50,FL-10),t=.2),bu((50,HY),UP,(28,14),(50,FL),t=.35)],'pppp',elbow=-1,knee=1)
-# As in the Sworkit video: one hand to the opposite foot, the free leg bent backwards; feet wide apart in the jump.
-w0=dict(Q=(17,24),N=(30,39),H=(46,58),S=(22,34),s=(38,44),P=(41,58),p=(51,58),K=(25,70),F=(27,FL),k=(58,77),f=(76,69),E=(12,44),A=(16,57),e=(37,59),a=(31,72),t=.3,hold=.2,order='l L B !A !Q !a')
-w1=dict(Q=(50,4),N=(50,27),H=(50,48),S=(38,19.6),s=(62,19.6),P=(43.4,50),p=(56.6,50),K=(33,66),F=(22,82),k=(67,66),f=(78,82),E=(30,33),A=(27,47),e=(70,33),a=(73,47),t=.28,order='L l B !a !Q !A')
+# One hand to the opposite foot, the other arm up behind the body; the free foot goes back, so the thigh hides most of
+# it. The arm behind the body has no white edge: that would put it in front.
+w0=dict(Q=(17,35),N=(34,46),H=(52,56),S=(29,39),s=(38,53),P=(49,55),p=(56,60),K=(29,69),F=(31,FL),E=(38,25),A=(47,14),e=(37,68),a=(33,82),k=(62,79),f=(70,71),t=.3,hold=.2,order='A c !t B L !Q !a')
+w1=dict(Q=(50,4),N=(50,27),H=(50,48),S=(38,19.6),s=(62,19.6),P=(43.4,50),p=(56.6,50),K=(33,66),F=(22,82),k=(67,66),f=(78,82),E=(27,30),A=(19,42),e=(73,30),a=(81,42),t=.28,order='a C !T B l !Q !A')
 w2=mirrored(w0,50);w3=mirrored(w1,50)
 M['Skaters']=Traced([w0,w1,w2,w3])
 js=lambda h,a,arm,f=FL,**o:K(h,a,arm,arm,(50,f),(50,f),**o)
