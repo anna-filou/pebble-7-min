@@ -145,63 +145,45 @@ class Move:
         o+=top
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o
-def K3(hip,lean,la,ra,ll,rl,side=0,turn=0,nod=0,tilt=0,t=.5,hold=0,poles={}):
-    """A key pose in space: (forward, up, to the person's left) from a spot on the floor.
-    hip: the middle of the hips. lean: degrees the torso leans forward (90: face down, -90: on
-    the back); side: to the left; turn: the shoulders turn to the right. nod, tilt: the head,
-    forward and to the left of the torso. la, ra, ll, rl: the hands and feet. poles: which way
-    an elbow or knee points, if not back and down, or forward and up."""
-    d=dict(la=(-1,-.6,.5),ra=(-1,-.6,-.5),ll=(1,1,0),rl=(1,1,0));d.update(poles)
-    return dict(n=[*hip,lean,side,turn,nod,tilt,*la,*ra,*ll,*rl,*d['la'],*d['ra'],*d['ll'],*d['rl']],t=t,hold=hold)
-def turned(lean,side,turn):
-    """The torso's own forward, up and left."""
-    f=(cos(lean),-sin(lean),0);u=(sin(lean),cos(lean),0);l=(0,0,1);mix=lambda a,p,b,q:tuple(p*x+q*y for x,y in zip(a,b))
-    u,l=mix(u,cos(side),l,sin(side)),mix(l,cos(side),u,-sin(side))
-    return mix(f,cos(turn),l,-sin(turn)),u,mix(l,cos(turn),f,sin(turn))
-class Solid(Move):
-    """An exercise seen from an angle. view: 0 is from the person's left, as in the side views; 90
-    from the front, 180 from the right, -90 from behind. above: degrees the viewer looks down.
-    x, y: where the spot on the floor is drawn. order: the parts from back to front, or None to
-    work it out. lines: the limbs with a white edge where they cross the body. joined: no edge
-    between the arms and the shoulders. props: grey posts, (forward, left, height, width)."""
-    def __init__(s,keys,view,above=0,x=50,y=95,order=None,lines=('la','ra'),joined=False,props=()):
-        s.view,s.above,s.x,s.y,s.order,s.lines,s.joined,s.bars=view,above,x,y,order,lines,joined,props
+class Traced(Move):
+    """An exercise traced from photos of a person: bones seen from an angle look shorter.
+    keys: dicts of points, all with the same names. Q head, N neck, H hip; S and s the near and
+    the far shoulder, P and p the hips (if left out: N and H); E A, e a elbow and hand; K F X,
+    k f x knee, ankle and toes (X left out: no foot). Then t and hold, as in K, and order: the
+    parts from back to front (B body, Q head, A a arms, L l legs), with ! for a white edge. It
+    lasts until the next key that has one. to: turns a point of the photo into one of the drawing."""
+    def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7):
+        s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot=to,body,foot
+        keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
+        for k in keys:
+            if 'order' in k:s.orders.append((now,k['order'].split()))
+            now+=k['hold']+k['t']
         Move.__init__(s,keys)
-    def vec(s,k,prev):return k['n']
-    def flat(s,p):
-        """x and y on the screen, and how close to the viewer."""
-        X,Y,Z=p;c=X*sin(s.view)+Z*cos(s.view)
-        return s.x-X*cos(s.view)+Z*sin(s.view),s.y-Y*cos(s.above)+c*sin(s.above),c*cos(s.above)+Y*sin(s.above)
-    def joints(s,t):
-        v=s.values(t);hip=v[:3];f,u,l=turned(*v[3:6]);go=lambda p,*w:tuple(p[i]+sum(k*a[i] for k,a in w) for i in range(3))
-        sh=go(hip,(TORSO+1,u));hf,hu,hl=turned(v[3]+v[6],v[4]+v[7],0);side=(0,0,1)
-        J=dict(hip=hip,sh=sh,head=go(sh,(NECK-2,hu)));b=dict(la=go(sh,(12,l)),ra=go(sh,(-12,l)),ll=go(hip,(6.6,side)),rl=go(hip,(-6.6,side)))
-        for i,n in enumerate(('la','ra','ll','rl')):
-            e=tuple(v[8+3*i:11+3*i]);p=v[20+3*i:23+3*i];l1,l2=(ARM,FORE) if i<2 else (THIGH,SHIN)
-            d=math.dist(b[n],e);w=[(x-y)/d for x,y in zip(e,b[n])];D=min(d,l1+l2-.05);D=max(D,abs(l1-l2)+.5);e=go(b[n],(D,w))
-            q=sum(x*y for x,y in zip(p,w));p=[x-q*y for x,y in zip(p,w)];q=math.hypot(*p) or 1
-            c=(l1*l1+D*D-l2*l2)/(2*l1*D);J[n]=(b[n],go(b[n],(l1*c,w),(l1*math.sqrt(max(0,1-c*c))/q,p)),e)
-        return J
+    def vec(s,k,prev):return [c for n in s.names for c in s.to(*k[n])]
     def shapes(s,t,mirror=False):
-        J=s.joints(t);F=lambda p:s.flat(p)[:2];z={}
-        o=[('box',[(F((X,h,Z))[0]-w/2,F((X,h,Z))[1]),(F((X,h,Z))[0]+w/2,F((X,0,Z))[1])],0,2,0) for X,Z,h,w in s.bars]
-        for n in('la','ra','ll','rl'):z[n]=s.flat(J[n][1])[2]
-        mid=[(a+b)/2 for a,b in zip(J['hip'],J['sh'])];z['body']=s.flat(mid)[2];z['head']=s.flat(J['head'])[2]
-        order=s.order or sorted(z,key=z.get);seen=set()
-        for n in order:
-            if n=='body':
-                a,b,c,d=[F(p) for p in(J['la'][0],J['ra'][0],J['rl'][0],J['ll'][0])];S,H=F(J['sh']),F(J['hip'])
-                sm=lambda p,q,k:tuple(x+(y-x)*k for x,y in zip(p,q));a_,b_=sm(S,a,.8),sm(S,b,.8)
-                if seen&{'la','ra','head'}:o.append(('line',[H,S],WT-3,1,1.4));o.append(('line',[a,b],WA,1,1.4))
-                o+=[('poly',[a_,b_,c,d],0,0,0),('line',[H,S],WH,0,0),('line',[a,b],WA,0,0),('line',[c,d],WL+1,0,0)]
-            elif n=='head':o+=[('dot',[F(J['head'])],2*HEAD,1,1.6),('dot',[F(J['head'])],2*HEAD,0,0)]
+        t%=s.period;v=s.values(t);J={n:(v[2*i],v[2*i+1]) for i,n in enumerate(s.names)};o=[]
+        def limb(pts,w,e):
+            if e:o.append(('line',pts,w,1,1.4))
+            o.append(('line',pts,w,0,0))
+        N,H=J['N'],J['H'];g=J.get;S,s_,P,p=g('S',N),g('s',N),g('P',H),g('p',H)
+        for q in [r for a,r in s.orders if a<=t][-1]:
+            e,n=q[0]=='!',q[-1]
+            if n=='Q':
+                if e:o.append(('dot',[J['Q']],2*HEAD,1,1.6))
+                o.append(('dot',[J['Q']],2*HEAD,0,0))
+            elif n=='B':
+                if e:
+                    o.append(('taper',[H,N],s.body,1,1.4))
+                    if 'S' in J:o.append(('line',[S,s_],WA,1,1.4))
+                o.append(('taper',[H,N],s.body,0,0))
+                if 'S' in J:o+=[('poly',[S,s_,p,P],0,0,0),('line',[S,s_],WA,0,0)]
+                if 'P' in J:o.append(('line',[P,p],WL,0,0))
+            elif n in 'Aa':limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
             else:
-                w=WA if n in('la','ra') else WL;P=[F(p) for p in J[n]]
-                if n in s.lines or 'body' not in seen and seen:o.append(('line',P,w,1,1.4))
-                o.append(('line',P,w,0,0))
-                if s.joined and n in('la','ra') and 'body' in seen:o.append(('line',[P[0],F(J['sh'])],WA,0,0))
-            seen.add(n)
-        return [(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o] if mirror else o
+                a='KFX' if n=='L' else 'kfx'
+                if a[2] in J:limb([J[a[1]],J[a[2]]],s.foot,e)
+                limb([P if n=='L' else p,J[a[0]],J[a[1]]],WL,e)
+        return [(k,[(100-x,y) for x,y in q],w,c,e) for k,q,w,c,e in o] if mirror else o
 class Turned:
     """A move seen from the front, on its side on the floor, with the head to the right."""
     def __init__(s,move,x,y):s.move,s.x,s.y,s.period=move,x,y,move.period

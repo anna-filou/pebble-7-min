@@ -103,7 +103,7 @@ those out comes later (the owner's idea).
 | Tree pose | On one leg, the other foot against it | Holds still, L/R |
 | Warrior II | Wide lunge, arms out to the sides | Holds still, L/R |
 | Neck stretch | Pull the head gently to one side | Holds still, L/R |
-| Chest stretch | Forearms on a door frame, lean forward | Holds still |
+| Chest stretch | Standing, hands together behind the back, lift the arms | Holds still |
 | Thread the needle | On hands and knees, one arm under the body | Holds still, L/R |
 
 ## Left out
@@ -130,5 +130,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 77 figures take 101 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 77 figures take 87 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.
