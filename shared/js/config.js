@@ -84,7 +84,7 @@ function durationSection(app) {
   ] };
 }
 
-function settingsSection() {
+function countdownSection() {
   return { type: 'section', items: [
     {
       type: 'select',
@@ -106,7 +106,12 @@ function settingsSection() {
         ['0000FF', '5500AA', 'AA00AA', 'FF00AA']
       ],
       capabilities: ['COLOR']
-    },
+    }
+  ] };
+}
+
+function otherSection() {
+  return { type: 'section', items: [
     {
       type: 'toggle',
       messageKey: 'PROGRESS',
@@ -160,7 +165,8 @@ module.exports = function(app) {
   return [
     { type: 'heading', defaultValue: app.name },
     durationSection(app),
-    settingsSection()
+    countdownSection(),
+    otherSection()
   ].concat(
     app.customWorkouts ? customWorkouts() : [],
     [{ type: 'submit', defaultValue: 'Save' }]

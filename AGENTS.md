@@ -61,7 +61,8 @@ its artwork.
 - While paused, the frame or bar keeps its colour. The action bar beside it is black, or white
   with black icons when the frame is black.
 - Settings page: the names and the order are the owner's, in American English ("color"), with
-  almost no subtitles, in two sections without headings: the durations, and everything else.
+  almost no subtitles, in three sections without headings: the durations, the countdown's
+  style and color, and everything else.
 - "Exercise duration" is a setting: 30 s by default. The built-in workouts scale with it (the side
   plank takes half, the 60 s ones of Advanced twice as long). Custom exercises without a number
   use it too. The settings page shows how long the built-in workouts take with the chosen
