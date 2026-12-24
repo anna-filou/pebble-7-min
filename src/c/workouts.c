@@ -1,0 +1,324 @@
+#include "workouts.h"
+
+#include "exercise_list.h"
+
+// ---------------------------------------------------------------------------
+// The exercises that have a figure
+// ---------------------------------------------------------------------------
+
+#define AS_ID(id, name, figure, sides) id,
+enum { EXERCISES(AS_ID) KNOWN_COUNT };
+
+typedef struct {
+  const char *name;
+  uint32_t figure;
+  bool sides;
+} Known;
+
+#define AS_KNOWN(id, name, figure, sides) { name, figure, sides },
+static const Known s_known[] = { EXERCISES(AS_KNOWN) };
+
+// ---------------------------------------------------------------------------
+// The built-in workouts
+// ---------------------------------------------------------------------------
+
+typedef enum { SIDE_NONE = 0, SIDE_LEFT = 1, SIDE_RIGHT = 2 } Side;
+
+typedef struct {
+  uint8_t id;
+  uint8_t side;
+  uint8_t seconds;
+} Step;
+
+static const Step s_classic[] = {
+  { JUMPING_JACKS, SIDE_NONE, 30 },
+  { WALL_SIT, SIDE_NONE, 30 },
+  { PUSH_UPS, SIDE_NONE, 30 },
+  { CRUNCHES, SIDE_NONE, 30 },
+  { STEP_UPS, SIDE_NONE, 30 },
+  { SQUATS, SIDE_NONE, 30 },
+  { TRICEPS_DIPS, SIDE_NONE, 30 },
+  { PLANK, SIDE_NONE, 30 },
+  { HIGH_KNEES, SIDE_NONE, 30 },
+  { LUNGES, SIDE_NONE, 30 },
+  { PUSH_UP_AND_ROTATION, SIDE_NONE, 30 },
+  { SIDE_PLANK, SIDE_NONE, 30 },
+};
+
+// The New York Times' advanced workout, with two dumbbells.
+static const Step s_advanced[] = {
+  { REVERSE_LUNGE_AND_TWIST, SIDE_NONE, 30 },
+  { SIDE_PLANK, SIDE_LEFT, 30 },
+  { PUSH_UP_ROW_BURPEE, SIDE_NONE, 60 },
+  { SIDE_PLANK, SIDE_RIGHT, 30 },
+  { DEADLIFT_CURL_PRESS, SIDE_LEFT, 60 },
+  { DEADLIFT_CURL_PRESS, SIDE_RIGHT, 60 },
+  { PLANK_WITH_ARM_LIFT, SIDE_NONE, 30 },
+  { SIDE_LUNGE_PRESS, SIDE_NONE, 60 },
+  { BENT_OVER_ROW, SIDE_NONE, 60 },
+};
+
+typedef struct {
+  const char *name;
+  const char *kit;             // shown in the list instead of the number of exercises
+  const Step *steps;
+  uint8_t count;
+} BuiltIn;
+
+static const BuiltIn s_built_in[] = {
+  { "Classic", NULL, s_classic, ARRAY_LENGTH(s_classic) },
+  { "Advanced", "Dumbbells", s_advanced, ARRAY_LENGTH(s_advanced) },
+};
+#define BUILT_IN_COUNT ((int)ARRAY_LENGTH(s_built_in))
+
+// ---------------------------------------------------------------------------
+// The owner's workouts
+// ---------------------------------------------------------------------------
+
+// They are kept exactly as the phone sends them (packWorkouts in src/pkjs/custom.js), one
+// workout after the other:
+//   its name, 0, the number of exercises, and for each exercise:
+//     its place in the exercise list (NO_FIGURE if it isn't there), its side,
+//     its seconds (2 bytes, the low one first), its name, 0 (empty if it is in the list)
+#define NO_FIGURE 255
+#define MAX_CUSTOM_BYTES 3000  // the same limit as in src/pkjs/custom.js
+
+#define KEY_REST 1
+#define KEY_READY 2
+#define KEY_CUSTOM_SIZE 3
+#define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
+
+#define DEFAULT_REST 10
+#define DEFAULT_READY 10
+
+static int s_rest = DEFAULT_REST;
+static int s_ready = DEFAULT_READY;
+static uint8_t *s_custom;
+static int s_custom_size;
+
+// Reads the stored bytes from start to end. Past the end, everything is 0.
+typedef struct {
+  int at;
+} Reader;
+
+static uint8_t prv_read_byte(Reader *reader) {
+  return reader->at < s_custom_size ? s_custom[reader->at++] : 0;
+}
+
+static void prv_read_name(Reader *reader, char *name) {
+  int length = 0;
+  char c;
+  while ((c = prv_read_byte(reader)) != 0) {
+    if (length < NAME_BYTES - 1) {
+      name[length++] = c;
+    }
+  }
+  name[length] = 0;
+}
+
+static void prv_set_known(Exercise *exercise, int id, Side side) {
+  const Known *known = &s_known[id];
+  snprintf(exercise->name, NAME_BYTES, "%s%s", known->name,
+           side == SIDE_LEFT ? ", left" : side == SIDE_RIGHT ? ", right" : "");
+  exercise->figure = known->figure;
+  exercise->mirror = side == SIDE_RIGHT;
+}
+
+static void prv_read_exercise(Reader *reader, Exercise *exercise) {
+  const int id = prv_read_byte(reader);
+  const Side side = prv_read_byte(reader);
+  const int low = prv_read_byte(reader);
+  exercise->seconds = low + 256 * prv_read_byte(reader);
+  if (exercise->seconds == 0) {
+    exercise->seconds = 1;
+  }
+  prv_read_name(reader, exercise->name);
+  exercise->figure = 0;
+  exercise->mirror = false;
+  if (id < KNOWN_COUNT) {
+    prv_set_known(exercise, id, side);
+  }
+}
+
+// Goes to the start of a workout of the owner's: the first is number 0.
+static Reader prv_find_custom(int number) {
+  Reader reader = { 0 };
+  char name[NAME_BYTES];
+  Exercise exercise;
+  while (number-- > 0) {
+    prv_read_name(&reader, name);
+    for (int left = prv_read_byte(&reader); left > 0; left--) {
+      prv_read_exercise(&reader, &exercise);
+    }
+  }
+  return reader;
+}
+
+static int prv_custom_count(void) {
+  int count = 0;
+  while (prv_find_custom(count).at < s_custom_size) {
+    count++;
+  }
+  return count;
+}
+
+// ---------------------------------------------------------------------------
+// Reading workouts
+// ---------------------------------------------------------------------------
+
+int workouts_count(void) {
+  return BUILT_IN_COUNT + prv_custom_count();
+}
+
+int workouts_get_exercises(int workout, Exercise *exercises) {
+  if (workout < BUILT_IN_COUNT) {
+    const BuiltIn *built_in = &s_built_in[workout];
+    for (int i = 0; i < built_in->count; i++) {
+      prv_set_known(&exercises[i], built_in->steps[i].id, built_in->steps[i].side);
+      exercises[i].seconds = built_in->steps[i].seconds;
+    }
+    return built_in->count;
+  }
+  Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
+  char name[NAME_BYTES];
+  prv_read_name(&reader, name);
+  int count = prv_read_byte(&reader);
+  count = count > MAX_EXERCISES ? MAX_EXERCISES : count;
+  for (int i = 0; i < count; i++) {
+    prv_read_exercise(&reader, &exercises[i]);
+  }
+  return count;
+}
+
+void workouts_get_info(int workout, WorkoutInfo *info) {
+  const char *kit = NULL;
+  int seconds = 0;
+  if (workout < BUILT_IN_COUNT) {
+    const BuiltIn *built_in = &s_built_in[workout];
+    snprintf(info->name, NAME_BYTES, "%s", built_in->name);
+    kit = built_in->kit;
+    info->count = built_in->count;
+    for (int i = 0; i < built_in->count; i++) {
+      seconds += built_in->steps[i].seconds;
+    }
+  } else {
+    Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
+    Exercise exercise;
+    prv_read_name(&reader, info->name);
+    info->count = prv_read_byte(&reader);
+    for (int i = 0; i < info->count; i++) {
+      prv_read_exercise(&reader, &exercise);
+      seconds += exercise.seconds;
+    }
+  }
+  seconds += s_rest * (info->count - 1);
+  info->minutes = seconds < 60 ? 1 : (seconds + 30) / 60;
+  if (kit) {
+    snprintf(info->summary, NAME_BYTES, "%s, %d min", kit, info->minutes);
+  } else {
+    snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", info->count,
+             info->count == 1 ? "" : "s", info->minutes);
+  }
+}
+
+int workouts_rest_seconds(void) {
+  return s_rest;
+}
+
+int workouts_ready_seconds(void) {
+  return s_ready;
+}
+
+// ---------------------------------------------------------------------------
+// Storage and messages
+// ---------------------------------------------------------------------------
+
+static bool prv_set_custom(const uint8_t *data, int size) {
+  uint8_t *copy = NULL;
+  if (size > 0) {
+    copy = malloc(size);
+    if (!copy) {
+      return false;
+    }
+    memcpy(copy, data, size);
+  }
+  free(s_custom);
+  s_custom = copy;
+  s_custom_size = size;
+  return true;
+}
+
+static void prv_store_custom(void) {
+  // The size last: if a write fails, the watch starts without them next time, and the
+  // phone sends them again.
+  persist_write_int(KEY_CUSTOM_SIZE, 0);
+  for (int at = 0; at < s_custom_size; at += PERSIST_DATA_MAX_LENGTH) {
+    const int left = s_custom_size - at;
+    const int size = left < PERSIST_DATA_MAX_LENGTH ? left : PERSIST_DATA_MAX_LENGTH;
+    if (persist_write_data(KEY_CUSTOM + at / PERSIST_DATA_MAX_LENGTH, s_custom + at, size) != size) {
+      APP_LOG(APP_LOG_LEVEL_ERROR, "Could not store the workouts");
+      return;
+    }
+  }
+  persist_write_int(KEY_CUSTOM_SIZE, s_custom_size);
+}
+
+void workouts_init(void) {
+  if (persist_exists(KEY_REST)) {
+    s_rest = persist_read_int(KEY_REST);
+  }
+  if (persist_exists(KEY_READY)) {
+    s_ready = persist_read_int(KEY_READY);
+  }
+  const int size = persist_read_int(KEY_CUSTOM_SIZE);
+  if (size <= 0 || size > MAX_CUSTOM_BYTES) {
+    return;
+  }
+  s_custom = malloc(size);
+  if (!s_custom) {
+    return;
+  }
+  for (int at = 0; at < size; at += PERSIST_DATA_MAX_LENGTH) {
+    const int left = size - at;
+    persist_read_data(KEY_CUSTOM + at / PERSIST_DATA_MAX_LENGTH, s_custom + at,
+                      left < PERSIST_DATA_MAX_LENGTH ? left : PERSIST_DATA_MAX_LENGTH);
+  }
+  s_custom_size = size;
+}
+
+void workouts_deinit(void) {
+  free(s_custom);
+  s_custom = NULL;
+  s_custom_size = 0;
+}
+
+static bool prv_receive_seconds(DictionaryIterator *message, uint32_t message_key, int *value,
+                                uint32_t storage_key) {
+  const Tuple *tuple = dict_find(message, message_key);
+  if (!tuple || tuple->value->int32 < 0 || tuple->value->int32 > 600 ||
+      tuple->value->int32 == *value) {
+    return false;
+  }
+  *value = tuple->value->int32;
+  persist_write_int(storage_key, *value);
+  return true;
+}
+
+bool workouts_receive(DictionaryIterator *message) {
+  bool changed = prv_receive_seconds(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
+  changed |= prv_receive_seconds(message, MESSAGE_KEY_READY, &s_ready, KEY_READY);
+  const Tuple *custom = dict_find(message, MESSAGE_KEY_WORKOUTS);
+  // The first byte is only there because an empty list can't be sent.
+  if (custom && custom->type == TUPLE_BYTE_ARRAY && custom->length >= 1 &&
+      custom->length - 1 <= MAX_CUSTOM_BYTES) {
+    const uint8_t *data = custom->value->data + 1;
+    const int size = custom->length - 1;
+    if (size != s_custom_size || (size > 0 && memcmp(data, s_custom, size) != 0)) {
+      if (prv_set_custom(data, size)) {
+        prv_store_custom();
+        changed = true;
+      }
+    }
+  }
+  return changed;
+}

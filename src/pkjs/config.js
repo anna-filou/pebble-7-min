@@ -1,0 +1,98 @@
+// The settings page, described for Clay (Pebble's official settings kit).
+//
+// Everything is a stock Clay piece except "textarea", a box with several lines, which Clay
+// doesn't have (textarea.js, the same file as in 3 Tasks and Notes++).
+//
+// Clay can't add sections while the page is open, so the page always holds the most
+// workouts there can be, and page-script.js shows only the ones in use.
+
+var exerciseList = require('./exercise-list');
+var MAX_WORKOUTS = require('./custom').MAX_WORKOUTS;
+
+function secondsOptions(values) {
+  return values.map(function(value) {
+    return { label: value === 0 ? 'None' : value + ' s', value: String(value) };
+  });
+}
+
+// "Choose…", then every exercise with a figure; the ones with two sides once for each side.
+function exerciseOptions() {
+  var options = [{ label: 'Choose…', value: '' }];
+  exerciseList.forEach(function(exercise) {
+    (exercise.sides ? [' left', ' right'] : ['']).forEach(function(side) {
+      options.push({ label: exercise.name + side, value: exercise.name + side });
+    });
+  });
+  return options;
+}
+
+function workoutSection(number) {
+  return {
+    type: 'section',
+    items: [
+      { type: 'heading', id: 'title' + number, defaultValue: 'New workout' },
+      {
+        type: 'input',
+        messageKey: 'NAME' + number,
+        label: 'Name',
+        defaultValue: '',
+        attributes: { maxlength: 30 }
+      },
+      {
+        type: 'textarea',
+        messageKey: 'EXERCISES' + number,
+        label: 'Exercises',
+        description: 'One per line, in order. A number at the end is the seconds; ' +
+                     'without one it’s&nbsp;30.',
+        defaultValue: '',
+        rows: 7
+      },
+      {
+        type: 'select',
+        messageKey: 'ADD' + number,
+        label: 'Add an exercise',
+        defaultValue: '',
+        options: exerciseOptions()
+      },
+      { type: 'button', id: 'delete' + number, defaultValue: 'Delete workout', primary: false }
+    ]
+  };
+}
+
+var config = [
+  { type: 'heading', defaultValue: '7 Min Workout' },
+  {
+    type: 'section',
+    items: [
+      { type: 'heading', defaultValue: 'Timing' },
+      {
+        type: 'select',
+        messageKey: 'REST',
+        label: 'Rest between exercises',
+        defaultValue: '10',
+        options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
+      },
+      {
+        type: 'select',
+        messageKey: 'READY',
+        label: 'Get ready before the start',
+        defaultValue: '10',
+        options: secondsOptions([0, 5, 10, 15, 20, 30])
+      }
+    ]
+  },
+  {
+    type: 'text',
+    defaultValue: 'Classic and Advanced are built in. Your own workouts appear below them ' +
+                  'in the list on the&nbsp;watch.'
+  }
+];
+for (var number = 0; number < MAX_WORKOUTS; number++) {
+  config.push(workoutSection(number));
+}
+config.push(
+  { type: 'button', id: 'add', defaultValue: '+ Add custom workout', primary: false },
+  { type: 'submit', defaultValue: 'Save' }
+);
+
+module.exports = config;
