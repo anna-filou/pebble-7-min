@@ -106,7 +106,11 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
-- Only calf raises, reverse plank and hamstring stretch show feet; other figures have none.
+- Only calf raises, reverse plank, hamstring stretch and chest stretch show feet (short ones); other
+  figures have none. In the chest stretch they show which side is the front.
+- From the owner's corrections: elbows bend the way a person's do; what is in front must not change
+  abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
+  and down; in the skater the hand reaches the opposite foot; the side bend has one hand on the hip.
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
   rounds of odd figures). Nearly all figures were compared with photos, and 22 are traced from them: `Traced` in
   `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on
@@ -115,7 +119,7 @@ its artwork.
   comes from a photo; don't add photos to the repo. Keep our own view where it is clearer
   than the photo's (the quad stretch stays from the side). If unsure about a redesign, ask the owner, with the
   photo and the figure next to each other. A pose that is hard to read shows how to get into it.
-  From the front, arms go around the head and not behind it (tree pose, side bend, claps). From the
+  From the front, arms go around the head and not behind it (tree pose, claps). From the
   side, an arm passes in front of the head, never behind it so that the hand comes out on the other side.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.

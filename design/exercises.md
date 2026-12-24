@@ -97,7 +97,7 @@ those out comes later (the owner's idea).
 | Calf stretch | Hands on a wall, one leg back | Holds still, L/R |
 | Shoulder stretch | Pull one arm across the chest | Holds still, L/R |
 | Triceps stretch | One hand down the back, pull the elbow | Holds still, L/R |
-| Side bend | Standing, hands together over the head, lean to one side | Holds still, L/R |
+| Side bend | Standing, one arm over the head | Holds still, L/R |
 | Seated twist | Sitting, turn over one bent knee | Holds still, L/R |
 | Pigeon pose | One leg bent in front, the other straight back | Holds still, L/R |
 | Tree pose | On one leg, the other foot against it | Holds still, L/R |
