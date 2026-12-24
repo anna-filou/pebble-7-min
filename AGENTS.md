@@ -73,6 +73,12 @@ store listing). The figures are our own drawings; don't copy its artwork.
 - The rest screen shows the next exercise clearly, with "Get ready for" and its
   name and figure, in the same layout as the work screen.
 - Rest: 10 s by default, a setting on the phone.
+- Buttons: DOWN goes to the next part and UP to the one before, also while running
+  (exercise, rest, exercise...). SELECT pauses.
+- All figures look like the same little person: the same size where they fit, and the
+  same gap under the head from the front as from the side.
+- Backlight: comes on for a moment when an exercise or rest starts by itself, wanted only
+  when it is dark. `light_enable_interaction` leaves that to the watch's own settings.
 - Custom workouts: an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -95,11 +101,11 @@ aplite (Pebble classic) is left out for now. The owner tests on emery only.
    and the points are scaled once to the largest size that fits a "room"
    function (clear of the frame or ring, the seconds and the action bar). The
    right side is the same file, mirrored.
-3. **Stray dashes**: the firmware draws a 4 to 6 pixel dash beside thick,
-   almost upright lines whose end lies between two pixel rows. So
-   `prv_snap_steep_lines` moves such ends to whole rows. To check a change, draw
-   every frame in a test build and look for dark runs in one row with white
-   above and below (`graphics_capture_frame_buffer`).
+3. **Stray dashes**: the firmware draws a dash of a few pixels beside thick lines that
+   are almost upright or almost flat and whose end lies between two pixel rows or
+   columns. So `prv_snap_straight_lines` moves such ends to whole pixels. To check a
+   change, draw every frame in a test build and look for thin dark runs with white on
+   both sides, along rows and columns (`graphics_capture_frame_buffer`).
 4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
    the work; its end starts the next part. Pausing unschedules it.
 5. **Pause**: a new `ActionBarLayer` each time. One that is removed while its
@@ -169,7 +175,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        (mockups 1 to 8), variations.py (9 to 11),
                        frame.py (12 and 13), square.py (14 to 17),
                        bar.py (18 to 21), plain.py (22 and 23),
-                       moves.py (24 to 26, 28 and 29) and sideplank.py (27)
+                       moves.py (24 to 26, 28 and 29) and sideplank.py (27);
+                       30 is made of screenshots of a test build
 ```
 
 ## Lessons from all PET Projects apps

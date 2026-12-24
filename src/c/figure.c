@@ -158,20 +158,32 @@ static bool prv_find_fit(Fit *fit, int top, int bottom, FigureRoomFunc room) {
   return false;
 }
 
-// The watch sometimes draws a stray dash beside a thick line that is almost upright, level
-// with an end that lies between two rows of pixels. Such ends go to a whole row.
-static void prv_snap_steep_lines(GDrawCommand *command) {
+static int prv_whole_pixel(int value) {
+  return prv_floor_div(value + 4, 8) * 8;
+}
+
+// The watch sometimes draws a stray dash beside a thick line that is almost upright or almost
+// flat, level with an end that lies between two rows or columns of pixels. Such ends go to a
+// whole row or column.
+static void prv_snap_straight_lines(GDrawCommand *command) {
   const int count = gdraw_command_get_num_points(command);
   for (int i = 0; i < count; i++) {
     const int next = (i + 1) % count;
     GPoint a = gdraw_command_get_point(command, i);
     GPoint b = gdraw_command_get_point(command, next);
-    if (abs(b.x - a.x) * 5 < abs(b.y - a.y)) {
-      a.y = prv_floor_div(a.y + 4, 8) * 8;
-      b.y = prv_floor_div(b.y + 4, 8) * 8;
-      gdraw_command_set_point(command, i, a);
-      gdraw_command_set_point(command, next, b);
+    const int across = abs(b.x - a.x);
+    const int down = abs(b.y - a.y);
+    if (across * 5 < down) {
+      a.y = prv_whole_pixel(a.y);
+      b.y = prv_whole_pixel(b.y);
+    } else if (down * 5 < across) {
+      a.x = prv_whole_pixel(a.x);
+      b.x = prv_whole_pixel(b.x);
+    } else {
+      continue;
     }
+    gdraw_command_set_point(command, i, a);
+    gdraw_command_set_point(command, next, b);
   }
 }
 
@@ -186,7 +198,7 @@ static bool prv_scale_command(GDrawCommand *command, uint32_t index, void *conte
         GPoint(fit->x * 8 + prv_floor_div(prv_mirrored(fit, point.x) * fit->scale + half, 100 * FILE_UNIT),
                fit->y * 8 + prv_floor_div(point.y * fit->scale + half, 100 * FILE_UNIT)));
   }
-  prv_snap_steep_lines(command);
+  prv_snap_straight_lines(command);
   const int width = gdraw_command_get_stroke_width(command);
   if (width > 0) {
     gdraw_command_set_stroke_width(command, (width * fit->scale + 50 * FILE_UNIT) / (100 * FILE_UNIT));
