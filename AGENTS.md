@@ -4,7 +4,9 @@ Two workout apps for Pebble watches in one repo: exercises with a moving figure,
 name in large type, and a thick frame that empties as the time runs out.
 
 - **7 Min Workout** (`apps/7-min-workout`): the 7-Minute Workout and nothing else. No menu: it
-  opens paused at the first exercise. Meant to stay this simple (the owner's decision).
+  opens paused at the first exercise. Meant to stay this simple (the owner's decision). Finished as far
+  as the owner is concerned (0.6.3, may become 1.0): don't change it unless asked, also not
+  through `shared/`. New work is for Work It only.
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
   custom workouts written on the phone, and later random ones, as in the old Sworkit app (the
   name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3; the randomizer is to be designed with mockups first.

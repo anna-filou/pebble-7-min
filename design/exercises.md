@@ -90,17 +90,34 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Side bend | Standing, one arm over the head | Holds still, L/R |
 | Seated twist | Sitting, turn over one bent knee | Holds still, L/R |
 
+## More to choose from: Sworkit's library
+
+[Sworkit's exercise library](https://sworkit.com/exercises) had 909 names in December 2026. Most need
+equipment, are physiotherapy, or are the same exercise in small variations. Every exercise above is in
+it, sometimes under another name (Russian twists are "Mason Twist", heel touches are "Ankle Taps").
+These are the ones that need no equipment, look different from ours, and aren't above. The names are
+Sworkit's. * means left and right.
+
+| Type | Exercises |
+| --- | --- |
+| Upper body | Wall Push-ups, Archer Push-up, Spiderman Push-up, Dive Bomber Push-ups, Overhead Arm Clap, Reverse Plank, Bear Crawl, Crab Walk, Swimmer |
+| Lower body | Good Mornings, Single Leg Bridge\*, Fire Hydrant\*, Clam Shells\*, Chair Pose, Squat with Back Kick, Frog Jumps, Single Leg Squats |
+| Core | V Sit-up, Laying Toe Touch, Scissor Kicks, Hollow Body, In and Out Abs, Supine Windshield Wipers, Standing Side Crunch, Plank Knee Taps, Plank Walk Out |
+| Cardio | Running in Place, Star Jumps, Squat Jacks, Lunge Jumps, Front Kicks, Skipping, Jump Rope Hops, Step Touch, Side Shuffle, Steam Engine, Windmill |
+| Stretching | Pigeon Pose\*, Tree Pose\*, Warrior II\*, Triangle\*, Happy Baby Pose, Neck Stretch, Chest Stretch, Bridge Pose, Wide Leg Forward Fold, Thread The Needle, Lower Trunk Rotation |
+
 ## How a workout is put together (proposal)
 
-- 30 seconds for each exercise, and the rest set on the phone (10 seconds by default). So 10
-  minutes is 15 exercises, and the real length is the nearest that fits: 9:50.
+- The exercise duration and the rest set on the phone (30 and 5 seconds by default). So 10
+  minutes is 17 exercises, and the real length is the nearest that fits: 9:50.
 - Nothing comes back until every exercise of that type has been used.
 - An L/R exercise counts as two, and its sides follow each other.
 - The dumbbell exercises stay in 7-Minute Advanced only.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources, and the 18 figures take about 150 KB. The new ones
-that move won't all fit as the files are made now, so those must get smaller first (for example,
-fewer stored frames, with the watch filling in between). Stretches that hold still take almost
-nothing.
+The Pebble store allows 256 KB of resources. The 18 figures take 149 KB, because every frame stores the
+whole drawing again. Stored once, with only how far each point moves from frame to frame, they take
+23 KB and unpack to exactly the same files (tried; not in the app yet). A moving exercise then takes
+about 1.5 KB, so 100 exercises fit, all moving. The watch can draw a figure that our own code unpacked
+into memory (tried in the emulator on emery and basalt).
