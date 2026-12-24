@@ -1,14 +1,24 @@
 ## Project Overview
 
-A 7-minute workout app for Pebble watches: a circuit of exercises with a
-moving figure, the exercise name in large type, and a thick frame that empties
-as the time runs out. Two built-in workouts (7-Minute Workout, and 7-Minute Advanced
-with two dumbbells), and custom workouts written on the phone's settings page.
+Two workout apps for Pebble watches in one repo: exercises with a moving figure, the exercise
+name in large type, and a thick frame that empties as the time runs out.
 
-**Status: first builds.** The app works in the emulator on all platforms; the
-owner tests it on the watch. The mockups are in `design/mockups/`.
-Inspired by 7-Minute+ by Ycleptic Studios (credit it in the README and the
-store listing). The figures are our own drawings; don't copy its artwork.
+- **7 Min Workout** (`apps/7-min-workout`): the 7-Minute Workout and nothing else. No menu: it
+  opens paused at the first exercise. Meant to stay this simple (the owner's decision).
+- **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
+  custom workouts written on the phone, and later random ones, as in the old Sworkit app (the
+  name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3, with a
+  provisional icon; the randomizer is to be designed with mockups first.
+
+What both use (the workout screen, the exercises with their names and figures, the settings
+page) is in `shared/`, once. Never copy code between the apps: put it in `shared/`. See "Files"
+in README.md. After a change in `shared/`, build and check both apps, and give the new version
+number to the ones you send.
+
+**Status: first builds.** The apps work in the emulator on all platforms; the owner tests on
+the watch. The mockups are in `design/mockups/`. Inspired by 7-Minute+ by Ycleptic Studios
+(credit it in the README and the store listing). The figures are our own drawings; don't copy
+its artwork.
 
 ## Read first
 
@@ -40,7 +50,7 @@ store listing). The figures are our own drawings; don't copy its artwork.
 
 ## Decided by the owner
 
-- Name: 7 Min Workout.
+- Names: 7 Min Workout and Work It.
 - Look: the name above the figure, and the countdown as a thick square frame in black (work)
   or white (rest), without lines around it. Paused: the frame is a dotted pattern that looks
   grey, to stand apart from the action bar.
@@ -54,10 +64,9 @@ store listing). The figures are our own drawings; don't copy its artwork.
   stands still to save the battery, unless a setting keeps it moving.
 - Built-in workouts are called "7-Minute ..." and show no minutes in the list: with the rests
   they take about 8, which looks wrong in an app of this name.
-- The launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
-  other candidate was a jumping jack, `design/icons/candidates/`).
-- Custom workouts stay in this app. A separate app for them only makes sense later, if it
-  does more (reps, sets, rounds).
+- 7 Min Workout: the launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
+  other candidate was a jumping jack, `apps/7-min-workout/design/icons/candidates/`).
+- 7 Min Workout has no menu, no advanced workout and no custom workouts; Work It has them.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
   length, hands and feet on the floor stay put, and a movement only stops where a
@@ -97,20 +106,22 @@ store listing). The figures are our own drawings; don't copy its artwork.
   same gap under the head from the front as from the side.
 - Backlight: comes on for a moment when an exercise or rest starts by itself, wanted only
   when it is dark. `light_enable_interaction` leaves that to the watch's own settings.
-- Custom workouts: an "Add custom workout" button on the settings page, as
+- Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
 ## Supported Platforms
 
 basalt (Pebble Time), chalk (Pebble Time
 Round), diorite (Pebble 2), emery (Pebble Time 2, 200x228), flint (Pebble 2
-Duo) and gabbro (Pebble Round 2). See `targetPlatforms` in package.json.
+Duo) and gabbro (Pebble Round 2). See `targetPlatforms` in each package.json.
 aplite (Pebble classic) is left out for now. The owner tests on emery only.
 
 ## Architecture
 
+The files named here are in `shared/c` and `shared/js`.
+
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
-   second and writes a Pebble Draw Command sequence (`resources/figures/`),
+   second and writes a Pebble Draw Command sequence (`shared/figures/`),
    which the watch's own code loads and draws. They are not GIFs or bitmaps.
    Points are 13.3 fixed point, 4 times larger than drawn. Joints are lines with
    round ends (two equal points make a dot), because PDC circles only have
@@ -126,7 +137,7 @@ aplite (Pebble classic) is left out for now. The owner tests on emery only.
    both sides, along rows and columns (`graphics_capture_frame_buffer`).
 4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
    the work; its end starts the next part. Pausing unschedules it.
-5. **Pause**: the dots are a tile (`resources/images/dots_*.png`) over the whole screen in
+5. **Pause**: the dots are a tile (`shared/images/dots_*.png`) over the whole screen in
    the background colour, so they only show on the frame. Drawing lines instead was too slow:
    the buttons stopped responding. A new `ActionBarLayer` each time. One that is removed while its
    button is down keeps that icon nudged when it is shown again.
@@ -134,10 +145,17 @@ aplite (Pebble classic) is left out for now. The owner tests on emery only.
    message when saved and whenever the watch app opens. The custom workouts are
    one byte array; its layout is in `workouts.c`, and `custom.js` writes it.
    Limits (10 workouts, 30 exercises, 3000 bytes) are in both.
-7. **Settings page**: Clay can't add sections while the page is open, so the
+7. **Settings page**: `config.js` makes the page for each app; only Work It's has custom
+   workouts. Clay can't add sections while the page is open, so the
    page always has 10 workout sections and `page-script.js` hides the unused ones.
+8. **Sharing**: each app has symbolic links to `shared/`. `ALL_WORKOUTS` in an app's
+   `app_config.h` says whether it has all exercises or only the 7-Minute Workout's; the figures
+   in its `package.json` must match, and `tools/export-figures.py` writes them. JavaScript in
+   `shared/js` can't `require` Clay (it looks from the real folder), so the app passes it on.
 
 ## Commands
+
+Run them in the app's folder, `apps/7-min-workout` or `apps/work-it`.
 
 ```bash
 # Build the app for all platforms
@@ -188,7 +206,7 @@ The `--vnc` flag enables a VNC-based display backend that doesn't require X11.
 ## Project Structure
 
 ```
-src/, resources/, tools/, test/ - see the table "Files" in README.md
+apps/, shared/, tools/, test/ - see the table "Files" in README.md
 notes/preferences.md - The owner's preferences, the same in every PET Projects app
 design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups

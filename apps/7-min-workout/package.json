@@ -1,0 +1,138 @@
+{
+  "name": "7-min-workout",
+  "author": "PET Projects",
+  "version": "0.3.0",
+  "keywords": [
+    "pebble-app"
+  ],
+  "private": true,
+  "dependencies": {
+    "@rebble/clay": "^1.1.0"
+  },
+  "pebble": {
+    "displayName": "7 Min Workout",
+    "uuid": "dcfa00cc-a87f-49c3-bc38-6af97e05f994",
+    "sdkVersion": "3",
+    "enableMultiJS": true,
+    "targetPlatforms": [
+      "basalt",
+      "chalk",
+      "diorite",
+      "emery",
+      "flint",
+      "gabbro"
+    ],
+    "watchapp": {
+      "watchface": false
+    },
+    "capabilities": [
+      "configurable"
+    ],
+    "messageKeys": [
+      "REST",
+      "CLOCK",
+      "MOVE_PAUSED",
+      "WORKOUTS"
+    ],
+    "resources": {
+      "media": [
+        {
+          "type": "bitmap",
+          "name": "IMAGE_MENU_ICON",
+          "file": "images/menu_icon.png",
+          "menuIcon": true
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_PREVIOUS",
+          "file": "images/shared/music_icon_skip_backward.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_RESUME",
+          "file": "images/shared/music_icon_play.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "ICON_NEXT",
+          "file": "images/shared/music_icon_skip_forward.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "DOTS_WHITE",
+          "file": "images/shared/dots_white.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "DOTS_BLACK",
+          "file": "images/shared/dots_black.png"
+        },
+        {
+          "type": "raw",
+          "name": "CONFIRM_SEQUENCE",
+          "file": "images/shared/confirm_sequence.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_JUMPING_JACKS",
+          "file": "figures/jumping_jacks.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WALL_SIT",
+          "file": "figures/wall_sit.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PUSH_UPS",
+          "file": "figures/push_ups.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CRUNCHES",
+          "file": "figures/crunches.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STEP_UPS",
+          "file": "figures/step_ups.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SQUATS",
+          "file": "figures/squats.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TRICEPS_DIPS",
+          "file": "figures/triceps_dips.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PLANK",
+          "file": "figures/plank.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HIGH_KNEES",
+          "file": "figures/high_knees.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_LUNGES",
+          "file": "figures/lunges.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PUSH_UP_AND_ROTATION",
+          "file": "figures/push_up_and_rotation.pdc"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_PLANK",
+          "file": "figures/side_plank.pdc"
+        }
+      ]
+    }
+  }
+}

@@ -1,8 +1,8 @@
-// Tests for src/pkjs/custom.js: node test/custom-test.js
+// Tests for shared/js/custom.js: node test/custom-test.js
 
 var assert = require('assert');
-var custom = require('../src/pkjs/custom');
-var list = require('../src/pkjs/exercise-list');
+var custom = require('../shared/js/custom');
+var list = require('../shared/js/exercise-list');
 
 function parsed(line) {
   var e = custom.parseLine(line);

@@ -1,0 +1,105 @@
+// The phone side: shows the settings page, remembers what was set, and sends it to the
+// watch when it is saved and every time the watch app opens. Each app starts it from its
+// src/pkjs/index.js.
+
+var makeConfig = require('./config');
+var textareaComponent = require('./textarea');
+var pageScript = require('./page-script');
+var custom = require('./custom');
+
+var STORAGE_KEY = 'settings';
+// clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
+// workouts: [{ name, exercises }]
+var DEFAULTS = { rest: 10, clock: 1, movePaused: false, workouts: [] };
+
+function load() {
+  var stored = {};
+  try {
+    stored = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {};
+  } catch (e) {
+    console.log('Could not read the stored settings: ' + e);
+  }
+  var settings = {};
+  Object.keys(DEFAULTS).forEach(function(key) {
+    settings[key] = stored[key] === undefined ? DEFAULTS[key] : stored[key];
+  });
+  settings.clock = Number(settings.clock);  // true becomes 1, and false 0
+  return settings;
+}
+
+function send(triesLeft) {
+  var settings = load();
+  Pebble.sendAppMessage({
+    REST: settings.rest,
+    CLOCK: settings.clock,
+    MOVE_PAUSED: settings.movePaused ? 1 : 0,
+    WORKOUTS: custom.packWorkouts(settings.workouts)
+  }, function() {}, function() {
+    if (triesLeft > 0) {
+      setTimeout(function() { send(triesLeft - 1); }, 500);
+    } else {
+      console.log('The watch app is not open; it gets the settings when it opens');
+    }
+  });
+}
+
+// app: { name, customWorkouts: true or false }
+// Clay, Pebble's settings kit, comes from the app, because it isn't found from this folder.
+module.exports = function(Clay, app) {
+  // We open and close the page ourselves, because the workouts are packed for the watch first.
+  var clay = new Clay(makeConfig(app), pageScript, { autoHandleEvents: false });
+  clay.registerComponent(textareaComponent);
+
+  Pebble.addEventListener('ready', function() {
+    send(3);
+  });
+
+  Pebble.addEventListener('showConfiguration', function() {
+    var settings = load();
+    var values = {
+      REST: String(settings.rest),
+      CLOCK: String(settings.clock),
+      MOVE_PAUSED: settings.movePaused
+    };
+    for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
+      var workout = settings.workouts[i] || { name: '', exercises: '' };
+      values['NAME' + i] = workout.name;
+      values['EXERCISES' + i] = workout.exercises;
+      values['ADD' + i] = '';
+    }
+    clay.setSettings(values);
+    Pebble.openURL(clay.generateUrl());
+  });
+
+  Pebble.addEventListener('webviewclosed', function(e) {
+    if (!e || !e.response) {
+      return;  // closed without saving
+    }
+    var page;
+    try {
+      page = clay.getSettings(e.response, false);
+    } catch (error) {
+      console.log('Could not read the settings page: ' + error);
+      return;
+    }
+    function value(key) {
+      return page[key] && page[key].value !== undefined ? page[key].value : '';
+    }
+    var workouts = [];
+    for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
+      var workout = { name: value('NAME' + i).trim(), exercises: value('EXERCISES' + i) };
+      if (workout.name || workout.exercises.trim()) {
+        workouts.push(workout);
+      }
+    }
+    var rest = parseInt(value('REST'), 10);
+    var clock = parseInt(value('CLOCK'), 10);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      rest: rest >= 0 ? rest : DEFAULTS.rest,
+      clock: clock >= 0 ? clock : DEFAULTS.clock,
+      movePaused: Boolean(value('MOVE_PAUSED')),
+      workouts: workouts
+    }));
+    send(3);
+  });
+};
