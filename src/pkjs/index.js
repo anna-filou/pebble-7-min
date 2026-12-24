@@ -12,8 +12,9 @@ var clay = new Clay(clayConfig, pageScript, { autoHandleEvents: false });
 clay.registerComponent(textareaComponent);
 
 var STORAGE_KEY = 'settings';
+// clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
 // workouts: [{ name, exercises }]
-var DEFAULTS = { rest: 10, clock: true, movePaused: false, workouts: [] };
+var DEFAULTS = { rest: 10, clock: 1, movePaused: false, workouts: [] };
 
 function load() {
   var stored = {};
@@ -26,6 +27,7 @@ function load() {
   Object.keys(DEFAULTS).forEach(function(key) {
     settings[key] = stored[key] === undefined ? DEFAULTS[key] : stored[key];
   });
+  settings.clock = Number(settings.clock);  // true becomes 1, and false 0
   return settings;
 }
 
@@ -33,7 +35,7 @@ function send(triesLeft) {
   var settings = load();
   Pebble.sendAppMessage({
     REST: settings.rest,
-    CLOCK: settings.clock ? 1 : 0,
+    CLOCK: settings.clock,
     MOVE_PAUSED: settings.movePaused ? 1 : 0,
     WORKOUTS: custom.packWorkouts(settings.workouts)
   }, function() {}, function() {
@@ -53,7 +55,7 @@ Pebble.addEventListener('showConfiguration', function() {
   var settings = load();
   var values = {
     REST: String(settings.rest),
-    CLOCK: settings.clock,
+    CLOCK: String(settings.clock),
     MOVE_PAUSED: settings.movePaused
   };
   for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
@@ -88,9 +90,10 @@ Pebble.addEventListener('webviewclosed', function(e) {
     }
   }
   var rest = parseInt(value('REST'), 10);
+  var clock = parseInt(value('CLOCK'), 10);
   localStorage.setItem(STORAGE_KEY, JSON.stringify({
     rest: rest >= 0 ? rest : DEFAULTS.rest,
-    clock: Boolean(value('CLOCK')),
+    clock: clock >= 0 ? clock : DEFAULTS.clock,
     movePaused: Boolean(value('MOVE_PAUSED')),
     workouts: workouts
   }));

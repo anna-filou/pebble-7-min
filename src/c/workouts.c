@@ -95,8 +95,13 @@ static const BuiltIn s_built_in[] = {
 
 #define DEFAULT_REST 10
 
+// When the clock is shown. The numbers are the same in config.js.
+#define CLOCK_NEVER 0
+#define CLOCK_ALWAYS 1
+#define CLOCK_PAUSED 2
+
 static int s_rest = DEFAULT_REST;
-static int s_clock = 1;
+static int s_clock = CLOCK_ALWAYS;
 static int s_move_paused = 0;
 static uint8_t *s_custom;
 static int s_custom_size;
@@ -219,8 +224,8 @@ int workouts_rest_seconds(void) {
   return s_rest;
 }
 
-bool workouts_show_clock(void) {
-  return s_clock != 0;
+bool workouts_show_clock(bool paused) {
+  return s_clock == CLOCK_PAUSED ? paused : s_clock != CLOCK_NEVER;
 }
 
 bool workouts_move_paused(void) {

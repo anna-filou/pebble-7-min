@@ -7,8 +7,8 @@
 // Work is black on white, and rest is white on black.
 //
 // The strip at the top has the clock and the time left in minutes and seconds (on round
-// screens, the time left is at the bottom). Without the strip, as set on the phone, only the
-// minutes left are shown, in the corner.
+// screens, the time left is at the bottom). The phone sets when it is there: always, only while
+// paused, or never. Without it, only the minutes left are shown, in the corner.
 //
 // A workout opens paused at its first exercise, with the figure moving, so there is time to
 // look, and the action bar shows what the buttons do: UP and DOWN go one part back or ahead,
@@ -89,7 +89,7 @@ static int s_index;            // the exercise now, or the next one during a res
 static bool s_resting;
 static bool s_paused;
 static bool s_started;         // false until SELECT starts the workout
-static bool s_clock;           // whether the time and date are at the top
+static bool s_clock;           // whether the strip is there now
 static uint32_t s_duration;    // of this part, in milliseconds
 static uint32_t s_elapsed;
 static uint32_t s_start;       // s_elapsed when the animation started (after a pause, not 0)
@@ -505,6 +505,7 @@ static void prv_remove_action_bar(void) {
 static void prv_set_paused(bool paused) {
   prv_stop();
   s_paused = paused;
+  s_clock = workouts_show_clock(paused);
   if (paused) {
     // A new one each time: a bar that is taken away while its button is down keeps that
     // icon in its pressed place.
@@ -519,7 +520,7 @@ static void prv_set_paused(bool paused) {
     prv_remove_action_bar();
     window_set_click_config_provider(s_window, prv_running_clicks);
   }
-  prv_show();  // the action bar takes a part of the width
+  prv_show();  // the action bar takes a part of the width, and the clock of the height
 }
 
 static void prv_pause_click(ClickRecognizerRef recognizer, void *context) {
@@ -573,7 +574,6 @@ static void prv_load(Window *window) {
   s_dots_black = gbitmap_create_with_resource(RESOURCE_ID_DOTS_BLACK);
 
   s_count = workouts_get_exercises(s_workout, s_exercises);
-  s_clock = workouts_show_clock();
   s_index = 0;
   s_resting = false;
   s_duration = 1000 * s_exercises[0].seconds;

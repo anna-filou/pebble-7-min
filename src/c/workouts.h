@@ -29,7 +29,8 @@ void workouts_get_info(int workout, WorkoutInfo *info);
 int workouts_get_exercises(int workout, Exercise *exercises);
 
 int workouts_rest_seconds(void);
-bool workouts_show_clock(void);    // the time and date above a running workout
+// Whether the time and the time left are above a workout, while it is paused or running.
+bool workouts_show_clock(bool paused);
 bool workouts_move_paused(void);   // figures keep moving during a pause
 
 // New settings from the phone. Returns whether anything changed.

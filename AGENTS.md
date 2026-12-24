@@ -46,7 +46,8 @@ store listing). The figures are our own drawings; don't copy its artwork.
   grey, to stand apart from the action bar.
 - The strip during a workout: the time in bold on the left, the time left in the whole workout
   on the right in regular weight. On round screens, the time is at the top and the time left
-  at the bottom. The strip is a setting; without it, "8 min" is in the corner. In the list,
+  at the bottom. The strip is a setting (always, only when paused, never); without it, "8 min" is in the
+  corner. In the list,
   the time and the date are centred (on round screens, the time alone).
 - A workout opens paused at its first exercise, with the figure moving, so people see the
   exercise and what the buttons do. No countdown before the start. In later pauses the figure

@@ -73,12 +73,18 @@ var config = [
         options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
       },
       {
-        type: 'toggle',
+        type: 'select',
         messageKey: 'CLOCK',
         label: 'Show the clock',
-        description: 'The time, and the time left in the workout. Off leaves more room for ' +
-                     'the figure, and shows only the minutes&nbsp;left.',
-        defaultValue: true
+        description: 'The time, and the time left in the workout. Without it, the figure is ' +
+                     'larger, and only the minutes left are&nbsp;shown.',
+        defaultValue: '1',
+        // The same numbers as in workouts.c.
+        options: [
+          { label: 'Always', value: '1' },
+          { label: 'Only when paused', value: '2' },
+          { label: 'Never', value: '0' }
+        ]
       },
       {
         type: 'toggle',

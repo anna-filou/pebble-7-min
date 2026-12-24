@@ -40,7 +40,8 @@ name in large type. A thick frame shows the time that is left.
 ## Settings (on the phone)
 
 - **Rest between exercises:** 10 seconds, or none to 60.
-- **Show the clock:** without it, the figure is larger, and only the minutes left are shown.
+- **Show the clock:** always, only when paused, or never. Without it, the figure is larger, and
+  only the minutes left are shown.
 - **Keep moving while paused:** the figure goes on showing the exercise. Off by default, to
   save the battery.
 - **Add custom workout:** a name, and the exercises, one per line. A number at the end of a
