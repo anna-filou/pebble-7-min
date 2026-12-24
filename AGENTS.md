@@ -25,7 +25,11 @@ store listing). The figures are our own drawings; don't copy its artwork.
 
 ## Workouts
 
-- 7-Minute Workout ("Classic" in the code): 12 exercises, 30 s each, 10 s rest.
+- 7-Minute Workout ("Classic" in the code): 12 exercises, 30 s each, 10 s rest. The
+  side plank is two steps of 15 s, left and right, so there is a rest to turn over
+  (the owner's request). 8:00 in all. The arms take turns in the push-up and rotation. The 2013
+  paper (Klika and Jordan, ACSM's Health & Fitness Journal) couldn't be read from here;
+  summaries say 30 s for each exercise and nothing clear about the side plank's sides.
 - 7-Minute Advanced (New York Times; confirmed by the owner from the article's chart),
   in order: reverse lunge, elbow to instep with rotation, alternating sides
   (30 s); lateral pillar bridge, left (30); push-up to row to burpee (60);
@@ -48,7 +52,7 @@ store listing). The figures are our own drawings; don't copy its artwork.
   exercise and what the buttons do. No countdown before the start. In later pauses the figure
   stands still to save the battery, unless a setting keeps it moving.
 - Built-in workouts are called "7-Minute ..." and show no minutes in the list: with the rests
-  they take almost 8, which looks wrong in an app of this name.
+  they take about 8, which looks wrong in an app of this name.
 - The launcher icon and the store icon show the same drawing.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their

@@ -42,7 +42,8 @@ static const Step s_classic[] = {
   { HIGH_KNEES, SIDE_NONE, 30 },
   { LUNGES, SIDE_NONE, 30 },
   { PUSH_UP_AND_ROTATION, SIDE_NONE, 30 },
-  { SIDE_PLANK, SIDE_NONE, 30 },
+  { SIDE_PLANK, SIDE_LEFT, 15 },   // one exercise, with a rest to turn over
+  { SIDE_PLANK, SIDE_RIGHT, 15 },
 };
 
 // The New York Times' advanced workout, with two dumbbells.
@@ -60,7 +61,7 @@ static const Step s_advanced[] = {
 
 typedef struct {
   const char *name;
-  const char *summary;         // without minutes: with the rests, it is almost 8
+  const char *summary;         // without minutes: with the rests, it is about 8
   const Step *steps;
   uint8_t count;
 } BuiltIn;

@@ -31,7 +31,8 @@ name in large type. A thick frame shows the time that is left.
 
 ## Workouts
 
-- **7-Minute Workout:** 12 exercises of 30 seconds.
+- **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,
+  with a rest between them to turn over.
 - **7-Minute Advanced:** 9 steps of 30 or 60 seconds with two dumbbells, after the New York
   Times' advanced 7-minute workout.
 - **Your own:** up to 10, written on the phone.

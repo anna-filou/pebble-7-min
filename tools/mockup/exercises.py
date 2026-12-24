@@ -40,7 +40,8 @@ AL=('a',97,84)
 lu=[K((38,HY),UP,AL,AL,(38,FL),(38,FL),.3,.12),K((44,HY+2),UP,AL,AL,(62,83),(38,FL),.35),K((62,70),UP,AL,AL,(83,FL),(37,88.5),.4,.18),K((46,HY+3),UP,AL,AL,(64,83),(38,FL),.3)]
 M['Lunges']=Move(lu+[swap(q) for q in lu],'aapp',knee=-1)
 pr=K(hi,ha,(34,HAND),(34,HAND),(98,88.5),(98,88.5),.6,.05,head=ha-4)
-M['Push-up and rotation']=Move([pr,P(lo,la,t=.55,head=la+4),dict(pr,t=.6),K(hi,ha,R(274),(34,HAND),(98,88.5),(98,88.5),.6,.4,head=ha-4)],'vppp',elbow=-1)
+pt=[pr,P(lo,la,t=.55,head=la+4),dict(pr,t=.6),K(hi,ha,R(274),(34,HAND),(98,88.5),(98,88.5),.6,.4,head=ha-4)]
+M['Push-up and rotation']=Move(pt+[swap(q) for q in pt],'vvpp',elbow=-1)   # the arms take turns
 class SidePlank:
     """The front view of a standing figure, tipped onto its side: the chest faces the viewer.
     top: hip, up or along (the free arm). fore: side or front (the forearm on the floor)."""
