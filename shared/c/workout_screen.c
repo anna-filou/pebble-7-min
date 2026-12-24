@@ -36,6 +36,7 @@
 
 #include <pebble.h>
 
+#include "app_config.h"
 #include "clock_strip.h"
 #include "done_screen.h"
 #include "figure.h"
@@ -315,14 +316,21 @@ static bool prv_figure_room(int y, int *left, int *right) {
 #endif
 }
 
-static int prv_measure_name(const char *font, int top) {
+static int prv_measure_text(const char *text, const char *font, int top) {
   GTextAttributes *attributes = prv_text_attributes();
   const int height = graphics_text_layout_get_content_size_with_attributes(
-      s_exercises[s_index].name, fonts_get_system_font(font),
+      text, fonts_get_system_font(font),
       prv_text_box(top, PBL_DISPLAY_HEIGHT), GTextOverflowModeWordWrap, GTextAlignmentCenter,
       attributes).h;
   graphics_text_attributes_destroy(attributes);
   return height;
+}
+
+// Loads the figure in the largest size that fits under the name.
+static Figure *prv_load_figure(const Exercise *exercise) {
+  return figure_create(exercise->figure, exercise->mirror, s_resting,
+                       s_name_top + s_name_height + FIGURE_SPACE,
+                       prv_bottom() - (s_bar ? BAR_FIGURE_SPACE : 2), prv_figure_room);
 }
 
 // Works out the layout for this part, and loads the figure in the size that fits. Called
@@ -335,9 +343,9 @@ static void prv_layout(void) {
 
   s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : 0);
   s_name_font = NAME_FONT;
-  s_name_height = prv_measure_name(s_name_font, s_name_top);
+  s_name_height = prv_measure_text(exercise->name, s_name_font, s_name_top);
   if (s_name_height > NAME_ONE_LINE && exercise->figure) {
-    const int small_height = prv_measure_name(SMALL_NAME_FONT, s_name_top);
+    const int small_height = prv_measure_text(exercise->name, SMALL_NAME_FONT, s_name_top);
     if (small_height <= NAME_ONE_LINE || s_name_height > NAME_MOST_HEIGHT) {
       s_name_font = SMALL_NAME_FONT;
       s_name_height = small_height;
@@ -347,9 +355,21 @@ static void prv_layout(void) {
   s_number_width = prv_measure_number();
 #endif
   if (exercise->figure) {
-    s_figure = figure_create(exercise->figure, exercise->mirror, s_resting,
-                             s_name_top + s_name_height + FIGURE_SPACE,
-                             prv_bottom() - (s_bar ? BAR_FIGURE_SPACE : 2), prv_figure_room);
+    s_figure = prv_load_figure(exercise);
+    if (ALL_WORKOUTS && !s_figure && s_resting) {
+      // The name leaves no room for the figure. The exercise itself shows the whole name, so
+      // here it gets one line if that helps, and the end of it becomes "...". Not in 7 Min
+      // Workout, which stays as it is.
+      const char *whole_font = s_name_font;
+      const int whole_height = s_name_height;
+      s_name_font = SMALL_NAME_FONT;
+      s_name_height = prv_measure_text("A", s_name_font, s_name_top);
+      s_figure = prv_load_figure(exercise);
+      if (!s_figure) {
+        s_name_font = whole_font;
+        s_name_height = whole_height;
+      }
+    }
   }
   layer_mark_dirty(s_layer);
 }
@@ -474,7 +494,7 @@ static void prv_draw_progress(GContext *ctx) {
 static void prv_draw_text(GContext *ctx, const char *text, const char *font, int top, int height) {
   GTextAttributes *attributes = prv_text_attributes();
   graphics_draw_text(ctx, text, fonts_get_system_font(font), prv_text_box(top, height),
-                     GTextOverflowModeWordWrap, GTextAlignmentCenter, attributes);
+                     GTextOverflowModeTrailingEllipsis, GTextAlignmentCenter, attributes);
   graphics_text_attributes_destroy(attributes);
 }
 

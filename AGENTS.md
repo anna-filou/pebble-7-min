@@ -129,6 +129,8 @@ its artwork.
   older and show it the wrong way round.
 - The rest screen shows the next exercise clearly: "NEXT" in bold capitals, its name and
   figure, in the same layout as the work screen.
+  In Work It, if a long name leaves no room for the figure there (small screens), it gets one line,
+  ending in "...".
 - Rest: 5 s by default, a setting on the phone.
 - Buttons: DOWN goes to the next part and UP to the one before, also while running
   (exercise, rest, exercise...). SELECT pauses.
@@ -250,8 +252,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        frame.py (12 and 13), square.py (14 to 17),
                        bar.py (18 to 21), plain.py (22 and 23),
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
-                       30 to 36 are made of screenshots of test builds (35 and 36: the whole
-                       7-Minute Workout, moving)
+                       30 to 37 are made of screenshots of test builds (35 and 36: the whole
+                       7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time)
 design/exercises.md  - Proposed exercises for Work It's random workouts, as text
 ```
 

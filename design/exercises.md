@@ -14,13 +14,12 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Push-up and rotation | | Has a figure |
 | Triceps dips | On a chair | Has a figure |
 | Plank with arm lift | | Has a figure |
-| Wide push-ups | Hands wider than the shoulders | |
-| Diamond push-ups | Hands together under the chest | |
-| Pike push-ups | Hips high, head towards the floor | |
 | Shoulder taps | In a push-up position, tap the opposite shoulder, taking turns | |
 | Inchworms | Bend down, walk the hands out to a plank, and back | |
 | Supermans | On the stomach, lift arms and legs | |
 | Arm circles | Arms out to the sides, small circles | |
+| Reverse plank | Face up, on hands and heels, body straight | Holds still |
+| Overhead arm claps | Arms out, clap over the head | |
 
 ## Lower body
 
@@ -32,12 +31,12 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Step-ups | On a chair | Has a figure |
 | Reverse lunge and twist | | Has a figure |
 | Side lunges | Wide step to one side, taking turns | |
-| Sumo squats | Feet wide, toes out | |
-| Curtsy lunges | Step behind the other leg, taking turns | |
 | Glute bridges | On the back, lift the hips | |
 | Calf raises | Up on the toes and down | |
 | Donkey kicks | On hands and knees, push one foot up to the ceiling | L/R |
 | Side leg raises | Lying on the side, lift the top leg | L/R |
+| Good mornings | Hands behind the head, bend forward with a straight back | |
+| Fire hydrants | On hands and knees, lift one bent knee to the side | L/R |
 
 ## Core
 
@@ -54,6 +53,9 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Heel touches | On the back, knees bent, reach for each heel | |
 | Dead bug | On the back, lower the opposite arm and leg | |
 | Bird dog | On hands and knees, reach out the opposite arm and leg | |
+| Hollow body | On the back, arms and legs just off the floor | Holds still |
+| In and out abs | Sitting, pull the knees in and push them out | |
+| Standing side crunches | Standing, elbow to the knee of the same side, taking turns | |
 
 ## Cardio
 
@@ -67,8 +69,12 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Skaters | Leap from side to side | |
 | Jump squats | Squat, then jump | |
 | Plank jacks | In a plank, jump the feet out and in | |
-| Fast feet | Low squat, quick small steps | |
 | Shadow boxing | Punches in the air, taking turns | |
+| Front kicks | Kick forward, taking turns | |
+| Jump rope hops | Small hops, turning a rope that isn't there | |
+| Step touch | Step to the side, feet together, and back | |
+| Steam engine | Hands behind the head, elbow to the opposite knee, taking turns | |
+| Windmill | Feet wide, hand to the opposite foot, taking turns | |
 
 ## Stretching
 
@@ -89,22 +95,24 @@ means that it is already in the apps. **L/R** means left and right, as two steps
 | Triceps stretch | One hand down the back, pull the elbow | Holds still, L/R |
 | Side bend | Standing, one arm over the head | Holds still, L/R |
 | Seated twist | Sitting, turn over one bent knee | Holds still, L/R |
+| Pigeon pose | One leg bent in front, the other straight back | Holds still, L/R |
+| Tree pose | On one leg, the other foot against it | Holds still, L/R |
+| Warrior II | Wide lunge, arms out to the sides | Holds still, L/R |
+| Neck stretch | Pull the head gently to one side | Holds still, L/R |
+| Chest stretch | Hands together behind the back, arms up | Holds still |
+| Thread the needle | On hands and knees, one arm under the body | Holds still, L/R |
 
-## More to choose from: Sworkit's library
+## Left out
 
-[Sworkit's exercise library](https://sworkit.com/exercises) had 909 names in December 2026. Most need
-equipment, are physiotherapy, or are the same exercise in small variations. Every exercise above is in
-it, sometimes under another name (Russian twists are "Mason Twist", heel touches are "Ankle Taps").
-These are the ones that need no equipment, look different from ours, and aren't above. The names are
-Sworkit's. * means left and right.
+Chosen from our first list (59 exercises) and 48 more from
+[Sworkit's library](https://sworkit.com/exercises), which has 909 names, mostly with equipment, physiotherapy
+or small variations.
 
-| Type | Exercises |
+| Why | Exercises |
 | --- | --- |
-| Upper body | Wall Push-ups, Archer Push-up, Spiderman Push-up, Dive Bomber Push-ups, Overhead Arm Clap, Reverse Plank, Bear Crawl, Crab Walk, Swimmer |
-| Lower body | Good Mornings, Single Leg Bridge\*, Fire Hydrant\*, Clam Shells\*, Chair Pose, Squat with Back Kick, Frog Jumps, Single Leg Squats |
-| Core | V Sit-up, Laying Toe Touch, Scissor Kicks, Hollow Body, In and Out Abs, Supine Windshield Wipers, Standing Side Crunch, Plank Knee Taps, Plank Walk Out |
-| Cardio | Running in Place, Star Jumps, Squat Jacks, Lunge Jumps, Front Kicks, Skipping, Jump Rope Hops, Step Touch, Side Shuffle, Steam Engine, Windmill |
-| Stretching | Pigeon Pose\*, Tree Pose\*, Warrior II\*, Triangle\*, Happy Baby Pose, Neck Stretch, Chest Stretch, Bridge Pose, Wide Leg Forward Fold, Thread The Needle, Lower Trunk Rotation |
+| Almost the same as one in the list | Wide push-ups, diamond push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
+| Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, single leg squats, V sit-ups, supine windshield wipers, curtsy lunges, lunge jumps, frog jumps |
+| Needs room to move | Bear crawl, crab walk, side shuffle |
 
 ## How a workout is put together (proposal)
 
@@ -117,4 +125,4 @@ Sworkit's. * means left and right.
 ## Room for the figures
 
 The Pebble store allows 256 KB of resources. The 18 figures take 32 KB (they were 149 KB before they
-were packed), and a simple moving exercise takes 1 to 2 KB. So about 100 exercises fit, all moving.
+were packed), and a simple moving exercise takes 1 to 2 KB. So all of these fit, moving.
