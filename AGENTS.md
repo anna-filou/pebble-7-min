@@ -110,7 +110,9 @@ its artwork.
   figures have none. In the chest stretch they show which side is the front.
 - From the owner's corrections: elbows bend the way a person's do; what is in front must not change
   abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
-  and down; in the skater the hand reaches the opposite foot; the side bend has one hand on the hip.
+  and down; in the skater the opposite arm and leg go together; the side bend has one hand on the hip; the
+  pigeon pose is seen from the front, so the bent leg's foot clearly points inwards; a far arm starts
+  behind the legs, and both arms are in front when they come to the near side.
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
   rounds of odd figures). Nearly all figures were compared with photos, and 22 are traced from them: `Traced` in
   `body.py`, with points in the photo's pixels. Sources that a cloud session can reach: the exercise videos on

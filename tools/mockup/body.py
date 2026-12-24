@@ -181,12 +181,13 @@ class Traced(Move):
                 if 'P' in J:o.append(('line',[P,p],WL,0,0))
             elif n in 'Aa':limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
             else:
-                a='KFX' if n=='L' else 'kfx'
+                a='KFX' if n=='L' else 'kfx';leg=[('line',[P if n=='L' else p,J[a[0]],J[a[1]]],WL)]
                 if a[2] in J:          # the foot starts a bit nearer to the sole, so the sole is flat
                     (kx,ky),(fx,fy),(tx,ty)=(J[i] for i in a);l=math.hypot(tx-fx,ty-fy);u,v=(ty-fy)/l,(fx-tx)/l
                     if u*(kx-fx)+v*(ky-fy)>0:u,v=-u,-v
-                    g_=(WL-s.foot)/2;limb([(fx+u*g_,fy+v*g_),(tx,ty)],s.foot,e)
-                limb([P if n=='L' else p,J[a[0]],J[a[1]]],WL,e)
+                    g_=(WL-s.foot)/2;leg.insert(0,('line',[(fx+u*g_,fy+v*g_),(tx,ty)],s.foot))
+                if e:o+=[(*q,1,1.4) for q in leg]
+                o+=[(*q,0,0) for q in leg]
         return [(k,[(100-x,y) for x,y in q],w,c,e) for k,q,w,c,e in o] if mirror else o
 class Turned:
     """A move seen from the front, on its side on the floor, with the head to the right."""
