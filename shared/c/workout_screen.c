@@ -12,8 +12,9 @@
 // - The strip at the top, with the clock and the time left in minutes and seconds (on round
 //   screens, the time left is at the bottom): always, only while paused, or never. Without it,
 //   only the minutes left are shown, in the corner.
-// - A thin bar at the top for the whole workout, which fills from left to right. On round
-//   screens with the ring, it is a thin second ring instead, filling clockwise.
+// - A thin bar for the whole workout, which fills from left to right. It is under the clock, or
+//   at the top without one. On round screens with the ring, it is a thin second ring instead,
+//   filling clockwise.
 // - The colour of the frame or bar during an exercise. The thin bar is one shade lighter, since
 //   the exercise matters most.
 // - The seconds left in this part in the corner, instead of the minutes left in all. With the
@@ -24,6 +25,9 @@
 // and SELECT resumes. While it runs, there is no action bar, but UP and DOWN do the same.
 // SELECT pauses, and so does BACK, so one wrong press doesn't end a workout; while paused,
 // BACK leaves.
+//
+// The watch counts the end of an exercise down: a mild buzz 2 seconds before, another 1 second
+// before, and a strong one at the end.
 //
 // One Animation as long as the part keeps the time, and its end starts the next part. While
 // paused, another one may move the figure (prv_run_figure).
@@ -53,8 +57,10 @@
 #define BAR_SIDE_SPACE 8                 // from the edge of the screen to the text and figure
 #define BAR_FIGURE_SPACE 4               // between the figure and the bar
 
-// How much of the whole workout is done: a bar along the top, or a second ring.
-#define PROGRESS PBL_IF_RECT_ELSE(LARGE ? 8 : 5, LARGE ? 20 : 15)  // the bar's height
+// How much of the whole workout is done: a bar, or a second ring. The bar is higher at the top of
+// the screen than under the clock, because the edge of the watch hides some of it from the side.
+#define PROGRESS (LARGE ? 8 : 5)         // the bar's height under the clock
+#define PROGRESS_ALONE PBL_IF_RECT_ELSE(LARGE ? 12 : 8, LARGE ? 20 : 15)  // without the clock
 #define PROGRESS_SPACE (LARGE ? 5 : 3)   // between it and the frame
 #define PROGRESS_RING (LARGE ? 6 : 4)    // the ring's thickness
 
@@ -161,29 +167,39 @@ static int prv_bottom(void) {
   return PBL_DISPLAY_HEIGHT - (s_bar ? BAR : FRAME + prv_second_ring());
 }
 
-// The top of the clock, under the progress bar. On round screens, it is inside the ring, or as
-// far down without one.
+// Whether the progress is a bar, not a second ring.
+static bool prv_has_progress_bar(void) {
+  return s_progress && PBL_IF_ROUND_ELSE(s_bar, true);
+}
+
+// The top of the clock. On round screens, it is inside the ring, and as far down without one, but
+// higher if the progress bar is under it.
 static int prv_clock_top(void) {
-#if defined(PBL_ROUND)
-  const int bar = s_progress && s_bar ? PROGRESS + SIDE_SPACE : 0;
-  return bar > FRAME ? bar : FRAME + prv_second_ring();
-#else
-  return s_progress ? PROGRESS : 0;
-#endif
+  return PBL_IF_ROUND_ELSE(prv_has_progress_bar() ? 2 : FRAME + prv_second_ring(), 0);
+}
+
+static GRect prv_progress_box(void) {
+  return GRect(0, s_clock ? prv_clock_top() + CLOCK_STRIP_HEIGHT : 0, prv_width(),
+               s_clock ? PROGRESS : PROGRESS_ALONE);
 }
 
 #if defined(PBL_RECT)
-// The top of the frame, under the clock.
+// The top of the frame, under the clock and the progress bar.
 static int prv_frame_top(void) {
-  if (s_clock) {
-    return prv_clock_top() + CLOCK_STRIP_HEIGHT;
+  if (prv_has_progress_bar()) {
+    const GRect box = prv_progress_box();
+    return box.origin.y + box.size.h + PROGRESS_SPACE;
   }
-  return prv_clock_top() + (s_progress ? PROGRESS_SPACE : 0);
+  return s_clock ? CLOCK_STRIP_HEIGHT : 0;
 }
 #endif
 
 static int prv_text_top(void) {
 #if defined(PBL_ROUND)
+  if (prv_has_progress_bar()) {
+    const GRect box = prv_progress_box();
+    return box.origin.y + box.size.h + SIDE_SPACE + TEXT_TOP;
+  }
   return prv_clock_top() + TEXT_TOP + (s_clock ? ROUND_CLOCK_HEIGHT : 0);
 #else
   return prv_frame_top() + (s_bar ? BAR_TOP_SPACE : FRAME) + TEXT_TOP;
@@ -438,13 +454,14 @@ static void prv_draw_progress(GContext *ctx) {
     return;
   }
 #endif
-  const int left = prv_bar_left(PROGRESS);
-  const int width = prv_width() - 2 * left;
-  const GRect bar = GRect(left, 0, width, PROGRESS);
+  GRect bar = prv_progress_box();
+  bar.origin.x = prv_bar_left(bar.origin.y + bar.size.h);
+  bar.size.w -= 2 * bar.origin.x;
   graphics_fill_rect(ctx, bar, 0, GCornerNone);
   graphics_context_set_compositing_mode(ctx, GCompOpSet);
   graphics_draw_bitmap_in_rect(ctx, s_resting ? s_sparse_dots_black : s_sparse_dots_white, bar);
-  graphics_fill_rect(ctx, GRect(left, 0, width * done / whole, PROGRESS), 0, GCornerNone);
+  bar.size.w = bar.size.w * done / whole;
+  graphics_fill_rect(ctx, bar, 0, GCornerNone);
 }
 
 // While paused, the frame is a pattern of dots that looks grey, so it stands apart from the
@@ -548,10 +565,24 @@ static void prv_show_frame(void) {
   layer_mark_dirty(s_layer);
 }
 
+// Whether this much time was left between two moments of this part ("before" is the earlier one).
+static bool prv_passed(uint32_t before, uint32_t left) {
+  return s_duration - before > left && s_duration - s_elapsed <= left;
+}
+
+// Apps can't set how strong a buzz is, but a short one feels milder.
+static void prv_buzz_mildly(void) {
+  static const uint32_t pattern[] = { 100 };
+  vibes_enqueue_custom_pattern((VibePattern) { .durations = pattern, .num_segments = 1 });
+}
+
 static void prv_update(Animation *animation, const AnimationProgress progress) {
   const uint32_t before = s_elapsed;
   s_elapsed = s_start + (uint32_t)((uint64_t)(s_duration - s_start) * progress /
                                    ANIMATION_NORMALIZED_MAX);
+  if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
+    prv_buzz_mildly();
+  }
   if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
     prv_show_frame();
   }

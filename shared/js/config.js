@@ -100,7 +100,7 @@ var duringAWorkout = [
         type: 'toggle',
         messageKey: 'PROGRESS',
         label: 'Show workout progress',
-        description: 'A thin bar at the top that fills up until the workout is&nbsp;done.',
+        description: 'A thin bar that fills up until the workout is&nbsp;done.',
         defaultValue: false
       },
       {

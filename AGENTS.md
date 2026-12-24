@@ -58,10 +58,15 @@ its artwork.
   empties from the left, and during a rest it fills from the left. Paused: dotted, like the frame.
 - "Colour of the countdown" is a setting: black (the default) or another colour that is dark
   enough to read on white (`shared/js/config.js`), without reds. Rests stay white on black.
-- "Show workout progress" is a setting, off by default: a thin bar at the top fills from the
+- "Show workout progress" is a setting, off by default: a thin bar fills from the
   left with the part of the whole workout that is done; what is left is dotted. It is one shade
   lighter than the countdown (dark grey for black), because the exercise matters most and must
-  stand out most. On round screens with the ring, it is a thin second ring.
+  stand out most. It is under the clock; without the clock it is at the top and thicker, because
+  the watch's edge hides a thin one from some angles. On round screens with the ring, it is a
+  thin second ring.
+- Buzzes: an exercise ends with a countdown of three, a second apart: mild, mild, and strong
+  exactly at the end. A rest ends with a double buzz. The SDK can't set the strength, so mild is
+  short (100 ms) and strong is long.
 - "Time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
   seconds are in the corner as a number alone. With the strip, both are shown (on round
   screens, only the seconds).

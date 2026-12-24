@@ -15,7 +15,8 @@ are planned.
   next. The frame starts full and empties counterclockwise from the top.
 - The top has the clock, and the time left in the whole workout. On round watches, the time
   left is at the bottom.
-- The watch buzzes twice when work starts, and once, longer, when a rest starts and at the end.
+- The watch counts the end of an exercise down: a short buzz 2 seconds before, another 1 second
+  before, and a long one at the end. It buzzes twice when the next exercise starts.
 - DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
   the next one, then to that exercise, and so on.
 - SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the workout. During a
@@ -38,8 +39,8 @@ are planned.
   an exercise, and grows during a rest.
 - **Colour of the countdown:** black, or one of seven other dark colours, during an exercise.
   Black-and-white watches always show black.
-- **Show workout progress:** a thin bar at the top that fills up until the workout is done, in
-  a lighter shade than the countdown. Off by default. On round watches with the ring, it is a
+- **Show workout progress:** a thin bar under the clock, or at the top without it, that fills up
+  until the workout is done, in a lighter shade than the countdown. Off by default. On round watches with the ring, it is a
   second, thin ring.
 - **Time left in:** the workout, in minutes, or the exercise or rest, in seconds.
 - **Show the clock:** always, only when paused, or never. Without it, the figure is larger, and
