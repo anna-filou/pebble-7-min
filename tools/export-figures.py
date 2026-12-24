@@ -1,7 +1,7 @@
 # Turns the drawn exercises (tools/mockup/exercises.py) into what the app uses:
 #
-#   shared/figures/*.pdc        one moving figure per exercise, in Pebble's own vector
-#                               format for animations (Pebble Draw Commands)
+#   shared/figures/*.bin        one moving figure per exercise: Pebble's own vector format
+#                               for animations (Pebble Draw Commands), packed
 #   shared/c/exercise_list.h    the exercises' names and figures, for the watch
 #   shared/js/exercise-list.js  the same names, for the settings page on the phone
 #   apps/*/package.json         the figures each app has (only that part is changed)
@@ -11,6 +11,7 @@
 # The figures are stored 4 times larger than they are drawn, because the watch scales
 # them to its screen (shared/c/figure.c). A person standing is about 104 units high.
 import json,math,os,struct,sys
+from itertools import groupby
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode=True
 sys.path.insert(0,ROOT+'/tools/mockup')
@@ -43,21 +44,44 @@ def commands(shapes):
         elif kind=='box':
             (a,b),(x,y)=pts;yield command([(a,b),(x,b),(x,y),(a,y)],c,0,True,True)
         elif kind=='taper':yield command(taper(pts,w),c,min(w)+e,True,True)
-def sequence(m):
+def film(m):
     n=max(1,round(m.period*FPS));frames=[]          # (commands, milliseconds)
     for i in range(n):
         ms=round((i+1)*m.period*1000/n)-round(i*m.period*1000/n);c=list(commands(m.shapes(i*m.period/n)))
         if frames and frames[-1][0]==c:frames[-1][1]+=ms     # nothing moved: the same frame, longer
         else:frames.append([c,ms])
-    data=struct.pack('<BBhhHH',1,0,100*SCALE,100*SCALE,1,len(frames))
-    for c,ms in frames:data+=struct.pack('<HH',ms,len(c))+b''.join(c)
-    return b'PDCS'+struct.pack('<I',len(data))+data
+    return frames
+def pack(frames):
+    """Much smaller than Pebble's own file, which has every shape again in every frame. Here the
+    shapes are there once, and then only how far each point moves. The watch turns it back into
+    exactly Pebble's file (prv_unpack in shared/c/figure.c).
+
+    The size of Pebble's file (2 bytes), its first 10 bytes, and then parts, each a run of frames
+    with the same shapes:
+      the number of frames, shapes and different points (1 byte each)
+      the first 9 bytes of each shape, which have its look and its number of points
+      which of the different points each point of the shapes is (1 byte each)
+      for each frame: its milliseconds (2 bytes), and how far each different point moved, x and y:
+        1 byte, or -128 and then 2 bytes if it is too far. The points start at 0,0."""
+    size=10+sum(4+sum(map(len,c)) for c,ms in frames)
+    out=struct.pack('<HBBhhHH',size,1,0,100*SCALE,100*SCALE,1,len(frames))
+    for looks,part in groupby(frames,key=lambda f:[c[:9] for c in f[0]]):
+        part=list(part)
+        paths=list(zip(*[[q for c in shapes for q in struct.iter_unpack('<hh',c[9:])] for shapes,ms in part]))
+        different=list(dict.fromkeys(paths));assert len(different)<=32     # MAX_DIFFERENT in figure.c
+        out+=bytes([len(part),len(looks),len(different)])+b''.join(looks)+bytes(map(different.index,paths))
+        for i,(shapes,ms) in enumerate(part):
+            out+=struct.pack('<H',ms)
+            for path in different:
+                for a,b in zip(path[i-1] if i else (0,0),path[i]):
+                    out+=struct.pack('<b',b-a) if abs(b-a)<128 else struct.pack('<bh',-128,b-a)
+    return out
 slug=lambda n:n.lower().replace(',','').replace('-','_').replace(' ','_')
 if __name__=='__main__':
     names=CLASSIC+[n for n in dict.fromkeys(a[0] for a in ADV) if n not in CLASSIC]
     total=0;os.makedirs(ROOT+'/shared/figures',exist_ok=True)
     for n in names:
-        d=sequence(M[n]);total+=len(d);open(ROOT+'/shared/figures/%s.pdc'%slug(n),'wb').write(d)
+        d=pack(film(M[n]));total+=len(d);open(ROOT+'/shared/figures/%s.bin'%slug(n),'wb').write(d)
         print('%-26s %4.1f s %6d bytes'%(n,M[n].period,len(d)))
     print('total',total)
     note='Made by tools/export-figures.py. Change the exercises there, not here.'
@@ -71,5 +95,5 @@ if __name__=='__main__':
         f.write(',\n'.join("  { name: '%s', sides: %s }"%(n,'true' if n in sided else 'false') for n in names)+'\n];\n')
     for app,members in (('7-min-workout',CLASSIC),('work-it',names)):
         path=ROOT+'/apps/%s/package.json'%app;package=json.load(open(path));resources=package['pebble']['resources']
-        resources['media']=[m for m in resources['media'] if not m['file'].startswith('figures/')]+[{'type':'raw','name':'FIGURE_'+slug(n).upper(),'file':'figures/%s.pdc'%slug(n)} for n in members]
+        resources['media']=[m for m in resources['media'] if not m['file'].startswith('figures/')]+[{'type':'raw','name':'FIGURE_'+slug(n).upper(),'file':'figures/%s.bin'%slug(n)} for n in members]
         with open(path,'w') as f:f.write(json.dumps(package,indent=2,ensure_ascii=False)+'\n')

@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.4.3",
+  "version": "0.4.4",
   "keywords": [
     "pebble-app"
   ],
@@ -75,92 +75,92 @@
         {
           "type": "raw",
           "name": "FIGURE_JUMPING_JACKS",
-          "file": "figures/jumping_jacks.pdc"
+          "file": "figures/jumping_jacks.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_WALL_SIT",
-          "file": "figures/wall_sit.pdc"
+          "file": "figures/wall_sit.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_PUSH_UPS",
-          "file": "figures/push_ups.pdc"
+          "file": "figures/push_ups.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_CRUNCHES",
-          "file": "figures/crunches.pdc"
+          "file": "figures/crunches.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_STEP_UPS",
-          "file": "figures/step_ups.pdc"
+          "file": "figures/step_ups.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_SQUATS",
-          "file": "figures/squats.pdc"
+          "file": "figures/squats.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_TRICEPS_DIPS",
-          "file": "figures/triceps_dips.pdc"
+          "file": "figures/triceps_dips.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_PLANK",
-          "file": "figures/plank.pdc"
+          "file": "figures/plank.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_HIGH_KNEES",
-          "file": "figures/high_knees.pdc"
+          "file": "figures/high_knees.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_LUNGES",
-          "file": "figures/lunges.pdc"
+          "file": "figures/lunges.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_PUSH_UP_AND_ROTATION",
-          "file": "figures/push_up_and_rotation.pdc"
+          "file": "figures/push_up_and_rotation.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_SIDE_PLANK",
-          "file": "figures/side_plank.pdc"
+          "file": "figures/side_plank.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_REVERSE_LUNGE_AND_TWIST",
-          "file": "figures/reverse_lunge_and_twist.pdc"
+          "file": "figures/reverse_lunge_and_twist.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_PUSH_UP_ROW_BURPEE",
-          "file": "figures/push_up_row_burpee.pdc"
+          "file": "figures/push_up_row_burpee.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_DEADLIFT_CURL_PRESS",
-          "file": "figures/deadlift_curl_press.pdc"
+          "file": "figures/deadlift_curl_press.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_PLANK_WITH_ARM_LIFT",
-          "file": "figures/plank_with_arm_lift.pdc"
+          "file": "figures/plank_with_arm_lift.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_SIDE_LUNGE_PRESS",
-          "file": "figures/side_lunge_press.pdc"
+          "file": "figures/side_lunge_press.bin"
         },
         {
           "type": "raw",
           "name": "FIGURE_BENT_OVER_ROW",
-          "file": "figures/bent_over_row.pdc"
+          "file": "figures/bent_over_row.bin"
         }
       ]
     }

@@ -41,7 +41,7 @@ there is a change in both.
 | `app.c` | Starting and stopping, messages from the phone, the clock's minutes |
 | `workouts.c` | The workouts: the built-in ones, and yours, kept on the watch |
 | `workout_screen.c` | A running workout: layout, frame, time, buttons |
-| `figure.c` | Loads a figure, fits it to the space on the screen, draws it |
+| `figure.c` | Loads and unpacks a figure, fits it to the space on the screen, draws it |
 | `clock_strip.c` | The strip with the time, on the list and during a workout |
 | `done_screen.c` | "Done" |
 | `exercise_list.h` | The exercises (made by `tools/export-figures.py`) |
@@ -54,7 +54,7 @@ there is a change in both.
 | `custom.js` | Reads your workouts and packs them for the watch |
 | `exercise-list.js` | The exercises, for the phone (made by `tools/export-figures.py`) |
 | **`shared/`** | **The rest** |
-| `figures/` | The moving figures, as Pebble vector animations (made by `tools/export-figures.py`) |
+| `figures/` | The moving figures, as packed Pebble vector animations (made by `tools/export-figures.py`) |
 | `images/` | Pebble's action bar icons, the dots of the progress bar, Pebble's star for "Done" |
 | `wscript` | The build script |
 | **Outside the apps** | |

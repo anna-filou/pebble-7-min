@@ -1,7 +1,8 @@
-// Moving figures. The files are Pebble Draw Command sequences (resources/figures/, made by
-// tools/export-figures.py), so the watch's own code loads and draws them. What this adds is
-// the size: the sequence is measured over all its frames and every point is scaled once,
-// right after loading, so one file serves every screen and every length of name.
+// Moving figures. They are Pebble Draw Command sequences, which the watch's own code draws. The
+// files (resources/figures/, made by tools/export-figures.py) are packed to a fifth of the size,
+// so this unpacks them. It also sets the size on the screen: the sequence is measured over all its
+// frames and every point is scaled once, right after loading, so one file serves every screen and
+// every length of name.
 
 #include "figure.h"
 
@@ -19,6 +20,11 @@
 #define ROW_MIN (-40)
 #define ROW_COUNT 150
 #define NOTHING 32000
+
+// In the files, a shape starts with its look, and one byte of that is its number of points.
+#define LOOK_BYTES 9
+#define LOOK_POINTS 7
+#define MAX_DIFFERENT 32  // points in a figure; the most now is 21
 
 struct Figure {
   GDrawCommandSequence *sequence;
@@ -231,11 +237,83 @@ static void prv_for_all_commands(GDrawCommandSequence *sequence, GDrawCommandLis
   }
 }
 
+// Reads a distance of 1 byte, or of 2 bytes after a -128.
+static int prv_read_distance(const uint8_t **in) {
+  const int8_t distance = *(*in)++;
+  if (distance != -128) {
+    return distance;
+  }
+  *in += 2;
+  return (int16_t)((*in)[-2] | (*in)[-1] << 8);
+}
+
+// Turns a packed figure into the draw command sequence it was made from. The layout of the
+// file is described in tools/export-figures.py (pack).
+static GDrawCommandSequence *prv_unpack(const uint8_t *in) {
+  uint8_t *sequence = malloc(in[0] | in[1] << 8);
+  if (!sequence) {
+    return NULL;
+  }
+  uint8_t *out = sequence;
+  memcpy(out, in + 2, 10);
+  out += 10;
+  in += 12;
+  int frames_left = gdraw_command_sequence_get_num_frames((GDrawCommandSequence *)sequence);
+  while (frames_left > 0) {
+    const int frames = in[0];
+    const int shapes = in[1];
+    const int different = in[2];
+    const uint8_t *looks = in + 3;
+    const uint8_t *numbers = looks + shapes * LOOK_BYTES;
+    in = numbers;
+    for (int i = 0; i < shapes; i++) {
+      in += looks[i * LOOK_BYTES + LOOK_POINTS];
+    }
+    GPoint points[MAX_DIFFERENT];
+    memset(points, 0, sizeof(points));
+    for (int frame = 0; frame < frames; frame++) {
+      *out++ = *in++;  // milliseconds
+      *out++ = *in++;
+      *out++ = shapes;
+      *out++ = 0;
+      for (int i = 0; i < different; i++) {
+        points[i].x += prv_read_distance(&in);
+        points[i].y += prv_read_distance(&in);
+      }
+      const uint8_t *number = numbers;
+      for (int i = 0; i < shapes; i++) {
+        const uint8_t *look = looks + i * LOOK_BYTES;
+        memcpy(out, look, LOOK_BYTES);
+        out += LOOK_BYTES;
+        for (int left = look[LOOK_POINTS]; left > 0; left--) {
+          memcpy(out, &points[*number++], sizeof(GPoint));
+          out += sizeof(GPoint);
+        }
+      }
+    }
+    frames_left -= frames;
+  }
+  return (GDrawCommandSequence *)sequence;
+}
+
+static GDrawCommandSequence *prv_load(uint32_t resource_id) {
+  const ResHandle handle = resource_get_handle(resource_id);
+  const size_t size = resource_size(handle);
+  uint8_t *packed = malloc(size);
+  if (!packed) {
+    return NULL;
+  }
+  resource_load(handle, packed, size);
+  GDrawCommandSequence *sequence = prv_unpack(packed);
+  free(packed);
+  return sequence;
+}
+
 Figure *figure_create(uint32_t resource_id, bool mirror, bool white, int top, int bottom,
                       FigureRoomFunc room) {
   Fit *fit = malloc(sizeof(Fit));
   Figure *figure = malloc(sizeof(Figure));
-  GDrawCommandSequence *sequence = gdraw_command_sequence_create_with_resource(resource_id);
+  GDrawCommandSequence *sequence = prv_load(resource_id);
   bool ready = fit && figure && sequence;
   if (ready) {
     fit->mirror = mirror;

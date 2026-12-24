@@ -5,8 +5,9 @@ name in large type, and a thick frame that empties as the time runs out.
 
 - **7 Min Workout** (`apps/7-min-workout`): the 7-Minute Workout and nothing else. No menu: it
   opens paused at the first exercise. Meant to stay this simple (the owner's decision). Finished as far
-  as the owner is concerned (0.6.3, may become 1.0): don't change it unless asked, also not
-  through `shared/`. New work is for Work It only.
+  as the owner is concerned (0.6.4, may become 1.0): keep its look and behaviour
+  exactly as they are unless asked. New work is for Work It only. The code is still shared as much as
+  possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
   custom workouts written on the phone, and later random ones, as in the old Sworkit app (the
   name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3; the randomizer is to be designed with mockups first.
@@ -150,8 +151,12 @@ aplite (Pebble classic) is left out for now. The owner tests on emery only.
 The files named here are in `shared/c` and `shared/js`.
 
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
-   second and writes a Pebble Draw Command sequence (`shared/figures/`),
-   which the watch's own code loads and draws. They are not GIFs or bitmaps.
+   second and makes a Pebble Draw Command sequence, which the watch's own code
+   draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: 32 KB instead
+   of 149 KB for the 18 figures. `pack` in `export-figures.py` describes the format, and
+   `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
+   function for a sequence in memory, but its layout is the same as in a .pdc file after the first
+   8 bytes.
    Points are 13.3 fixed point, 4 times larger than drawn. Joints are lines with
    round ends (two equal points make a dot), because PDC circles only have
    whole-pixel centres and shake.

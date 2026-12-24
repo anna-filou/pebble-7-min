@@ -116,8 +116,5 @@ Sworkit's. * means left and right.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. The 18 figures take 149 KB, because every frame stores the
-whole drawing again. Stored once, with only how far each point moves from frame to frame, they take
-23 KB and unpack to exactly the same files (tried; not in the app yet). A moving exercise then takes
-about 1.5 KB, so 100 exercises fit, all moving. The watch can draw a figure that our own code unpacked
-into memory (tried in the emulator on emery and basalt).
+The Pebble store allows 256 KB of resources. The 18 figures take 32 KB (they were 149 KB before they
+were packed), and a simple moving exercise takes 1 to 2 KB. So about 100 exercises fit, all moving.
