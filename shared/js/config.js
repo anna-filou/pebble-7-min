@@ -1,5 +1,5 @@
 // The settings page, described for Clay (Pebble's official settings kit). The function at
-// the end makes the page for one app: both have the first section, and only Work It has the
+// the end makes the page for one app: both have the same settings, and only Work It has the
 // custom workouts.
 //
 // Everything is a stock Clay piece except "textarea", a box with several lines, which Clay
@@ -45,7 +45,7 @@ function workoutSection(number) {
         messageKey: 'EXERCISES' + number,
         label: 'Exercises',
         description: 'One per line, in order. A number at the end is the seconds; ' +
-                     'without one it’s&nbsp;30.',
+                     'without one, it’s the exercise duration&nbsp;above.',
         defaultValue: '',
         rows: 7
       },
@@ -61,79 +61,74 @@ function workoutSection(number) {
   };
 }
 
-var duringAWorkout = [
+// They stand on the page itself, without a section around them.
+var settings = [
   {
-    type: 'section',
-    items: [
-      { type: 'heading', defaultValue: 'During a workout' },
-      {
-        type: 'select',
-        messageKey: 'REST',
-        label: 'Rest between exercises',
-        defaultValue: '10',
-        options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
-      },
-      {
-        type: 'select',
-        messageKey: 'BAR',
-        label: 'Countdown',
-        description: 'The bar is at the bottom. It gets shorter during an exercise, and grows ' +
-                     'during a&nbsp;rest.',
-        defaultValue: '0',
-        options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
-      },
-      {
-        type: 'color',
-        messageKey: 'COLOR',
-        label: 'Colour of the countdown',
-        description: 'During an exercise. Rests are white on&nbsp;black.',
-        defaultValue: '000000',
-        // Only colours that are dark enough to read on white, and no reds: they are hard to see
-        // on a Pebble, and with a red backlight.
-        layout: [
-          ['000000', '555555', '0055AA', '0000FF'],
-          ['5500AA', 'AA00AA', '005555', '005500']
-        ],
-        capabilities: ['COLOR']
-      },
-      {
-        type: 'toggle',
-        messageKey: 'PROGRESS',
-        label: 'Show workout progress',
-        description: 'A thin bar that fills up until the workout is&nbsp;done.',
-        defaultValue: false
-      },
-      {
-        type: 'select',
-        messageKey: 'SECONDS',
-        label: 'Time left in',
-        description: 'The minutes left in the workout, or the seconds left in the exercise ' +
-                     'or&nbsp;rest.',
-        defaultValue: '0',
-        options: [{ label: 'The workout', value: '0' }, { label: 'The exercise', value: '1' }]
-      },
-      {
-        type: 'select',
-        messageKey: 'CLOCK',
-        label: 'Show the clock',
-        description: 'The time, and the time left in the workout. Without it, the figure is ' +
-                     'larger, and only one of the times left is&nbsp;shown.',
-        defaultValue: '1',
-        // The same numbers as in workouts.c.
-        options: [
-          { label: 'Always', value: '1' },
-          { label: 'Only when paused', value: '2' },
-          { label: 'Never', value: '0' }
-        ]
-      },
-      {
-        type: 'toggle',
-        messageKey: 'MOVE_PAUSED',
-        label: 'Keep moving while paused',
-        description: 'The figure goes on showing the exercise. Uses more&nbsp;battery.',
-        defaultValue: false
-      }
+    type: 'select',
+    messageKey: 'DURATION',
+    label: 'Exercise duration',
+    defaultValue: '30',
+    options: secondsOptions([15, 20, 30, 40, 45, 50, 60])
+  },
+  {
+    type: 'select',
+    messageKey: 'REST',
+    label: 'Rest between exercises',
+    defaultValue: '5',
+    options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
+  },
+  {
+    type: 'select',
+    messageKey: 'BAR',
+    label: 'Countdown style',
+    defaultValue: '0',
+    options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
+  },
+  {
+    type: 'color',
+    messageKey: 'COLOR',
+    label: 'Countdown color',
+    defaultValue: '000000',
+    // Only colours that stand out on white, also one shade lighter (the progress bar).
+    layout: [
+      ['000000', '555555', 'AA5500', 'FF0000'],
+      ['FF5500', 'FFAA00', '00AA00', '005500'],
+      ['005555', '00AAAA', '00AAFF', '0055AA'],
+      ['0000FF', '5500AA', 'AA00AA', 'FF00AA']
+    ],
+    capabilities: ['COLOR']
+  },
+  {
+    type: 'toggle',
+    messageKey: 'PROGRESS',
+    label: 'Show workout progress bar',
+    defaultValue: false
+  },
+  {
+    type: 'select',
+    messageKey: 'SECONDS',
+    label: 'Show time left in',
+    defaultValue: '0',
+    options: [{ label: 'The workout', value: '0' }, { label: 'The exercise', value: '1' }]
+  },
+  {
+    type: 'select',
+    messageKey: 'CLOCK',
+    label: 'Show clock bar',
+    description: 'Includes the remaining duration on rectangular&nbsp;watches.',
+    defaultValue: '1',
+    // The same numbers as in workouts.c.
+    options: [
+      { label: 'Always', value: '1' },
+      { label: 'Only when paused', value: '2' },
+      { label: 'Never', value: '0' }
     ]
+  },
+  {
+    type: 'toggle',
+    messageKey: 'MOVE_PAUSED',
+    label: 'Animate exercise while paused',
+    defaultValue: false
   }
 ];
 
@@ -153,7 +148,7 @@ function customWorkouts() {
 // app: { name, customWorkouts: true or false }
 module.exports = function(app) {
   return [{ type: 'heading', defaultValue: app.name }].concat(
-    duringAWorkout,
+    settings,
     app.customWorkouts ? customWorkouts() : [],
     [{ type: 'submit', defaultValue: 'Save' }]
   );

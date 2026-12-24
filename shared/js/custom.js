@@ -7,7 +7,6 @@ var MAX_WORKOUTS = 10;
 var MAX_EXERCISES = 30;      // in one workout; the same limit as in shared/c/workouts.h
 var MAX_BYTES = 3000;        // all of them, packed; the same limit as in shared/c/workouts.c
 var MAX_NAME_BYTES = 39;     // longest name on the watch (NAME_BYTES in shared/c/workouts.h)
-var DEFAULT_SECONDS = 30;
 var MIN_SECONDS = 5;
 var MAX_SECONDS = 600;
 var NO_FIGURE = 255;
@@ -40,11 +39,11 @@ function findExercise(name) {
   return null;
 }
 
-// One line of the Exercises box: "Plank 45" -> { name, seconds, id, side }. An empty line
-// gives null.
-function parseLine(line) {
+// One line of the Exercises box: "Plank 45" -> { name, seconds, id, side }. Without a
+// number, it takes the seconds in "duration". An empty line gives null.
+function parseLine(line, duration) {
   var name = line.trim();
-  var seconds = DEFAULT_SECONDS;
+  var seconds = duration;
   var match = /^(.*?\S)[\s,:]+(\d{1,4})\s*(?:s|sec|secs|seconds)?\.?$/i.exec(name);
   if (match) {
     name = match[1].replace(/[\s,:]+$/, '');
@@ -62,8 +61,10 @@ function parseLine(line) {
   };
 }
 
-function parseExercises(text) {
-  return (text || '').split(/\r?\n/).map(parseLine).filter(Boolean).slice(0, MAX_EXERCISES);
+function parseExercises(text, duration) {
+  return (text || '').split(/\r?\n/).map(function(line) {
+    return parseLine(line, duration);
+  }).filter(Boolean).slice(0, MAX_EXERCISES);
 }
 
 // Text as UTF-8 bytes with a 0 at the end, cut to what fits without splitting a letter.
@@ -86,10 +87,10 @@ function nameBytes(text) {
 // The workouts ([{ name, exercises: text }]) as bytes for the watch. The layout is
 // described in shared/c/workouts.c. The first byte is only there because the watch can't
 // receive an empty list. Workouts without exercises are left out.
-function packWorkouts(workouts) {
+function packWorkouts(workouts, duration) {
   var packed = [0];
   workouts.slice(0, MAX_WORKOUTS).forEach(function(workout, index) {
-    var exercises = parseExercises(workout.exercises);
+    var exercises = parseExercises(workout.exercises, duration);
     if (exercises.length === 0) {
       return;
     }

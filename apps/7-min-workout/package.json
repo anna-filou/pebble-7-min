@@ -1,7 +1,7 @@
 {
   "name": "7-min-workout",
   "author": "PET Projects",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "keywords": [
     "pebble-app"
   ],
@@ -36,7 +36,8 @@
       "BAR",
       "SECONDS",
       "PROGRESS",
-      "COLOR"
+      "COLOR",
+      "DURATION"
     ],
     "resources": {
       "media": [
@@ -63,23 +64,8 @@
         },
         {
           "type": "bitmap",
-          "name": "DOTS_WHITE",
-          "file": "images/shared/dots_white.png"
-        },
-        {
-          "type": "bitmap",
-          "name": "DOTS_BLACK",
-          "file": "images/shared/dots_black.png"
-        },
-        {
-          "type": "bitmap",
-          "name": "SPARSE_DOTS_WHITE",
-          "file": "images/shared/sparse_dots_white.png"
-        },
-        {
-          "type": "bitmap",
-          "name": "SPARSE_DOTS_BLACK",
-          "file": "images/shared/sparse_dots_black.png"
+          "name": "DOTS",
+          "file": "images/shared/dots.png"
         },
         {
           "type": "raw",

@@ -70,7 +70,7 @@ static const Step s_advanced[] = {
 
 typedef struct {
   const char *name;
-  const char *summary;         // without minutes: with the rests, it is about 8
+  const char *summary;         // without minutes: they depend on the settings
   const Step *steps;
   uint8_t count;
 } BuiltIn;
@@ -107,9 +107,11 @@ static const BuiltIn s_built_in[] = {
 #define KEY_SECONDS 7
 #define KEY_PROGRESS 8
 #define KEY_COLOR 9
+#define KEY_DURATION 10
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
-#define DEFAULT_REST 10
+#define DEFAULT_REST 5
+#define DEFAULT_DURATION 30
 
 // When the clock is shown. The numbers are the same in config.js.
 #define CLOCK_NEVER 0
@@ -117,6 +119,7 @@ static const BuiltIn s_built_in[] = {
 #define CLOCK_PAUSED 2
 
 static int s_rest = DEFAULT_REST;
+static int s_exercise_seconds = DEFAULT_DURATION;
 static int s_clock = CLOCK_ALWAYS;
 static int s_move_paused = 0;
 static int s_bar = 0;
@@ -205,7 +208,8 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
     const BuiltIn *built_in = &s_built_in[workout];
     for (int i = 0; i < built_in->count; i++) {
       prv_set_known(&exercises[i], built_in->steps[i].id, built_in->steps[i].side);
-      exercises[i].seconds = built_in->steps[i].seconds;
+      // The steps are written for exercises of 30 seconds. Some take twice as long, or half.
+      exercises[i].seconds = built_in->steps[i].seconds * s_exercise_seconds / DEFAULT_DURATION;
     }
     return built_in->count;
   }
@@ -306,6 +310,9 @@ void workouts_init(void) {
   if (persist_exists(KEY_REST)) {
     s_rest = persist_read_int(KEY_REST);
   }
+  if (persist_exists(KEY_DURATION)) {
+    s_exercise_seconds = persist_read_int(KEY_DURATION);
+  }
   if (persist_exists(KEY_CLOCK)) {
     s_clock = persist_read_int(KEY_CLOCK);
   }
@@ -352,6 +359,7 @@ static bool prv_receive_number(DictionaryIterator *message, uint32_t message_key
 
 bool workouts_receive(DictionaryIterator *message) {
   bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
+  changed |= prv_receive_number(message, MESSAGE_KEY_DURATION, &s_exercise_seconds, KEY_DURATION);
   changed |= prv_receive_number(message, MESSAGE_KEY_CLOCK, &s_clock, KEY_CLOCK);
   changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
   changed |= prv_receive_number(message, MESSAGE_KEY_BAR, &s_bar, KEY_BAR);

@@ -34,9 +34,9 @@ its artwork.
 
 ## Workouts
 
-- 7-Minute Workout ("Classic" in the code): 12 exercises, 30 s each, 10 s rest. The
+- 7-Minute Workout ("Classic" in the code): 12 exercises, 30 s each, 5 s rest. The
   side plank is two steps of 15 s, left and right, so there is a rest to turn over
-  (the owner's request). 8:00 in all. The arms take turns in the push-up and rotation. The 2013
+  (the owner's request). 7:00 in all. The arms take turns in the push-up and rotation. The 2013
   paper (Klika and Jordan, ACSM's Health & Fitness Journal) couldn't be read from here;
   summaries say 30 s for each exercise and nothing clear about the side plank's sides.
 - 7-Minute Advanced (New York Times; confirmed by the owner from the article's chart),
@@ -45,20 +45,27 @@ its artwork.
   lateral pillar bridge, right (30); single-leg Romanian deadlift to curl to
   press (60 for each leg, so two steps); plank with arm lift (30); lateral
   lunge to overhead triceps extension (60); bent-over row, alternating arms
-  (60). 7 minutes of work, 8:20 with 10 s rests.
+  (60). 7 minutes of work, 7:40 with 5 s rests.
 
 ## Decided by the owner
 
 - Names: 7 Min Workout and Work It.
 - Look: the name above the figure, and the countdown as a thick square frame in black (work)
-  or white (rest), without lines around it. Paused: the frame is a dotted pattern that looks
-  grey, to stand apart from the action bar.
-- "Countdown" is a setting: the frame (called "Ring" there, the default) or a bar along the
+  or white (rest), without lines around it.
+- "Countdown style" is a setting: the frame (called "Ring" there, the default) or a bar along the
   bottom, without a frame. The bar's moving end goes from left to right: during an exercise it
-  empties from the left, and during a rest it fills from the left. Paused: dotted, like the frame.
-- "Colour of the countdown" is a setting: black (the default) or another colour that is dark
-  enough to read on white (`shared/js/config.js`), without reds. Rests stay white on black.
-- "Show workout progress" is a setting, off by default: a thin bar fills from the
+  empties from the left, and during a rest it fills from the left.
+- "Countdown color" is a setting: black (the default) or 15 others that stand out on white, light
+  ones, red and orange included: not everyone has the owner's red backlight. Rests stay white on
+  black.
+- While paused, the frame or bar keeps its colour. The action bar beside it is black, or white
+  with black icons when the frame is black.
+- Settings page: the names and the order are the owner's, in American English ("color"), with
+  almost no subtitles, and without a section around them.
+- "Exercise duration" is a setting: 30 s by default. The built-in workouts scale with it (the side
+  plank takes half, the 60 s ones of Advanced twice as long). Custom exercises without a number
+  use it too.
+- "Show workout progress bar" is a setting, off by default: a thin bar fills from the
   left with the part of the whole workout that is done; what is left is dotted. It is one shade
   lighter than the countdown (dark grey for black), because the exercise matters most and must
   stand out most. It is under the clock; without the clock it is at the top and thicker, because
@@ -67,19 +74,19 @@ its artwork.
 - Buzzes: an exercise ends with a countdown of three, a second apart: mild, mild, and strong
   exactly at the end. A rest ends with a double buzz. The SDK can't set the strength, so mild is
   short (100 ms) and strong is long.
-- "Time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
+- "Show time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
   seconds are in the corner as a number alone. With the strip, both are shown (on round
   screens, only the seconds).
 - The strip during a workout: the time in bold on the left, the time left in the whole workout
   on the right in regular weight. On round screens, the time is at the top and the time left
-  at the bottom. The strip is a setting (always, only when paused, never); without it, "8 min" is in the
+  at the bottom. The strip is a setting ("Show clock bar": always, only when paused, never); without it, "8 min" is in the
   corner. In the list,
   the time and the date are centred (on round screens, the time alone).
 - A workout opens paused at its first exercise, with the figure moving, so people see the
   exercise and what the buttons do. No countdown before the start. In later pauses the figure
   stands still to save the battery, unless a setting keeps it moving.
-- Built-in workouts are called "7-Minute ..." and show no minutes in the list: with the rests
-  they take about 8, which looks wrong in an app of this name.
+- Built-in workouts are called "7-Minute ..." and show no minutes in the list: with longer
+  rests they take more than 7, which looks wrong.
 - 7 Min Workout: the launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
   other candidate was a jumping jack, `apps/7-min-workout/design/icons/candidates/`).
 - Work It: the launcher and store icons are a jumping jack (on light blue in the store).
@@ -116,7 +123,7 @@ its artwork.
   older and show it the wrong way round.
 - The rest screen shows the next exercise clearly: "NEXT" in bold capitals, its name and
   figure, in the same layout as the work screen.
-- Rest: 10 s by default, a setting on the phone.
+- Rest: 5 s by default, a setting on the phone.
 - Buttons: DOWN goes to the next part and UP to the one before, also while running
   (exercise, rest, exercise...). SELECT pauses.
 - All figures look like the same little person: the same size where they fit, and the
@@ -155,10 +162,11 @@ The files named here are in `shared/c` and `shared/js`.
    both sides, along rows and columns (`graphics_capture_frame_buffer`).
 4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
    the work; its end starts the next part. Pausing unschedules it.
-5. **Pause**: the dots are a tile (`shared/images/dots_*.png`) over the whole screen in
-   the background colour, so they only show on the frame. Drawing lines instead was too slow:
-   the buttons stopped responding. A new `ActionBarLayer` each time. One that is removed while its
-   button is down keeps that icon nudged when it is shown again.
+5. **Pause**: a new `ActionBarLayer` each time. One that is removed while its
+   button is down keeps that icon nudged when it is shown again. `prv_tint` gives the icons and
+   the dots of the progress bar (`shared/images/dots.png`) their colour, by changing the image's
+   palette. The dots are a tile, because drawing lines instead was too slow: the buttons stopped
+   responding.
 6. **Settings**: the phone keeps them (localStorage), and sends them in one
    message when saved and whenever the watch app opens. The custom workouts are
    one byte array; its layout is in `workouts.c`, and `custom.js` writes it.

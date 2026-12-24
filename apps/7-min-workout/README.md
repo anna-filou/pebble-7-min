@@ -7,7 +7,7 @@ large type. A thick frame shows the time that is left. Open the app, press SELEC
   <tr>
     <td align="center"><img src="screenshots/emery_1_start.png" alt="Jumping jacks, not started yet, with the action bar" width="200"><br>Start and pause</td>
     <td align="center"><img src="screenshots/emery_2_work.png" alt="Squats" width="200"><br>Work</td>
-    <td align="center"><img src="screenshots/emery_3_rest.png" alt="Next: squats" width="200"><br>Rest</td>
+    <td align="center"><img src="screenshots/emery_3_rest.png" alt="Next: triceps dips" width="200"><br>Rest</td>
     <td align="center"><img src="screenshots/emery_4_done.png" alt="Done" width="200"><br>Done</td>
   </tr>
 </table>
@@ -25,7 +25,7 @@ large type. A thick frame shows the time that is left. Open the app, press SELEC
 - DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
   the next one, then to that exercise, and so on.
 - SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the app. During a
-  pause, the frame is dotted.
+  pause, icons beside the buttons show what they do.
 - At each change, the backlight comes on for a moment, as with a flick of the wrist. The
   watch's own backlight settings decide: with its ambient light sensor on, only in the dark.
 
@@ -34,19 +34,17 @@ between them to turn over.
 
 ## Settings (on the phone)
 
-- **Rest between exercises:** 10 seconds, or none to 60.
-- **Countdown:** a ring around the screen, or a bar at the bottom. The bar gets shorter during
-  an exercise, and grows during a rest.
-- **Colour of the countdown:** black, or one of seven other dark colours, during an exercise.
-  Black-and-white watches always show black.
-- **Show workout progress:** a thin bar under the clock, or at the top without it, that fills up
-  until the workout is done, in a lighter shade than the countdown. Off by default. On round watches with the ring, it is a
-  second, thin ring.
-- **Time left in:** the workout, in minutes, or the exercise or rest, in seconds.
-- **Show the clock:** always, only when paused, or never. Without it, the figure is larger, and
-  only one of the times left is shown.
-- **Keep moving while paused:** the figure goes on showing the exercise. Off by default, to
-  save the battery.
+- **Exercise duration:** 30 seconds, or 15 to 60. Each side of the side plank takes half of it.
+- **Rest between exercises:** 5 seconds, or none to 60.
+- **Countdown style:** a ring around the screen, or a bar at the bottom. The bar gets shorter
+  during an exercise, and grows during a rest.
+- **Countdown color:** 16 colours, for exercises. Black-and-white watches always show black.
+- **Show workout progress bar:** a thin bar under the clock, or at the top without it, that fills
+  up until the workout is done, in a lighter shade than the countdown. Off by default. On round
+  watches with the ring, it is a second, thin ring.
+- **Show time left in:** the workout, in minutes, or the exercise or rest, in seconds.
+- **Show clock bar:** always, only when paused, or never. Without it, the figure is larger.
+- **Animate exercise while paused:** off by default.
 
 ## Watches
 

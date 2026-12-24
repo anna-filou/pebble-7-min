@@ -9,11 +9,12 @@ var custom = require('./custom');
 
 var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
+// duration, rest: in seconds
 // workouts: [{ name, exercises }]
 // bar, seconds: 0 or 1
 // color: a number, 0xRRGGBB
 var DEFAULTS = {
-  rest: 10, clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
+  duration: 30, rest: 5, clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
   workouts: []
 };
 
@@ -35,6 +36,7 @@ function load() {
 function send(triesLeft) {
   var settings = load();
   Pebble.sendAppMessage({
+    DURATION: settings.duration,
     REST: settings.rest,
     CLOCK: settings.clock,
     BAR: settings.bar,
@@ -42,7 +44,7 @@ function send(triesLeft) {
     PROGRESS: settings.progress ? 1 : 0,
     COLOR: settings.color,
     MOVE_PAUSED: settings.movePaused ? 1 : 0,
-    WORKOUTS: custom.packWorkouts(settings.workouts)
+    WORKOUTS: custom.packWorkouts(settings.workouts, settings.duration)
   }, function() {}, function() {
     if (triesLeft > 0) {
       setTimeout(function() { send(triesLeft - 1); }, 500);
@@ -66,6 +68,7 @@ module.exports = function(Clay, app) {
   Pebble.addEventListener('showConfiguration', function() {
     var settings = load();
     var values = {
+      DURATION: String(settings.duration),
       REST: String(settings.rest),
       CLOCK: String(settings.clock),
       BAR: String(settings.bar),
@@ -108,6 +111,7 @@ module.exports = function(Clay, app) {
     var rest = parseInt(value('REST'), 10);
     var clock = parseInt(value('CLOCK'), 10);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      duration: Number(value('DURATION')) || DEFAULTS.duration,
       rest: rest >= 0 ? rest : DEFAULTS.rest,
       clock: clock >= 0 ? clock : DEFAULTS.clock,
       bar: Number(value('BAR')),

@@ -54,7 +54,7 @@ there is a change in both.
 | `exercise-list.js` | The exercises, for the phone (made by `tools/export-figures.py`) |
 | **`shared/`** | **The rest** |
 | `figures/` | The moving figures, as Pebble vector animations (made by `tools/export-figures.py`) |
-| `images/` | Pebble's action bar icons, the dots of the paused frame and the progress bar, Pebble's star for "Done" |
+| `images/` | Pebble's action bar icons, the dots of the progress bar, Pebble's star for "Done" |
 | `wscript` | The build script |
 | **Outside the apps** | |
 | `tools/export-figures.py` | Turns the drawn exercises into the figures and lists, and adds them to each app's `package.json` |

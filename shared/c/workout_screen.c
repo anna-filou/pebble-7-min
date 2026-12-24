@@ -24,7 +24,7 @@
 // look, and the action bar shows what the buttons do: UP and DOWN go one part back or ahead,
 // and SELECT resumes. While it runs, there is no action bar, but UP and DOWN do the same.
 // SELECT pauses, and so does BACK, so one wrong press doesn't end a workout; while paused,
-// BACK leaves.
+// BACK leaves. The action bar is black, or white beside a black frame, to stand apart from it.
 //
 // The watch counts the end of an exercise down: a mild buzz 2 seconds before, another 1 second
 // before, and a strong one at the end.
@@ -53,7 +53,7 @@
 
 // The other look, a bar along the bottom instead of the frame.
 #define BAR PBL_IF_RECT_ELSE(LARGE ? 28 : 20, LARGE ? 44 : 30)  // its height
-#define BAR_TOP_SPACE 4                  // above the text, instead of the frame
+#define BAR_TOP_SPACE 2                  // above the text, instead of the frame
 #define BAR_SIDE_SPACE 8                 // from the edge of the screen to the text and figure
 #define BAR_FIGURE_SPACE 4               // between the figure and the bar
 
@@ -74,8 +74,7 @@
 #define NEXT_FONT (LARGE ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD)
 #define NEXT_HEIGHT (LARGE ? 25 : 18)
 // Where the text starts, down from the frame. The fonts leave empty space above the letters.
-#define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -3 : -4, LARGE ? 10 : 7)
-#define NAME_EXTRA_TOP PBL_IF_RECT_ELSE(LARGE ? 8 : 3, 0)  // when the name is alone
+#define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -2 : -4, LARGE ? 5 : 4)
 #define ROUND_CLOCK_HEIGHT (LARGE ? 15 : 13)  // moves the text down
 #define FIGURE_SPACE (LARGE ? 8 : 5)                   // between the name and the figure
 
@@ -104,10 +103,7 @@ static ActionBarLayer *s_action_bar;
 static GBitmap *s_icon_previous;
 static GBitmap *s_icon_resume;
 static GBitmap *s_icon_next;
-static GBitmap *s_dots_white;
-static GBitmap *s_dots_black;
-static GBitmap *s_sparse_dots_white;
-static GBitmap *s_sparse_dots_black;
+static GBitmap *s_dots;        // a tile for the part of the progress bar that is still to come
 
 static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
@@ -188,7 +184,7 @@ static GRect prv_progress_box(void) {
 static int prv_frame_top(void) {
   if (prv_has_progress_bar()) {
     const GRect box = prv_progress_box();
-    return box.origin.y + box.size.h + PROGRESS_SPACE;
+    return box.origin.y + box.size.h + (s_bar ? 0 : PROGRESS_SPACE);
   }
   return s_clock ? CLOCK_STRIP_HEIGHT : 0;
 }
@@ -337,7 +333,7 @@ static void prv_layout(void) {
   s_figure = NULL;
   s_frame = NULL;
 
-  s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : NAME_EXTRA_TOP);
+  s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : 0);
   s_name_font = NAME_FONT;
   s_name_height = prv_measure_name(s_name_font, s_name_top);
   if (s_name_height > NAME_ONE_LINE && exercise->figure) {
@@ -376,10 +372,20 @@ static GColor prv_progress_color(void) {
     return GColorLightGray;
   }
   color.r += color.r < 3 ? 1 : 0;
-  color.g += color.g < 3 ? 1 : 0;
+  color.g += color.g < 2 ? 1 : 0;  // light green would be hard to see on white
   color.b += color.b < 3 ? 1 : 0;
 #endif
   return color;
+}
+
+// Gives one of our images another colour. They have one colour and transparent parts.
+static void prv_tint(GBitmap *image, GColor color) {
+  GColor *palette = gbitmap_get_palette(image);
+  for (int i = 0; i < 2; i++) {
+    if (palette[i].a != 0) {
+      palette[i] = color;
+    }
+  }
 }
 
 // What is left of the frame. "left" goes down from "whole" to 0.
@@ -436,8 +442,8 @@ static void prv_draw_bar(GContext *ctx, uint32_t elapsed, uint32_t whole) {
                                     : GRect(left + end, top, width - end, BAR), 0, GCornerNone);
 }
 
-// How much of the workout is done, and dots for what is left. They are a tile over the whole
-// bar, as in prv_draw_dots, and the part that is done goes on top.
+// How much of the workout is done, and dots for what is left. The dots are a tile over the whole
+// bar, in the colour of the background, and the part that is done goes on top.
 static void prv_draw_progress(GContext *ctx) {
   const int whole = prv_seconds_in_all();
   const int done = whole - prv_seconds_left();
@@ -459,18 +465,10 @@ static void prv_draw_progress(GContext *ctx) {
   bar.size.w -= 2 * bar.origin.x;
   graphics_fill_rect(ctx, bar, 0, GCornerNone);
   graphics_context_set_compositing_mode(ctx, GCompOpSet);
-  graphics_draw_bitmap_in_rect(ctx, s_resting ? s_sparse_dots_black : s_sparse_dots_white, bar);
+  prv_tint(s_dots, s_resting ? GColorBlack : GColorWhite);
+  graphics_draw_bitmap_in_rect(ctx, s_dots, bar);
   bar.size.w = bar.size.w * done / whole;
   graphics_fill_rect(ctx, bar, 0, GCornerNone);
-}
-
-// While paused, the frame is a pattern of dots that looks grey, so it stands apart from the
-// black action bar. The tile repeats all over the screen, but its dots have the colour of the
-// background, so they only show on the frame.
-static void prv_draw_dots(GContext *ctx) {
-  graphics_context_set_compositing_mode(ctx, GCompOpSet);
-  graphics_draw_bitmap_in_rect(ctx, s_resting ? s_dots_black : s_dots_white,
-                               GRect(0, 0, PBL_DISPLAY_WIDTH, PBL_DISPLAY_HEIGHT));
 }
 
 static void prv_draw_text(GContext *ctx, const char *text, const char *font, int top, int height) {
@@ -507,9 +505,6 @@ static void prv_draw(Layer *layer, GContext *ctx) {
     prv_draw_bar(ctx, s_elapsed, s_duration);
   } else {
     prv_draw_frame(ctx, s_duration - s_elapsed, s_duration);
-  }
-  if (s_paused) {
-    prv_draw_dots(ctx);
   }
   if (s_progress) {
     prv_draw_progress(ctx);
@@ -646,8 +641,21 @@ static void prv_stop(void) {
   }
 }
 
+// White beside a black frame, or else black.
+static void prv_color_action_bar(void) {
+  const bool white = gcolor_equal(prv_color(), GColorBlack);
+  GBitmap *icons[] = { s_icon_previous, s_icon_resume, s_icon_next };
+  for (int i = 0; i < 3; i++) {
+    prv_tint(icons[i], white ? GColorBlack : GColorWhite);
+  }
+  action_bar_layer_set_background_color(s_action_bar, white ? GColorWhite : GColorBlack);
+}
+
 // Lays out the screen and sets in motion what should move.
 static void prv_show(void) {
+  if (s_paused) {
+    prv_color_action_bar();
+  }
   prv_layout();
   prv_show_frame();
   if (!s_paused) {
@@ -768,6 +776,11 @@ static void prv_paused_clicks(void *context) {
 // The window
 // ---------------------------------------------------------------------------
 
+static void prv_read_workout(void) {
+  s_count = workouts_get_exercises(s_workout, s_exercises);
+  s_duration = 1000 * s_exercises[0].seconds;
+}
+
 static void prv_load(Window *window) {
   Layer *root = window_get_root_layer(window);
   s_layer = layer_create(layer_get_bounds(root));
@@ -777,15 +790,11 @@ static void prv_load(Window *window) {
   s_icon_previous = gbitmap_create_with_resource(RESOURCE_ID_ICON_PREVIOUS);
   s_icon_resume = gbitmap_create_with_resource(RESOURCE_ID_ICON_RESUME);
   s_icon_next = gbitmap_create_with_resource(RESOURCE_ID_ICON_NEXT);
-  s_dots_white = gbitmap_create_with_resource(RESOURCE_ID_DOTS_WHITE);
-  s_dots_black = gbitmap_create_with_resource(RESOURCE_ID_DOTS_BLACK);
-  s_sparse_dots_white = gbitmap_create_with_resource(RESOURCE_ID_SPARSE_DOTS_WHITE);
-  s_sparse_dots_black = gbitmap_create_with_resource(RESOURCE_ID_SPARSE_DOTS_BLACK);
+  s_dots = gbitmap_create_with_resource(RESOURCE_ID_DOTS);
 
-  s_count = workouts_get_exercises(s_workout, s_exercises);
+  prv_read_workout();
   s_index = 0;
   s_resting = false;
-  s_duration = 1000 * s_exercises[0].seconds;
   s_elapsed = 0;
   s_extra = 0;
   s_started = false;
@@ -798,10 +807,7 @@ static void prv_unload(Window *window) {
   gbitmap_destroy(s_icon_previous);
   gbitmap_destroy(s_icon_resume);
   gbitmap_destroy(s_icon_next);
-  gbitmap_destroy(s_dots_white);
-  gbitmap_destroy(s_dots_black);
-  gbitmap_destroy(s_sparse_dots_white);
-  gbitmap_destroy(s_sparse_dots_black);
+  gbitmap_destroy(s_dots);
   figure_destroy(s_figure);
   s_figure = NULL;
   s_frame = NULL;
@@ -816,6 +822,9 @@ void workout_screen_refresh(void) {
   }
   prv_stop();
   prv_read_settings();
+  if (!s_started && s_index == 0) {
+    prv_read_workout();  // the exercises may be longer or shorter now
+  }
   prv_show();
 }
 

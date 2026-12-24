@@ -37,6 +37,10 @@ module.exports = function() {
     ' .section > .component.component-input,' +
     ' .section > .component.component-color,' +
     ' .section > .component.component-slider { padding: 0; }' +
+    // The settings outside a section, level with the page's heading.
+    '#main-form > .component.component-select,' +
+    ' #main-form > .component.component-toggle,' +
+    ' #main-form > .component.component-color { padding: 0; margin: 0 -0.75rem; }' +
     '.section > .component.component-radio,' +
     ' .section > .component.component-checkbox { padding-right: 0.375rem; }';
   document.head.appendChild(style);
