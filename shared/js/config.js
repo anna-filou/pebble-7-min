@@ -83,6 +83,27 @@ var duringAWorkout = [
         options: [{ label: 'Ring', value: '0' }, { label: 'Bar', value: '1' }]
       },
       {
+        type: 'color',
+        messageKey: 'COLOR',
+        label: 'Colour of the countdown',
+        description: 'During an exercise. Rests are white on&nbsp;black.',
+        defaultValue: '000000',
+        // Only colours that are dark enough to read on white, and no reds: they are hard to see
+        // on a Pebble, and with a red backlight.
+        layout: [
+          ['000000', '555555', '0055AA', '0000FF'],
+          ['5500AA', 'AA00AA', '005555', '005500']
+        ],
+        capabilities: ['COLOR']
+      },
+      {
+        type: 'toggle',
+        messageKey: 'PROGRESS',
+        label: 'Show workout progress',
+        description: 'A thin bar at the top that fills up until the workout is&nbsp;done.',
+        defaultValue: false
+      },
+      {
         type: 'select',
         messageKey: 'SECONDS',
         label: 'Time left in',

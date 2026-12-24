@@ -105,6 +105,8 @@ static const BuiltIn s_built_in[] = {
 #define KEY_MOVE_PAUSED 5
 #define KEY_BAR 6
 #define KEY_SECONDS 7
+#define KEY_PROGRESS 8
+#define KEY_COLOR 9
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 10
@@ -119,6 +121,8 @@ static int s_clock = CLOCK_ALWAYS;
 static int s_move_paused = 0;
 static int s_bar = 0;
 static int s_seconds = 0;
+static int s_progress = 0;
+static int s_color = 0x000000;
 static uint8_t *s_custom;
 static int s_custom_size;
 
@@ -248,6 +252,14 @@ bool workouts_show_bar(void) {
   return s_bar != 0;
 }
 
+bool workouts_show_progress(void) {
+  return s_progress != 0;
+}
+
+GColor workouts_color(void) {
+  return GColorFromHEX(s_color);
+}
+
 bool workouts_show_seconds(void) {
   return s_seconds != 0;
 }
@@ -302,6 +314,8 @@ void workouts_init(void) {
   }
   s_bar = persist_read_int(KEY_BAR);          // 0 if it was never set
   s_seconds = persist_read_int(KEY_SECONDS);
+  s_progress = persist_read_int(KEY_PROGRESS);
+  s_color = persist_read_int(KEY_COLOR);
   const int size = persist_read_int(KEY_CUSTOM_SIZE);
   if (size <= 0 || size > MAX_CUSTOM_BYTES) {
     return;
@@ -327,7 +341,7 @@ void workouts_deinit(void) {
 static bool prv_receive_number(DictionaryIterator *message, uint32_t message_key, int *value,
                                 uint32_t storage_key) {
   const Tuple *tuple = dict_find(message, message_key);
-  if (!tuple || tuple->value->int32 < 0 || tuple->value->int32 > 600 ||
+  if (!tuple || tuple->value->int32 < 0 || tuple->value->int32 > 0xFFFFFF ||
       tuple->value->int32 == *value) {
     return false;
   }
@@ -342,6 +356,8 @@ bool workouts_receive(DictionaryIterator *message) {
   changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
   changed |= prv_receive_number(message, MESSAGE_KEY_BAR, &s_bar, KEY_BAR);
   changed |= prv_receive_number(message, MESSAGE_KEY_SECONDS, &s_seconds, KEY_SECONDS);
+  changed |= prv_receive_number(message, MESSAGE_KEY_PROGRESS, &s_progress, KEY_PROGRESS);
+  changed |= prv_receive_number(message, MESSAGE_KEY_COLOR, &s_color, KEY_COLOR);
   const Tuple *custom = dict_find(message, MESSAGE_KEY_WORKOUTS);
   // The first byte is only there because an empty list can't be sent.
   if (custom && custom->type == TUPLE_BYTE_ARRAY && custom->length >= 1 &&

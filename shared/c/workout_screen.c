@@ -12,6 +12,10 @@
 // - The strip at the top, with the clock and the time left in minutes and seconds (on round
 //   screens, the time left is at the bottom): always, only while paused, or never. Without it,
 //   only the minutes left are shown, in the corner.
+// - A thin bar at the top for the whole workout, which fills from left to right. On round
+//   screens with the ring, it is a thin second ring instead, filling clockwise.
+// - The colour of the frame or bar during an exercise. The thin bar is one shade lighter, since
+//   the exercise matters most.
 // - The seconds left in this part in the corner, instead of the minutes left in all. With the
 //   strip on rectangular screens, both are shown.
 //
@@ -45,8 +49,14 @@
 
 // The other look, a bar along the bottom instead of the frame.
 #define BAR PBL_IF_RECT_ELSE(LARGE ? 28 : 20, LARGE ? 44 : 30)  // its height
+#define BAR_TOP_SPACE 4                  // above the text, instead of the frame
 #define BAR_SIDE_SPACE 8                 // from the edge of the screen to the text and figure
 #define BAR_FIGURE_SPACE 4               // between the figure and the bar
+
+// How much of the whole workout is done: a bar along the top, or a second ring.
+#define PROGRESS PBL_IF_RECT_ELSE(LARGE ? 8 : 5, LARGE ? 20 : 15)  // the bar's height
+#define PROGRESS_SPACE (LARGE ? 5 : 3)   // between it and the frame
+#define PROGRESS_RING (LARGE ? 6 : 4)    // the ring's thickness
 
 // Names use the first font, and the second if that puts them on one line instead of two, or if
 // they need too many lines in the first (on Pebble Time Round, more than one, or no room is
@@ -60,7 +70,7 @@
 // Where the text starts, down from the frame. The fonts leave empty space above the letters.
 #define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -3 : -4, LARGE ? 10 : 7)
 #define NAME_EXTRA_TOP PBL_IF_RECT_ELSE(LARGE ? 8 : 3, 0)  // when the name is alone
-#define ROUND_CLOCK_HEIGHT PBL_IF_RECT_ELSE(0, LARGE ? 15 : 13)  // moves the text down
+#define ROUND_CLOCK_HEIGHT (LARGE ? 15 : 13)  // moves the text down
 #define FIGURE_SPACE (LARGE ? 8 : 5)                   // between the name and the figure
 
 #define NUMBER_FONT (LARGE ? FONT_KEY_LECO_26_BOLD_NUMBERS_AM_PM : FONT_KEY_LECO_20_BOLD_NUMBERS)
@@ -90,6 +100,8 @@ static GBitmap *s_icon_resume;
 static GBitmap *s_icon_next;
 static GBitmap *s_dots_white;
 static GBitmap *s_dots_black;
+static GBitmap *s_sparse_dots_white;
+static GBitmap *s_sparse_dots_black;
 
 static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
@@ -101,6 +113,7 @@ static bool s_paused;
 static bool s_started;         // false until SELECT starts the workout
 static bool s_clock;           // whether the strip is there now
 static bool s_bar;             // a bar along the bottom instead of the frame
+static bool s_progress;        // how much of the workout is done, at the top
 static bool s_seconds;         // the seconds left in this part instead of the time left in all
 static uint32_t s_duration;    // of this part, in milliseconds
 static uint32_t s_elapsed;
@@ -128,9 +141,14 @@ static int prv_width(void) {
   return PBL_DISPLAY_WIDTH - PBL_IF_RECT_ELSE(s_paused ? ACTION_BAR_WIDTH : 0, 0);
 }
 
+// The room for the second ring, inside the first one.
+static int prv_second_ring(void) {
+  return PBL_IF_ROUND_ELSE(s_progress && !s_bar, false) ? PROGRESS_SPACE + PROGRESS_RING : 0;
+}
+
 // From the edge of the screen to the text and the figure.
 static int prv_edge_space(void) {
-  return s_bar ? BAR_SIDE_SPACE : FRAME + SIDE_SPACE;
+  return s_bar ? BAR_SIDE_SPACE : FRAME + prv_second_ring() + SIDE_SPACE;
 }
 
 static int prv_side_space(void) {
@@ -140,18 +158,36 @@ static int prv_side_space(void) {
 
 // Where the frame or the bar at the bottom begins.
 static int prv_bottom(void) {
-  return PBL_DISPLAY_HEIGHT - (s_bar ? BAR : FRAME);
+  return PBL_DISPLAY_HEIGHT - (s_bar ? BAR : FRAME + prv_second_ring());
 }
 
-// The top of the frame, under the clock. On round screens the ring stays along the edge, and
-// the clock is inside it.
-static int prv_frame_top(void) {
-  return s_clock ? PBL_IF_RECT_ELSE(CLOCK_STRIP_HEIGHT, 0) : 0;
+// The top of the clock, under the progress bar. On round screens, it is inside the ring, or as
+// far down without one.
+static int prv_clock_top(void) {
+#if defined(PBL_ROUND)
+  const int bar = s_progress && s_bar ? PROGRESS + SIDE_SPACE : 0;
+  return bar > FRAME ? bar : FRAME + prv_second_ring();
+#else
+  return s_progress ? PROGRESS : 0;
+#endif
 }
+
+#if defined(PBL_RECT)
+// The top of the frame, under the clock.
+static int prv_frame_top(void) {
+  if (s_clock) {
+    return prv_clock_top() + CLOCK_STRIP_HEIGHT;
+  }
+  return prv_clock_top() + (s_progress ? PROGRESS_SPACE : 0);
+}
+#endif
 
 static int prv_text_top(void) {
-  const int frame = PBL_IF_RECT_ELSE(s_bar ? 4 : FRAME, FRAME);
-  return prv_frame_top() + frame + TEXT_TOP + (s_clock ? ROUND_CLOCK_HEIGHT : 0);
+#if defined(PBL_ROUND)
+  return prv_clock_top() + TEXT_TOP + (s_clock ? ROUND_CLOCK_HEIGHT : 0);
+#else
+  return prv_frame_top() + (s_bar ? BAR_TOP_SPACE : FRAME) + TEXT_TOP;
+#endif
 }
 
 static GRect prv_text_box(int top, int height) {
@@ -175,6 +211,14 @@ static int prv_seconds_left(void) {
     seconds += s_exercises[s_index].seconds;
   }
   for (int i = s_index + 1; i < s_count; i++) {
+    seconds += workouts_rest_seconds() + s_exercises[i].seconds;
+  }
+  return seconds;
+}
+
+static int prv_seconds_in_all(void) {
+  int seconds = s_exercises[0].seconds;
+  for (int i = 1; i < s_count; i++) {
     seconds += workouts_rest_seconds() + s_exercises[i].seconds;
   }
   return seconds;
@@ -302,9 +346,29 @@ static void prv_layout(void) {
 // Drawing
 // ---------------------------------------------------------------------------
 
+// The colour of the frame or bar: white during a rest, or as set on the phone.
+static GColor prv_color(void) {
+  return s_resting ? GColorWhite : PBL_IF_COLOR_ELSE(workouts_color(), GColorBlack);
+}
+
+// The same for the whole workout, less strong: one shade lighter, or darker than white.
+// Black-and-white watches have no shades.
+static GColor prv_progress_color(void) {
+  GColor color = prv_color();
+#if defined(PBL_COLOR)
+  if (s_resting) {
+    return GColorLightGray;
+  }
+  color.r += color.r < 3 ? 1 : 0;
+  color.g += color.g < 3 ? 1 : 0;
+  color.b += color.b < 3 ? 1 : 0;
+#endif
+  return color;
+}
+
 // What is left of the frame. "left" goes down from "whole" to 0.
 static void prv_draw_frame(GContext *ctx, uint32_t left, uint32_t whole) {
-  graphics_context_set_fill_color(ctx, s_resting ? GColorWhite : GColorBlack);
+  graphics_context_set_fill_color(ctx, prv_color());
 #if defined(PBL_ROUND)
   // One pixel larger than the screen, or a thin line stays outside the ring.
   graphics_fill_radial(ctx, GRect(-1, -1, PBL_DISPLAY_WIDTH + 2, PBL_DISPLAY_HEIGHT + 2),
@@ -333,24 +397,54 @@ static void prv_draw_frame(GContext *ctx, uint32_t left, uint32_t whole) {
 #endif
 }
 
+// Where a bar begins whose inner edge is in row y. On round screens, it is only as wide as the
+// screen is there.
+static int prv_bar_left(int y) {
+#if defined(PBL_ROUND)
+  const int radius = PBL_DISPLAY_WIDTH / 2;
+  return radius - prv_square_root(radius * radius - (y - radius) * (y - radius));
+#else
+  return 0;
+#endif
+}
+
 // The bar. Its moving end goes from left to right: during an exercise the bar gets shorter,
 // and during a rest it grows until the exercise starts.
 static void prv_draw_bar(GContext *ctx, uint32_t elapsed, uint32_t whole) {
   const int top = prv_bottom();
-#if defined(PBL_ROUND)
-  // As wide as the screen is at the top of the bar.
-  const int radius = PBL_DISPLAY_WIDTH / 2;
-  const int half = prv_square_root(radius * radius - (top - radius) * (top - radius));
-  const int left = radius - half;
-  const int width = 2 * half;
-#else
-  const int left = 0;
-  const int width = prv_width();
-#endif
+  const int left = prv_bar_left(top);
+  const int width = prv_width() - 2 * left;
   const int end = (int)((uint64_t)width * elapsed / whole);
-  graphics_context_set_fill_color(ctx, s_resting ? GColorWhite : GColorBlack);
+  graphics_context_set_fill_color(ctx, prv_color());
   graphics_fill_rect(ctx, s_resting ? GRect(left, top, end, BAR)
                                     : GRect(left + end, top, width - end, BAR), 0, GCornerNone);
+}
+
+// How much of the workout is done, and dots for what is left. They are a tile over the whole
+// bar, as in prv_draw_dots, and the part that is done goes on top.
+static void prv_draw_progress(GContext *ctx) {
+  const int whole = prv_seconds_in_all();
+  const int done = whole - prv_seconds_left();
+  graphics_context_set_fill_color(ctx, prv_progress_color());
+#if defined(PBL_ROUND)
+  if (!s_bar) {
+    // What is left is only a thin line: dots are too coarse for a ring.
+    const int inset = FRAME + PROGRESS_SPACE;
+    const GRect box = GRect(inset, inset, PBL_DISPLAY_WIDTH - 2 * inset,
+                            PBL_DISPLAY_HEIGHT - 2 * inset);
+    graphics_fill_radial(ctx, box, GOvalScaleModeFitCircle, 1, 0, TRIG_MAX_ANGLE);
+    graphics_fill_radial(ctx, box, GOvalScaleModeFitCircle, PROGRESS_RING, 0,
+                         TRIG_MAX_ANGLE / whole * done);
+    return;
+  }
+#endif
+  const int left = prv_bar_left(PROGRESS);
+  const int width = prv_width() - 2 * left;
+  const GRect bar = GRect(left, 0, width, PROGRESS);
+  graphics_fill_rect(ctx, bar, 0, GCornerNone);
+  graphics_context_set_compositing_mode(ctx, GCompOpSet);
+  graphics_draw_bitmap_in_rect(ctx, s_resting ? s_sparse_dots_black : s_sparse_dots_white, bar);
+  graphics_fill_rect(ctx, GRect(left, 0, width * done / whole, PROGRESS), 0, GCornerNone);
 }
 
 // While paused, the frame is a pattern of dots that looks grey, so it stands apart from the
@@ -400,11 +494,14 @@ static void prv_draw(Layer *layer, GContext *ctx) {
   if (s_paused) {
     prv_draw_dots(ctx);
   }
+  if (s_progress) {
+    prv_draw_progress(ctx);
+  }
   if (s_clock) {
     char left[16];
     const int seconds = prv_seconds_left();
     snprintf(left, sizeof(left), "%d:%02d", seconds / 60, seconds % 60);
-    clock_strip_draw(ctx, GRect(0, PBL_IF_RECT_ELSE(0, FRAME), prv_width(), CLOCK_STRIP_HEIGHT),
+    clock_strip_draw(ctx, GRect(0, prv_clock_top(), prv_width(), CLOCK_STRIP_HEIGHT),
                      text_color, left);
 #if defined(PBL_ROUND)
     if (!s_seconds) {
@@ -577,6 +674,7 @@ static void prv_remove_action_bar(void) {
 static void prv_read_settings(void) {
   s_clock = workouts_show_clock(s_paused);
   s_bar = workouts_show_bar();
+  s_progress = workouts_show_progress();
   s_seconds = workouts_show_seconds();
 }
 
@@ -650,6 +748,8 @@ static void prv_load(Window *window) {
   s_icon_next = gbitmap_create_with_resource(RESOURCE_ID_ICON_NEXT);
   s_dots_white = gbitmap_create_with_resource(RESOURCE_ID_DOTS_WHITE);
   s_dots_black = gbitmap_create_with_resource(RESOURCE_ID_DOTS_BLACK);
+  s_sparse_dots_white = gbitmap_create_with_resource(RESOURCE_ID_SPARSE_DOTS_WHITE);
+  s_sparse_dots_black = gbitmap_create_with_resource(RESOURCE_ID_SPARSE_DOTS_BLACK);
 
   s_count = workouts_get_exercises(s_workout, s_exercises);
   s_index = 0;
@@ -669,6 +769,8 @@ static void prv_unload(Window *window) {
   gbitmap_destroy(s_icon_next);
   gbitmap_destroy(s_dots_white);
   gbitmap_destroy(s_dots_black);
+  gbitmap_destroy(s_sparse_dots_white);
+  gbitmap_destroy(s_sparse_dots_black);
   figure_destroy(s_figure);
   s_figure = NULL;
   s_frame = NULL;

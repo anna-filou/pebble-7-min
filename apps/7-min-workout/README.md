@@ -36,6 +36,11 @@ between them to turn over.
 - **Rest between exercises:** 10 seconds, or none to 60.
 - **Countdown:** a ring around the screen, or a bar at the bottom. The bar gets shorter during
   an exercise, and grows during a rest.
+- **Colour of the countdown:** black, or one of seven other dark colours, during an exercise.
+  Black-and-white watches always show black.
+- **Show workout progress:** a thin bar at the top that fills up until the workout is done, in
+  a lighter shade than the countdown. Off by default. On round watches with the ring, it is a
+  second, thin ring.
 - **Time left in:** the workout, in minutes, or the exercise or rest, in seconds.
 - **Show the clock:** always, only when paused, or never. Without it, the figure is larger, and
   only one of the times left is shown.

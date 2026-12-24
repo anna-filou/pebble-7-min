@@ -11,7 +11,11 @@ var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
 // workouts: [{ name, exercises }]
 // bar, seconds: 0 or 1
-var DEFAULTS = { rest: 10, clock: 1, bar: 0, seconds: 0, movePaused: false, workouts: [] };
+// color: a number, 0xRRGGBB
+var DEFAULTS = {
+  rest: 10, clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
+  workouts: []
+};
 
 function load() {
   var stored = {};
@@ -35,6 +39,8 @@ function send(triesLeft) {
     CLOCK: settings.clock,
     BAR: settings.bar,
     SECONDS: settings.seconds,
+    PROGRESS: settings.progress ? 1 : 0,
+    COLOR: settings.color,
     MOVE_PAUSED: settings.movePaused ? 1 : 0,
     WORKOUTS: custom.packWorkouts(settings.workouts)
   }, function() {}, function() {
@@ -64,6 +70,8 @@ module.exports = function(Clay, app) {
       CLOCK: String(settings.clock),
       BAR: String(settings.bar),
       SECONDS: String(settings.seconds),
+      PROGRESS: settings.progress,
+      COLOR: settings.color,
       MOVE_PAUSED: settings.movePaused
     };
     for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
@@ -104,6 +112,9 @@ module.exports = function(Clay, app) {
       clock: clock >= 0 ? clock : DEFAULTS.clock,
       bar: Number(value('BAR')),
       seconds: Number(value('SECONDS')),
+      progress: Boolean(value('PROGRESS')),
+      // Black-and-white watches have no colour on the page.
+      color: page.COLOR ? Number(value('COLOR')) : load().color,
       movePaused: Boolean(value('MOVE_PAUSED')),
       workouts: workouts
     }));

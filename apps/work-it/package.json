@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "keywords": [
     "pebble-app"
   ],
@@ -34,7 +34,9 @@
       "MOVE_PAUSED",
       "WORKOUTS",
       "BAR",
-      "SECONDS"
+      "SECONDS",
+      "PROGRESS",
+      "COLOR"
     ],
     "resources": {
       "media": [
@@ -68,6 +70,16 @@
           "type": "bitmap",
           "name": "DOTS_BLACK",
           "file": "images/shared/dots_black.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SPARSE_DOTS_WHITE",
+          "file": "images/shared/sparse_dots_white.png"
+        },
+        {
+          "type": "bitmap",
+          "name": "SPARSE_DOTS_BLACK",
+          "file": "images/shared/sparse_dots_black.png"
         },
         {
           "type": "raw",

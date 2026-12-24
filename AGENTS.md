@@ -26,7 +26,7 @@ its artwork.
 
 ## Design rules for this app
 
-- Contrast first, and no colour during a workout: work is black on white, rest is white on
+- Contrast first, and no colour during a workout unless the owner of the watch picks one: work is black on white, rest is white on
   black. The owner uses a red backlight at night, which hides red and orange.
 - Exercise names are the largest text that fits (Gothic 28 Bold on emery).
 - No dark reds: on a real Pebble screen they are hard to see (the owner's
@@ -56,6 +56,12 @@ its artwork.
 - "Countdown" is a setting: the frame (called "Ring" there, the default) or a bar along the
   bottom, without a frame. The bar's moving end goes from left to right: during an exercise it
   empties from the left, and during a rest it fills from the left. Paused: dotted, like the frame.
+- "Colour of the countdown" is a setting: black (the default) or another colour that is dark
+  enough to read on white (`shared/js/config.js`), without reds. Rests stay white on black.
+- "Show workout progress" is a setting, off by default: a thin bar at the top fills from the
+  left with the part of the whole workout that is done; what is left is dotted. It is one shade
+  lighter than the countdown (dark grey for black), because the exercise matters most and must
+  stand out most. On round screens with the ring, it is a thin second ring.
 - "Time left in" is a setting: the whole workout (the default) or the exercise or rest, whose
   seconds are in the corner as a number alone. With the strip, both are shown (on round
   screens, only the seconds).
