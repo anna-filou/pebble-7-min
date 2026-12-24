@@ -17,10 +17,12 @@ function secondsOptions(values) {
   });
 }
 
-// "Choose…", then every exercise with a figure; the ones with two sides once for each side.
+// "Choose…", then every exercise by name; the ones with two sides once for each side.
 function exerciseOptions() {
   var options = [{ label: 'Choose…', value: '' }];
-  exerciseList.forEach(function(exercise) {
+  exerciseList.slice().sort(function(a, b) {
+    return a.name < b.name ? -1 : 1;
+  }).forEach(function(exercise) {
     (exercise.sides ? [' left', ' right'] : ['']).forEach(function(side) {
       options.push({ label: exercise.name + side, value: exercise.name + side });
     });
@@ -150,8 +152,8 @@ function otherSection() {
 function customWorkouts() {
   var items = [{
     type: 'text',
-    defaultValue: 'The 7-Minute Workout and 7-Minute Advanced are built in. Your own workouts ' +
-                  'appear below them in the list on the&nbsp;watch.'
+    defaultValue: 'Your own workouts appear on the watch at the end of the list, below ' +
+                  '7-Minute&nbsp;Advanced.'
   }];
   for (var number = 0; number < MAX_WORKOUTS; number++) {
     items.push(workoutSection(number));

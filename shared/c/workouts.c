@@ -4,7 +4,7 @@
 #include "exercise_list.h"
 
 // ---------------------------------------------------------------------------
-// The exercises that have a figure
+// The exercises
 // ---------------------------------------------------------------------------
 
 #if ALL_WORKOUTS
@@ -13,23 +13,20 @@
 #define EXERCISES(X) CLASSIC_EXERCISES(X)
 #endif
 
-#define AS_ID(id, name, figure, sides) id,
+#define AS_ID(id, name, figure, sides, type) id,
 enum { EXERCISES(AS_ID) KNOWN_COUNT };
 
 typedef struct {
   const char *name;
-  uint32_t figure;
-  bool sides;
+  uint32_t figure;             // 0: not drawn yet, so only the name is shown
 } Known;
 
-#define AS_KNOWN(id, name, figure, sides) { name, figure, sides },
+#define AS_KNOWN(id, name, figure, sides, type) { name, figure },
 static const Known s_known[] = { EXERCISES(AS_KNOWN) };
 
 // ---------------------------------------------------------------------------
 // The built-in workouts
 // ---------------------------------------------------------------------------
-
-typedef enum { SIDE_NONE = 0, SIDE_LEFT = 1, SIDE_RIGHT = 2 } Side;
 
 typedef struct {
   uint8_t id;
@@ -108,10 +105,12 @@ static const BuiltIn s_built_in[] = {
 #define KEY_PROGRESS 8
 #define KEY_COLOR 9
 #define KEY_DURATION 10
+#define KEY_RANDOM_MINUTES 11
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 5
 #define DEFAULT_DURATION 30
+#define DEFAULT_RANDOM_MINUTES 10
 
 // When the clock is shown. The numbers are the same in config.js.
 #define CLOCK_NEVER 0
@@ -203,7 +202,39 @@ int workouts_count(void) {
   return BUILT_IN_COUNT + prv_custom_count();
 }
 
+#if ALL_WORKOUTS
+static WorkoutType s_random_type;
+static int s_random_minutes;
+
+void workouts_set_random(WorkoutType type, int minutes) {
+  s_random_type = type;
+  s_random_minutes = minutes;
+  persist_write_int(KEY_RANDOM_MINUTES, minutes);
+}
+
+int workouts_random_minutes(void) {
+  return persist_exists(KEY_RANDOM_MINUTES) ? persist_read_int(KEY_RANDOM_MINUTES)
+                                            : DEFAULT_RANDOM_MINUTES;
+}
+
+static int prv_choose_exercises(Exercise *exercises) {
+  RandomStep steps[MAX_RANDOM_STEPS];
+  const int count = random_workout_count(s_random_minutes, s_exercise_seconds, s_rest);
+  random_workout_choose(s_random_type, count, steps);
+  for (int i = 0; i < count; i++) {
+    prv_set_known(&exercises[i], steps[i].id, steps[i].side);
+    exercises[i].seconds = s_exercise_seconds;
+  }
+  return count;
+}
+#endif
+
 int workouts_get_exercises(int workout, Exercise *exercises) {
+#if ALL_WORKOUTS
+  if (workout == WORKOUT_RANDOM) {
+    return prv_choose_exercises(exercises);
+  }
+#endif
   if (workout < BUILT_IN_COUNT) {
     const BuiltIn *built_in = &s_built_in[workout];
     for (int i = 0; i < built_in->count; i++) {
@@ -217,7 +248,7 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
   char name[NAME_BYTES];
   prv_read_name(&reader, name);
   int count = prv_read_byte(&reader);
-  count = count > MAX_EXERCISES ? MAX_EXERCISES : count;
+  count = count > MAX_CUSTOM_EXERCISES ? MAX_CUSTOM_EXERCISES : count;
   for (int i = 0; i < count; i++) {
     prv_read_exercise(&reader, &exercises[i]);
   }
@@ -225,6 +256,14 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
 }
 
 void workouts_get_info(int workout, WorkoutInfo *info) {
+#if ALL_WORKOUTS
+  if (workout == WORKOUT_RANDOM) {
+    snprintf(info->name, NAME_BYTES, "%s, %d min", random_workout_name(s_random_type),
+             s_random_minutes);
+    info->summary[0] = 0;
+    return;
+  }
+#endif
   if (workout < BUILT_IN_COUNT) {
     const BuiltIn *built_in = &s_built_in[workout];
     snprintf(info->name, NAME_BYTES, "%s", built_in->name);

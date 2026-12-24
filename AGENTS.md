@@ -8,9 +8,9 @@ name in large type, and a thick frame that empties as the time runs out.
   as the owner is concerned (0.6.5, may become 1.0): keep its look and behaviour
   exactly as they are unless asked. New work is for Work It only. The code is still shared as much as
   possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
-- **Work It** (`apps/work-it`): the all-in-one app, with a list: both 7-minute workouts and
-  custom workouts written on the phone, and later random ones, as in the old Sworkit app (the
-  name is a wordplay on it). So far it is only what 7 Min Workout had up to 0.2.3; the randomizer is to be designed with mockups first.
+- **Work It** (`apps/work-it`): the all-in-one app, with a list: random workouts, as in the old
+  Sworkit app (the name is a wordplay on it), both 7-minute workouts, and custom workouts written
+  on the phone. Most exercises of the random workouts have no figure yet: only their name is shown.
 
 What both use (the workout screen, the exercises with their names and figures, the settings
 page) is in `shared/`, once. Never copy code between the apps: put it in `shared/`. See "Files"
@@ -140,6 +140,10 @@ its artwork.
   same gap under the head from the front as from the side.
 - Backlight: comes on for a moment when an exercise or rest starts by itself, wanted only
   when it is dark. `light_enable_interaction` leaves that to the watch's own settings.
+- Random workouts (Work It), mockup 33: pick a type, then the minutes (5, 10, 15, 20 or 30; the
+  last choice is selected again), and the workout waits paused at its first exercise. How the
+  exercises are chosen is in `design/exercises.md`. Exercises marked "jumps" in
+  `tools/exercise_list.py` get a setting to leave them out later (the owner's idea).
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -188,7 +192,13 @@ The files named here are in `shared/c` and `shared/js`.
 7. **Settings page**: `config.js` makes the page for each app; only Work It's has custom
    workouts. Clay can't add sections while the page is open, so the
    page always has 10 workout sections and `page-script.js` hides the unused ones.
-8. **Sharing**: each app has symbolic links to `shared/`. `ALL_WORKOUTS` in an app's
+8. **Exercises**: `tools/exercise_list.py` lists them all; `tools/export-figures.py` makes the
+   lists for the watch and the phone from it. An exercise's place in the list is stored in custom
+   workouts, so add new ones at the end only. To give one a figure, draw it in
+   `tools/mockup/exercises.py` under the same name and run the export.
+9. **Random workouts**: `random_workout.c` chooses the steps (tests: `test/random-test.c`).
+   `workouts.c` has them as the workout `WORKOUT_RANDOM`, made anew each time it is opened.
+10. **Sharing**: each app has symbolic links to `shared/`. `ALL_WORKOUTS` in an app's
    `app_config.h` says whether it has all exercises or only the 7-Minute Workout's; the figures
    in its `package.json` must match, and `tools/export-figures.py` writes them. JavaScript in
    `shared/js` can't `require` Clay (it looks from the real folder), so the app passes it on.
@@ -256,7 +266,7 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
                        30 to 37 are made of screenshots of test builds (35 and 36: the whole
                        7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time)
-design/exercises.md  - Proposed exercises for Work It's random workouts, as text
+design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 
 ## Lessons from all PET Projects apps

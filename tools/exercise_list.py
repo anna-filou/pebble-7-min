@@ -1,0 +1,101 @@
+# Every exercise, in the order of the apps' lists. tools/export-figures.py reads it.
+#
+# The watch and the phone know an exercise by its place here, also in the custom workouts that
+# are stored on a watch. So add new ones at the end of MORE, and don't move or remove any.
+#
+# (name, type, notes). The type is where random workouts use it; NONE is for the ones with
+# dumbbells, which are only in 7-Minute Advanced. In the notes:
+#   sides   it has a left and a right side, two steps after each other
+#   jumps   both feet leave the floor. For a setting to leave those out, which comes later
+# design/exercises.md says how each one goes. The ones without a drawing in
+# tools/mockup/exercises.py show only their name.
+
+# What 7 Min Workout has
+CLASSIC=[
+    ('Jumping jacks','CARDIO','jumps'),
+    ('Wall sit','LOWER_BODY',''),
+    ('Push-ups','UPPER_BODY',''),
+    ('Crunches','CORE',''),
+    ('Step-ups','LOWER_BODY',''),
+    ('Squats','LOWER_BODY',''),
+    ('Triceps dips','UPPER_BODY',''),
+    ('Plank','CORE',''),
+    ('High knees','CARDIO','jumps'),
+    ('Lunges','LOWER_BODY',''),
+    ('Push-up and rotation','UPPER_BODY',''),
+    ('Side plank','CORE','sides'),
+]
+
+# Work It has these too
+MORE=[
+    ('Reverse lunge and twist','LOWER_BODY',''),
+    ('Push-up, row, burpee','NONE',''),
+    ('Deadlift, curl, press','NONE','sides'),
+    ('Plank with arm lift','UPPER_BODY',''),
+    ('Side lunge, press','NONE',''),
+    ('Bent-over row','NONE',''),
+
+    ('Shoulder taps','UPPER_BODY',''),
+    ('Inchworms','UPPER_BODY',''),
+    ('Supermans','UPPER_BODY',''),
+    ('Arm circles','UPPER_BODY',''),
+    ('Reverse plank','UPPER_BODY',''),
+    ('Overhead arm claps','UPPER_BODY',''),
+
+    ('Side lunges','LOWER_BODY',''),
+    ('Glute bridges','LOWER_BODY',''),
+    ('Calf raises','LOWER_BODY',''),
+    ('Donkey kicks','LOWER_BODY','sides'),
+    ('Side leg raises','LOWER_BODY','sides'),
+    ('Good mornings','LOWER_BODY',''),
+    ('Fire hydrants','LOWER_BODY','sides'),
+    ('Single leg squats','LOWER_BODY','sides'),
+
+    ('Bicycle crunches','CORE',''),
+    ('Sit-ups','CORE',''),
+    ('Leg raises','CORE',''),
+    ('Flutter kicks','CORE',''),
+    ('Russian twists','CORE',''),
+    ('Heel touches','CORE',''),
+    ('Dead bug','CORE',''),
+    ('Bird dog','CORE',''),
+    ('Hollow body','CORE',''),
+    ('In and out abs','CORE',''),
+    ('Standing side crunches','CORE',''),
+
+    ('Butt kicks','CARDIO','jumps'),
+    ('Mountain climbers','CARDIO',''),
+    ('Burpees','CARDIO','jumps'),
+    ('Skaters','CARDIO','jumps'),
+    ('Jump squats','CARDIO','jumps'),
+    ('Plank jacks','CARDIO','jumps'),
+    ('Shadow boxing','CARDIO',''),
+    ('Front kicks','CARDIO',''),
+    ('Jump rope hops','CARDIO','jumps'),
+    ('Step touch','CARDIO',''),
+    ('Steam engine','CARDIO',''),
+    ('Windmill','CARDIO',''),
+    ('Lunge jumps','CARDIO','jumps'),
+
+    ('Forward fold','STRETCHING',''),
+    ('Downward dog','STRETCHING',''),
+    ("Child's pose",'STRETCHING',''),
+    ('Cobra','STRETCHING',''),
+    ('Cat-cow','STRETCHING',''),
+    ('Butterfly','STRETCHING',''),
+    ('Knees to chest','STRETCHING',''),
+    ('Quad stretch','STRETCHING','sides'),
+    ('Hamstring stretch','STRETCHING','sides'),
+    ('Hip flexor stretch','STRETCHING','sides'),
+    ('Calf stretch','STRETCHING','sides'),
+    ('Shoulder stretch','STRETCHING','sides'),
+    ('Triceps stretch','STRETCHING','sides'),
+    ('Side bend','STRETCHING','sides'),
+    ('Seated twist','STRETCHING','sides'),
+    ('Pigeon pose','STRETCHING','sides'),
+    ('Tree pose','STRETCHING','sides'),
+    ('Warrior II','STRETCHING','sides'),
+    ('Neck stretch','STRETCHING','sides'),
+    ('Chest stretch','STRETCHING',''),
+    ('Thread the needle','STRETCHING','sides'),
+]

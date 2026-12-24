@@ -20,7 +20,7 @@ function simplify(name) {
       .join('');
 }
 
-// Finds an exercise that has a figure: { id, side }, or null. A side ("left", "right") at
+// Finds an exercise that is in the list: { id, side }, or null. A side ("left", "right") at
 // the end counts for the exercises that have two sides.
 function findExercise(name) {
   var match = /^(.*?)[\s,(]+(left|right)\)?$/i.exec(name);

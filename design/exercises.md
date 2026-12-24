@@ -1,7 +1,7 @@
 # Exercises for Work It's random workouts
 
-A proposal, not in the app yet. No equipment except a wall and a sturdy chair. **Has a figure**
-means that it is already in the apps. **L/R** means left and right, as two steps after each other.
+All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
+chair. **Has a figure** means that it is drawn; the others show only their name. **L/R** means left and right, as two steps after each other.
 **Holds still** means that the figure doesn't move, so it is quick to draw and very small.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
@@ -118,11 +118,13 @@ or small variations.
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
-## How a workout is put together (proposal)
+## How a workout is put together
 
 - The exercise duration and the rest set on the phone (30 and 5 seconds by default). So 10
   minutes is 17 exercises, and the real length is the nearest that fits: 9:50.
 - Nothing comes back until every exercise of that type has been used.
+- With full body, upper body, lower body, core and cardio follow each other in that order, starting
+  at any of them.
 - An L/R exercise counts as two, and its sides follow each other.
 - The dumbbell exercises stay in 7-Minute Advanced only.
 

@@ -1,10 +1,14 @@
-// The workouts: the two that are built in, and the owner's own ones, which
-// the phone sends and the watch keeps.
+// The workouts: the ones that are built in, the owner's own ones, which the phone sends and
+// the watch keeps, and random ones.
 #pragma once
 
 #include <pebble.h>
 
-#define MAX_EXERCISES 30       // in one workout; the same limit as in shared/js/custom.js
+#include "app_config.h"
+#include "random_workout.h"
+
+#define MAX_CUSTOM_EXERCISES 30  // in one workout; the same limit as in shared/js/custom.js
+#define MAX_EXERCISES (ALL_WORKOUTS ? MAX_RANDOM_STEPS : MAX_CUSTOM_EXERCISES)
 #define NAME_BYTES 40          // longest name on the watch, with the closing 0
 
 typedef struct {
@@ -24,11 +28,20 @@ void workouts_init(void);
 void workouts_deinit(void);
 
 #define WORKOUT_7_MINUTE 0  // the first workout, in both apps
+#define WORKOUT_RANDOM -1   // the one that workouts_set_random describes
 
-int workouts_count(void);
+int workouts_count(void);   // without the random one
 void workouts_get_info(int workout, WorkoutInfo *info);
 // Copies the workout's exercises (up to MAX_EXERCISES) and returns how many there are.
+// WORKOUT_RANDOM has other exercises each time.
 int workouts_get_exercises(int workout, Exercise *exercises);
+
+#if ALL_WORKOUTS
+// What WORKOUT_RANDOM is: its type, and about how many minutes it takes.
+void workouts_set_random(WorkoutType type, int minutes);
+// The minutes it was set to last, also before the app was closed.
+int workouts_random_minutes(void);
+#endif
 
 int workouts_rest_seconds(void);
 // Whether the time and the time left are above a workout, while it is paused or running.

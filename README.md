@@ -4,7 +4,7 @@ Two apps that share most of their code:
 
 - **[7 Min Workout](apps/7-min-workout/)**: the 7-minute workout and nothing else. It opens
   ready to start.
-- **[Work It](apps/work-it/)**: a list of workouts, also your own, and later random ones. Not
+- **[Work It](apps/work-it/)**: random workouts, both 7-minute workouts, and your own. Not
   finished.
 
 <table>
@@ -31,7 +31,7 @@ there is a change in both.
 | File | What it is |
 | --- | --- |
 | **`apps/<app>/`** | **What is different in each app** |
-| `src/c/main.c` | 7 Min Workout: opens the workout. Work It: the list of workouts |
+| `src/c/main.c` | 7 Min Workout: opens the workout. Work It: the lists of workouts and minutes |
 | `src/c/app_config.h` | Whether the app has every workout and exercise |
 | `src/pkjs/index.js` | The app's name for the settings page, and whether it has custom workouts |
 | `package.json`, `package-lock.json` | Name, version, and the list of figures and images |
@@ -40,6 +40,7 @@ there is a change in both.
 | **`shared/c/`** | **The watch side** |
 | `app.c` | Starting and stopping, messages from the phone, the clock's minutes |
 | `workouts.c` | The workouts: the built-in ones, and yours, kept on the watch |
+| `random_workout.c` | Chooses the exercises of a random workout |
 | `workout_screen.c` | A running workout: layout, frame, time, buttons |
 | `figure.c` | Loads and unpacks a figure, fits it to the space on the screen, draws it |
 | `clock_strip.c` | The strip with the time, on the list and during a workout |
@@ -58,9 +59,11 @@ there is a change in both.
 | `images/` | Pebble's action bar icons, the dots of the progress bar, Pebble's star for "Done" |
 | `wscript` | The build script |
 | **Outside the apps** | |
-| `tools/export-figures.py` | Turns the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
+| `tools/exercise_list.py` | All exercises: name, type, whether they have two sides |
+| `tools/export-figures.py` | Turns that list and the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
 | `tools/mockup/` | The figures themselves (`body.py`, `exercises.py`), and the scripts of the mockups |
 | `test/custom-test.js` | Tests for `custom.js`: `node test/custom-test.js` |
+| `test/random-test.c` | Tests for `random_workout.c`; the command is at its top |
 | `test/built-in-test.js` | Checks that `built-in.js` matches the watch: `node test/built-in-test.js` |
 | `design/mockups/` | The mockups from the design stage |
 | `.github/workflows/release.yml` | Builds a release of one app on GitHub |

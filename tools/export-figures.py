@@ -1,8 +1,9 @@
-# Turns the drawn exercises (tools/mockup/exercises.py) into what the app uses:
+# Turns the list of exercises (tools/exercise_list.py) and the drawn ones
+# (tools/mockup/exercises.py) into what the apps use:
 #
-#   shared/figures/*.bin        one moving figure per exercise: Pebble's own vector format
+#   shared/figures/*.bin        one moving figure per drawn exercise: Pebble's own vector format
 #                               for animations (Pebble Draw Commands), packed
-#   shared/c/exercise_list.h    the exercises' names and figures, for the watch
+#   shared/c/exercise_list.h    the exercises, for the watch
 #   shared/js/exercise-list.js  the same names, for the settings page on the phone
 #   apps/*/package.json         the figures each app has (only that part is changed)
 #
@@ -14,8 +15,9 @@ import json,math,os,struct,sys
 from itertools import groupby
 ROOT=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.dont_write_bytecode=True
-sys.path.insert(0,ROOT+'/tools/mockup')
-from exercises import M,CLASSIC,ADV
+sys.path[:0]=[ROOT+'/tools',ROOT+'/tools/mockup']
+from exercise_list import CLASSIC,MORE
+from exercises import M
 SCALE=4                        # units in the file for 1 unit of the drawing
 FPS=16                         # frames a second
 EDGE=1/1.15                    # the white edges are drawn for the size on a Pebble Time 2
@@ -76,24 +78,24 @@ def pack(frames):
                 for a,b in zip(path[i-1] if i else (0,0),path[i]):
                     out+=struct.pack('<b',b-a) if abs(b-a)<128 else struct.pack('<bh',-128,b-a)
     return out
-slug=lambda n:n.lower().replace(',','').replace('-','_').replace(' ','_')
+slug=lambda n:n.lower().replace(',','').replace("'",'').replace('-','_').replace(' ','_')
 if __name__=='__main__':
-    names=CLASSIC+[n for n in dict.fromkeys(a[0] for a in ADV) if n not in CLASSIC]
+    drawn=lambda group:[n for n,type,notes in group if n in M]
     total=0;os.makedirs(ROOT+'/shared/figures',exist_ok=True)
-    for n in names:
+    for n in drawn(CLASSIC+MORE):
         d=pack(film(M[n]));total+=len(d);open(ROOT+'/shared/figures/%s.bin'%slug(n),'wb').write(d)
         print('%-26s %4.1f s %6d bytes'%(n,M[n].period,len(d)))
     print('total',total)
-    note='Made by tools/export-figures.py. Change the exercises there, not here.'
-    sided=[n for n in names if n in('Side plank','Deadlift, curl, press')]
+    note='Made by tools/export-figures.py from tools/exercise_list.py. Change them there, not here.'
     with open(ROOT+'/shared/c/exercise_list.h','w') as f:
-        f.write('// %s\n#pragma once\n\n// X(id, name, figure, has a left and a right side)'%note)
-        for group,members in (('CLASSIC',CLASSIC),('MORE',names[len(CLASSIC):])):
-            f.write('\n#define %s_EXERCISES(X) \\\n'%group+' \\\n'.join('  X(%s, "%s", RESOURCE_ID_FIGURE_%s, %s)'%(slug(n).upper(),n,slug(n).upper(),'true' if n in sided else 'false') for n in members)+'\n')
+        f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, has a left and a right side, type in random workouts)'%note)
+        for label,group in (('CLASSIC',CLASSIC),('MORE',MORE)):
+            rows=['  X(%s, "%s", %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type) for n,type,notes in group]
+            f.write('\n#define %s_EXERCISES(X) \\\n'%label+' \\\n'.join(rows)+'\n')
     with open(ROOT+'/shared/js/exercise-list.js','w') as f:
         f.write('// %s\n// The order is the same as on the watch: an exercise is sent as its place in this list.\nmodule.exports = [\n'%note)
-        f.write(',\n'.join("  { name: '%s', sides: %s }"%(n,'true' if n in sided else 'false') for n in names)+'\n];\n')
-    for app,members in (('7-min-workout',CLASSIC),('work-it',names)):
+        f.write(',\n'.join("  { name: '%s', sides: %s }"%(n.replace("'","\\'"),'true' if 'sides' in notes else 'false') for n,type,notes in CLASSIC+MORE)+'\n];\n')
+    for app,group in (('7-min-workout',CLASSIC),('work-it',CLASSIC+MORE)):
         path=ROOT+'/apps/%s/package.json'%app;package=json.load(open(path));resources=package['pebble']['resources']
-        resources['media']=[m for m in resources['media'] if not m['file'].startswith('figures/')]+[{'type':'raw','name':'FIGURE_'+slug(n).upper(),'file':'figures/%s.bin'%slug(n)} for n in members]
+        resources['media']=[m for m in resources['media'] if not m['file'].startswith('figures/')]+[{'type':'raw','name':'FIGURE_'+slug(n).upper(),'file':'figures/%s.bin'%slug(n)} for n in drawn(group)]
         with open(path,'w') as f:f.write(json.dumps(package,indent=2,ensure_ascii=False)+'\n')

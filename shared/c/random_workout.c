@@ -1,0 +1,72 @@
+#include "random_workout.h"
+
+#include <stdbool.h>
+#include <stdlib.h>
+
+#include "exercise_list.h"
+
+typedef struct {
+  bool sides;
+  unsigned char type;
+} Choice;
+
+#define AS_CHOICE(id, name, figure, sides, type) { sides, type },
+static const Choice s_choices[] = { CLASSIC_EXERCISES(AS_CHOICE) MORE_EXERCISES(AS_CHOICE) };
+#define CHOICE_COUNT ((int)(sizeof(s_choices) / sizeof(s_choices[0])))
+
+// Steps between two times of the same exercise, if there are enough others.
+#define WISHED_GAP 6
+
+const char *random_workout_name(WorkoutType type) {
+  static const char *const names[TYPE_COUNT] = {
+    "Full body", "Upper body", "Lower body", "Core", "Cardio", "Stretching"
+  };
+  return names[type];
+}
+
+int random_workout_count(int minutes, int exercise_seconds, int rest_seconds) {
+  const int each = exercise_seconds + rest_seconds;
+  const int count = (60 * minutes + rest_seconds + each / 2) / each;  // no rest after the last one
+  return count > MAX_RANDOM_STEPS ? MAX_RANDOM_STEPS : count;
+}
+
+void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
+  unsigned char times[CHOICE_COUNT];  // how often each has been used
+  int last[CHOICE_COUNT];             // the step where it was used last
+  for (int i = 0; i < CHOICE_COUNT; i++) {
+    times[i] = 0;
+    last[i] = -WISHED_GAP;
+  }
+
+  int turn = rand() % 4;
+  for (int at = 0; at < count;) {
+    const int now = type == FULL_BODY ? UPPER_BODY + turn++ % 4 : (int)type;
+    // At the end, there may be no room for both sides.
+    #define POSSIBLE(i) (s_choices[i].type == now && (!s_choices[i].sides || at + 2 <= count))
+
+    int fewest = 255;
+    for (int i = 0; i < CHOICE_COUNT; i++) {
+      if (POSSIBLE(i) && times[i] < fewest) {
+        fewest = times[i];
+      }
+    }
+    int chosen = 0;
+    for (int gap = WISHED_GAP, found = 0; found == 0; gap--) {
+      for (int i = 0; i < CHOICE_COUNT; i++) {
+        // Each one that is found has the same chance to be the chosen one in the end.
+        if (POSSIBLE(i) && times[i] == fewest && at - last[i] >= gap && rand() % ++found == 0) {
+          chosen = i;
+        }
+      }
+    }
+    #undef POSSIBLE
+
+    const bool sides = s_choices[chosen].sides;
+    steps[at++] = (RandomStep) { chosen, sides ? SIDE_LEFT : SIDE_NONE };
+    if (sides) {
+      steps[at++] = (RandomStep) { chosen, SIDE_RIGHT };
+    }
+    times[chosen]++;
+    last[chosen] = at - 1;
+  }
+}

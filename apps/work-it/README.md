@@ -1,9 +1,8 @@
 # Work It
 
-Workouts on your Pebble: the 7-Minute Workout, 7-Minute Advanced, and your own. Random workouts
-are planned.
+Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, and your own.
 
-**Not finished:** this is the start of the app, with what 7 Min Workout had up to version 0.2.3.
+**Not finished:** most exercises of the random workouts have no moving figure yet, only their name.
 
 <img src="screenshots/emery_1_list.png" alt="The list of workouts" width="200">
 
@@ -26,6 +25,10 @@ are planned.
 
 ## Workouts
 
+- **Random workout:** pick full body, upper body, lower body, core, cardio or stretching, and then 5 to
+  30 minutes. The exercises are different each time, and none comes back before all of its type have
+  been used. Exercises with a left and a right side take two turns. The workout ends as close to the
+  minutes as whole exercises allow.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,
   with a rest between them to turn over.
 - **7-Minute Advanced:** 9 steps of 30 or 60 seconds with two dumbbells, after the New York
@@ -47,8 +50,8 @@ are planned.
 - **Show clock bar:** always, only when paused, or never. Without it, the figure is larger.
 - **Animate exercise while paused:** off by default.
 - **Add custom workout:** a name, and the exercises, one per line. A number at the end of a
-  line is the seconds ("Plank 45"); without one it is the exercise duration. "Add an exercise" lists the
-  exercises that have a figure. Anything else works too, with its name only. Up to 30
+  line is the seconds ("Plank 45"); without one it is the exercise duration. "Add an exercise" lists
+  all exercises in the app. Anything else works too, with its name only. Up to 30
   exercises in a workout.
 
 ## Watches
