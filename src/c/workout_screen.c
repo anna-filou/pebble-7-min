@@ -28,17 +28,18 @@
 #define FRAME (LARGE ? 22 : 14)          // thickness of the coloured frame
 #define SIDE_SPACE 3                     // between the frame and anything inside it
 
-// Names use the first font that needs no more than two lines, then the second.
+// Names use the first font if they need no more than two lines in it (one on Pebble Time
+// Round, or no room is left for the figure), and otherwise the second.
 #define NAME_FONT (LARGE ? FONT_KEY_GOTHIC_28_BOLD : FONT_KEY_GOTHIC_24_BOLD)
 #define SMALL_NAME_FONT (LARGE ? FONT_KEY_GOTHIC_24_BOLD : FONT_KEY_GOTHIC_18_BOLD)
-#define NAME_TWO_LINES (LARGE ? 60 : 52) // the height of two lines in the first font
+#define NAME_MOST_HEIGHT PBL_IF_RECT_ELSE(LARGE ? 60 : 52, LARGE ? 60 : 30)
 #define READY_FONT (LARGE ? FONT_KEY_GOTHIC_24 : FONT_KEY_GOTHIC_18)
 #define READY_TEXT "Get ready for"
 #define READY_HEIGHT (LARGE ? 25 : 18)
 // Where the text starts, down from the frame. The fonts leave empty space above the letters.
-#define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -3 : -4, LARGE ? 10 : 2)
+#define TEXT_TOP PBL_IF_RECT_ELSE(LARGE ? -3 : -4, LARGE ? 10 : 7)
 #define NAME_EXTRA_TOP PBL_IF_RECT_ELSE(LARGE ? 8 : 3, 0)  // when the name is alone
-#define FIGURE_SPACE 8                   // between the name and the figure
+#define FIGURE_SPACE (LARGE ? 8 : 5)                   // between the name and the figure
 
 #define SECONDS_FONT (LARGE ? FONT_KEY_LECO_26_BOLD_NUMBERS_AM_PM : FONT_KEY_LECO_20_BOLD_NUMBERS)
 #define SECONDS_HEIGHT (LARGE ? 26 : 20)
@@ -87,13 +88,18 @@ static int s_seconds_width;    // of the widest number, set by prv_layout
 // The layout: where the name and the figure go
 // ---------------------------------------------------------------------------
 
-// The part of the screen the action bar leaves free.
+// Beside the action bar, everything moves into the width that is left. Round screens keep
+// the ring where it is, under the bar, and only leave the same space free on both sides.
 static int prv_width(void) {
-  return PBL_DISPLAY_WIDTH - (s_paused ? ACTION_BAR_WIDTH : 0);
+  return PBL_DISPLAY_WIDTH - PBL_IF_RECT_ELSE(s_paused ? ACTION_BAR_WIDTH : 0, 0);
+}
+
+static int prv_side_space(void) {
+  return PBL_IF_ROUND_ELSE(s_paused ? ACTION_BAR_WIDTH : FRAME, FRAME) + SIDE_SPACE;
 }
 
 static GRect prv_text_box(int top, int height) {
-  const int space = FRAME + SIDE_SPACE;
+  const int space = prv_side_space();
   return GRect(space, top, prv_width() - 2 * space, height);
 }
 
@@ -145,12 +151,10 @@ static bool prv_figure_room(int y, int *left, int *right) {
     return false;
   }
   const int half = prv_square_root(radius * radius - away * away);
-  *left = PBL_DISPLAY_WIDTH / 2 - half;
-  *right = PBL_DISPLAY_WIDTH / 2 + half;
-  if (*right > prv_width() - SIDE_SPACE) {
-    *right = prv_width() - SIDE_SPACE;
-  }
-  return *left < *right;
+  const int most = PBL_DISPLAY_WIDTH / 2 - prv_side_space();
+  *left = PBL_DISPLAY_WIDTH / 2 - (half < most ? half : most);
+  *right = PBL_DISPLAY_WIDTH / 2 + (half < most ? half : most);
+  return true;
 #endif
 }
 
@@ -175,7 +179,7 @@ static void prv_layout(void) {
   s_name_top = FRAME + TEXT_TOP + (s_resting ? READY_HEIGHT : NAME_EXTRA_TOP);
   s_name_font = NAME_FONT;
   s_name_height = prv_measure_name(s_name_font, s_name_top);
-  if (s_name_height > NAME_TWO_LINES && exercise->figure) {
+  if (s_name_height > NAME_MOST_HEIGHT && exercise->figure) {
     s_name_font = SMALL_NAME_FONT;
     s_name_height = prv_measure_name(s_name_font, s_name_top);
   }
@@ -241,7 +245,9 @@ static void prv_draw(Layer *layer, GContext *ctx) {
 
   graphics_context_set_text_color(ctx, GColorBlack);
   if (s_resting) {
-    prv_draw_text(ctx, READY_TEXT, READY_FONT, FRAME + TEXT_TOP, READY_HEIGHT + 8);
+    graphics_draw_text(ctx, READY_TEXT, fonts_get_system_font(READY_FONT),
+                       prv_text_box(FRAME + TEXT_TOP, READY_HEIGHT + 8),
+                       GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
   }
   int name_top = s_name_top;
   if (!s_exercises[s_index].figure) {

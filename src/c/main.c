@@ -30,7 +30,7 @@
 #define STRIP_DIGIT_HEIGHT PBL_IF_ROUND_ELSE(11, 14)
 #define STRIP_DIGIT_TOP PBL_IF_ROUND_ELSE(7, 10)
 #define TIME_DATE_GAP 6        // space between the time and the date's slash
-#define TEXT_LEFT PBL_IF_ROUND_ELSE(22, 10)
+#define TEXT_LEFT (PBL_DISPLAY_WIDTH >= 200 ? 10 : 5)  // level with the names in the list
 
 static Window *s_window;
 static Layer *s_strip;

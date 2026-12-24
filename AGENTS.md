@@ -1,12 +1,12 @@
 ## Project Overview
 
 A 7-minute workout app for Pebble watches: a circuit of exercises with a
-moving figure, the exercise name in large type, and a circle that empties as
-the time runs out. Two built-in workouts (Classic, and Advanced with two
+moving figure, the exercise name in large type, and a coloured frame that empties
+as the time runs out. Two built-in workouts (Classic, and Advanced with two
 dumbbells), and custom workouts written on the phone's settings page.
 
-**Status: design.** There is no code yet. The mockups are in
-`design/mockups/`; the owner picks the look before coding starts.
+**Status: first builds.** The app works in the emulator on all platforms; the
+owner tests it on the watch. The mockups are in `design/mockups/`.
 Inspired by 7-Minute+ by Ycleptic Studios (credit it in the README and the
 store listing). The figures are our own drawings; don't copy its artwork.
 
@@ -43,11 +43,10 @@ store listing). The figures are our own drawings; don't copy its artwork.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their
   length, hands and feet on the floor stay put, and a movement only stops where a
-  person would. `tools/mockup/body.py` draws and moves them (its numbers are meant
-  to be ported to C), `exercises.py` has the key poses, `moves.py` the screens and
-  the placement rule (clear of the seconds): mockups 24 and 25. The owner
-  approved the figures except for three last fixes (torso in squats and dips, arm
-  lift). `poses.py` has the old thin figures of mockups 1 to 23.
+  person would. `tools/mockup/body.py` draws and moves them,
+  `exercises.py` has the key poses, `moves.py` the screens of mockups 24 and 25, and
+  `tools/export-figures.py` turns them into the app's files. The owner approved the
+  figures. `poses.py` has the old thin figures of mockups 1 to 23.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.
 - From the owner's corrections: seen from the front, legs are straight (jumping
@@ -79,10 +78,38 @@ store listing). The figures are our own drawings; don't copy its artwork.
 
 ## Supported Platforms
 
-Planned: basalt (Pebble Time), chalk (Pebble Time
+basalt (Pebble Time), chalk (Pebble Time
 Round), diorite (Pebble 2), emery (Pebble Time 2, 200x228), flint (Pebble 2
 Duo) and gabbro (Pebble Round 2). See `targetPlatforms` in package.json.
 aplite (Pebble classic) is left out for now. The owner tests on emery only.
+
+## Architecture
+
+1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
+   second and writes a Pebble Draw Command sequence (`resources/figures/`),
+   which the watch's own code loads and draws. They are not GIFs or bitmaps.
+   Points are 13.3 fixed point, 4 times larger than drawn. Joints are lines with
+   round ends (two equal points make a dot), because PDC circles only have
+   whole-pixel centres and shake.
+2. **Fitting** (`figure.c`): after loading, all frames are measured per row,
+   and the points are scaled once to the largest size that fits a "room"
+   function (clear of the frame or ring, the seconds and the action bar). The
+   right side is the same file, mirrored.
+3. **Stray dashes**: the firmware draws a 4 to 6 pixel dash beside thick,
+   almost upright lines whose end lies between two pixel rows. So
+   `prv_snap_steep_lines` moves such ends to whole rows. To check a change, draw
+   every frame in a test build and look for dark runs in one row with white
+   above and below (`graphics_capture_frame_buffer`).
+4. **Time** (`workout_screen.c`): one linear `Animation` as long as the rest or
+   the work; its end starts the next part. Pausing unschedules it.
+5. **Pause**: a new `ActionBarLayer` each time. One that is removed while its
+   button is down keeps that icon nudged when it is shown again.
+6. **Settings**: the phone keeps them (localStorage), and sends them in one
+   message when saved and whenever the watch app opens. The custom workouts are
+   one byte array; its layout is in `workouts.c`, and `custom.js` writes it.
+   Limits (10 workouts, 30 exercises, 3000 bytes) are in both.
+7. **Settings page**: Clay can't add sections while the page is open, so the
+   page always has 10 workout sections and `page-script.js` hides the unused ones.
 
 ## Commands
 
@@ -135,6 +162,7 @@ The `--vnc` flag enables a VNC-based display backend that doesn't require X11.
 ## Project Structure
 
 ```
+src/, resources/, tools/, test/ - see the table "Files" in README.md
 notes/preferences.md - The owner's preferences, the same in every PET Projects app
 design/mockups/      - Mockups of the screens, the figures and the settings page
 tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.py design/mockups
@@ -269,6 +297,10 @@ here and copy the section to the other repos.
   part, with `$$RETURN_TO$$` replaced by the `return_to` parameter.
 - The emulator's phone (pypkjs) makes timeline pins (DOWN from the watchface
   shows them) but has no permissions: everything is allowed.
+- `pebble emu-app-config` gives `BROWSER` a local file whose refresh address
+  holds the page; undo its HTML escapes (`&#x27;`, `&amp;`) before using it.
+- Only one emulator can run with `--vnc` at a time: `pebble kill` before the
+  next platform.
 - `pebble emu-bt-connection --connected no` does not cut the app off from
   the emulator's phone. Killing pypkjs stops buttons and screenshots too.
   To test "no answer from the phone", use a temporary build whose phone
