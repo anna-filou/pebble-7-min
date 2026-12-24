@@ -106,13 +106,13 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
-- Only calf raises, reverse plank, hamstring stretch, chest stretch, pigeon pose and hollow body show feet (short ones); other
+- Only calf raises, reverse plank, hamstring stretch, chest stretch, pigeon pose, hollow body and supermans show feet (short ones); other
   figures have none. In the chest stretch they show which side is the front.
 - From the owner's corrections: elbows bend the way a person's do; what is in front must not change
   abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
-  and down; in the skater the opposite arm and leg go together; the side bend has one hand on the hip; the
+  and down; in the skater the opposite arm and leg go together (hand to foot), and the free leg is bent backwards; the side bend has one hand on the hip; the
   pigeon pose is seen from the side (from the front looked very wrong), with the calf flat on the floor;
-  hollow body has the arms along the body and toes up, so it doesn't look like the superman; a far arm
+  hollow body has the arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
   comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two

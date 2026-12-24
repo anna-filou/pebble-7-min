@@ -41,7 +41,11 @@ i2=at(160,60,Q=(243,318),N=(345,300),H=(465,224),K=(500,322),F=(525,425),E=(322,
 i3=at(160,60,Q=(152,305),N=(255,300),H=(395,262),K=(462,342),F=(525,425),E=(222,365),A=(195,430),t=.35)
 i4=at(160,60,Q=(85,280),N=(185,300),H=(328,348),K=(428,388),F=(525,425),E=(186,365),A=(183,430),t=.35,hold=.3)
 M['Inchworms']=Traced([i0,i1,i2,i3,i4,i3,i2,i1],to)
-M['Supermans']=Move([K((56,87),180,R(178),R(178),R(1),R(1),.7,.15,head=182),K((56,88),186,R(203),R(203),R(341),R(341),.7,.5,head=212,curl=22)],'aaaa')
+def toes(J,t):
+    """Short feet, toes down: they show that it lies on its front."""
+    k,a=J['nl'][1:];s=math.degrees(math.atan2(k[1]-a[1],a[0]-k[0]));q=math.radians(20+55*max(0,min(1,(s+1)/20)))
+    return [('line',[a,(a[0]+8.5*math.cos(q),a[1]+8.5*math.sin(q))],8,0,0)],()
+M['Supermans']=Move([K((56,87),180,R(178),R(178),R(1),R(1),.7,.15,head=182),K((56,88),186,R(203),R(203),R(341),R(341),.7,.5,head=212,curl=22)],'aaaa',extra=toes)
 circle=[('v',12.5+1.5*cos(a),1+4.5*sin(a),25+3*cos(a),1+9*sin(a)) for a in range(0,360,45)]
 M['Arm circles']=Move([K((50,HY),UP,flip(q),q,(42.6,FL),(57.4,FL),.15) for q in circle],'vvpp',front=True)
 to=photo(.125,500,450)
@@ -135,9 +139,9 @@ M['Mountain climbers']=Move([mc((64,87),(97.5,88.5),t=.17,hold=.04),mc((80,75),(
 A_=(34,HAND);bu=lambda h,a,na=A_,f=(98,88.5),**o:K(h,a,na,na,f,f,**o)
 M['Burpees']=Move([bu((50,HY),UP,(47,HY),(50,FL),t=.45,hold=.05),bu((62,69),197,f=(50,FL),t=.2,hold=.05),bu((70,58),190,f=(74,80),t=.2),bu(hi,ha,t=.3,hold=.2,head=ha-4),
   bu((70,58),190,f=(74,80),t=.2),bu((62,69),197,f=(50,FL),t=.4,hold=.05),bu((50,HY),UP,(28,14),(50,FL),t=.18),bu((50,HY-10),UP,(39,-16),(50,FL-10),t=.2),bu((50,HY),UP,(28,14),(50,FL),t=.35)],'pppp',elbow=-1,knee=1)
-# Traced by eye from the "super skater jump": the arm goes with the opposite leg.
-w0=dict(Q=(27,3),N=(30,26),H=(33,48),S=(19,20),s=(42.5,17.5),P=(26,51),p=(39,51),K=(20,70),F=(24,FL),k=(56,64),f=(74,76),E=(11,32),A=(13,46),e=(43,32),a=(29.5,36),t=.28,hold=.16,order='l L B !A !Q !a')
-w1=dict(Q=(50,-6),N=(50,18),H=(50,40),S=(38,9.6),s=(62,9.6),P=(43.4,41.6),p=(56.6,41.6),K=(37,59),F=(30,77),k=(63,59),f=(70,77),E=(30,22),A=(31,36),e=(70,22),a=(69,36),t=.26,order='L l B !a !Q !A')
+# As in the Sworkit video: one hand to the opposite foot, the free leg bent backwards; feet wide apart in the jump.
+w0=dict(Q=(17,24),N=(30,39),H=(46,58),S=(22,34),s=(38,44),P=(41,58),p=(51,58),K=(25,70),F=(27,FL),k=(58,77),f=(76,69),E=(12,44),A=(16,57),e=(37,59),a=(31,72),t=.3,hold=.2,order='l L B !A !Q !a')
+w1=dict(Q=(50,4),N=(50,27),H=(50,48),S=(38,19.6),s=(62,19.6),P=(43.4,50),p=(56.6,50),K=(33,66),F=(22,82),k=(67,66),f=(78,82),E=(30,33),A=(27,47),e=(70,33),a=(73,47),t=.28,order='L l B !a !Q !A')
 w2=mirrored(w0,50);w3=mirrored(w1,50)
 M['Skaters']=Traced([w0,w1,w2,w3])
 js=lambda h,a,arm,f=FL,**o:K(h,a,arm,arm,(50,f),(50,f),**o)
