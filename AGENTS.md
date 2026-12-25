@@ -306,6 +306,7 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        figures.py (38 to 42: all figures of the random workouts, by type)
                        43 and 44 (test builds): changing the durations on the watch, in Work It; the owner
                        chose A of mockup 43, a screen before the workout
+                       45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises)
 design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 
