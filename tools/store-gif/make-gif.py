@@ -44,10 +44,11 @@ LISTS=[(a,a+d) for a,d,c in seg if c==1]
 TORN={i for i in range(len(got)) if got[i][2]<2 and torn(i)};TORN|={i for i in range(1,len(got)) if got[i][2]<2 and any(a<=got[i][0]<b for a,b in LISTS) and scroll_torn(i)};print('torn',len(TORN))
 for i,(t,b,n) in enumerate(got):
     p,c=play(t)
-    if (c>1 and n<2) or i in TORN or p<start:continue
-    p-=start
+    if (c>1 and n<2) or i in TORN:continue
+    early=p<start;p=max(0,p-start)
     im=norm(b);k=im.tobytes()
     if P and P[-1][2]==k:continue
+    if early:P=[(0,im,k)];continue       # what is on the screen at the start
     if P and p-P[-1][0]<.03:P[-1]=(P[-1][0],im,k)
     else:P.append((p,im,k))
 total=P[-1][0]+.25;t=[round(x[0]*100) for x in P]+[round(total*100)];t[0]=0

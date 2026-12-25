@@ -18,11 +18,11 @@ How to make them again:
 3. `python3 record.py work.pkl emery wait:.7:1 select:.8:1 ...` presses buttons and records. Each
    step is button:seconds:speed. The seconds are those of the GIF; the speed is 1 for the lists,
    and 2 for a workout (it is recorded at half speed).
-4. `python3 make-gif.py work.pkl work.gif .4` leaves out half-drawn pictures and writes the GIF.
+4. `python3 make-gif.py work.pkl work.gif .2` leaves out half-drawn pictures and writes the GIF.
    The number is where it starts, in seconds.
 
 The steps used:
 
 - 7 Min Workout: `select:14:2`, from .12 seconds
-- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:14.5:2`, from .4 seconds (20 min
+- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:14.5:2`, from .2 seconds (20 min
   was selected last)
