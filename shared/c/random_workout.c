@@ -8,9 +8,10 @@
 typedef struct {
   bool sides;
   unsigned char type;
+  unsigned char equipment;
 } Choice;
 
-#define AS_CHOICE(id, name, figure, sides, type) { sides, type },
+#define AS_CHOICE(id, name, figure, sides, type, equipment) { sides, type, equipment },
 static const Choice s_choices[] = { CLASSIC_EXERCISES(AS_CHOICE) MORE_EXERCISES(AS_CHOICE) };
 #define CHOICE_COUNT ((int)(sizeof(s_choices) / sizeof(s_choices[0])))
 
@@ -30,7 +31,17 @@ int random_workout_count(int minutes, int exercise_seconds, int rest_seconds) {
   return count > MAX_RANDOM_STEPS ? MAX_RANDOM_STEPS : count;
 }
 
-void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
+int random_workout_equipment(WorkoutType type) {
+  int equipment = EQUIPMENT_NONE;
+  for (int i = 0; i < CHOICE_COUNT; i++) {
+    if (type == FULL_BODY ? s_choices[i].type <= CARDIO : s_choices[i].type == type) {
+      equipment |= s_choices[i].equipment;
+    }
+  }
+  return equipment;
+}
+
+void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
   unsigned char times[CHOICE_COUNT];  // how often each has been used
   int last[CHOICE_COUNT];             // the step where it was used last
   for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -42,7 +53,8 @@ void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
   for (int at = 0; at < count;) {
     const int now = type == FULL_BODY ? UPPER_BODY + turn++ % 4 : (int)type;
     // At the end, there may be no room for both sides.
-    #define POSSIBLE(i) (s_choices[i].type == now && (!s_choices[i].sides || at + 2 <= count))
+    #define POSSIBLE(i) (s_choices[i].type == now && !(s_choices[i].equipment & ~equipment) && \
+                         (!s_choices[i].sides || at + 2 <= count))
 
     int fewest = 255;
     for (int i = 0; i < CHOICE_COUNT; i++) {

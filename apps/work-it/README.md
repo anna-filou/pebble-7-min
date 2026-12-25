@@ -27,7 +27,8 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 - **Random workout:** pick full body, upper body, lower body, core, cardio or stretching, and then 5 to
   60 minutes. The exercises are different each time, and none comes back before all of its type have
   been used. Exercises with a left and a right side take two turns. The workout ends as close to the
-  minutes as whole exercises allow.
+  minutes as whole exercises allow. With "Dumbbells" on, under "Equipment", 14 dumbbell exercises are mixed in
+  with the upper body, lower body and core ones.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,
   with a rest between them to turn over.
 - **7-Minute Advanced:** 9 steps of 30 or 60 seconds with two dumbbells, after the New York
@@ -54,6 +55,7 @@ still take the minutes you picked. The 7-minute workouts have no long rests.
 - **Rest between exercises:** 5 seconds, or none to 60.
 - **Long rest:** 30 seconds, or none to 120. It takes the place of a normal rest, so it must be longer.
 - **Long rest every:** 5 exercises, or 2 to 10.
+- **Equipment:** dumbbells, off by default. It can be changed on the watch too.
 - **Countdown style:** a ring around the screen, or a bar at the bottom. The bar gets shorter
   during an exercise, and grows during a rest.
 - **Countdown color:** 16 colours, for exercises. Black-and-white watches always show black.

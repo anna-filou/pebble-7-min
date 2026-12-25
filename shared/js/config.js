@@ -109,6 +109,23 @@ function durationSection(app) {
   ]) };
 }
 
+// What the random workouts can use. phone.js adds the bits of the ones that are switched on, and
+// the watch gets that number (EQUIPMENT_... in random_workout.h).
+var EQUIPMENT = [{ key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 }];
+
+function equipmentSection() {
+  return { type: 'section', items: [
+    { type: 'heading', size: 4, defaultValue: 'Equipment' }
+  ].concat(EQUIPMENT.map(function(equipment) {
+    return {
+      type: 'toggle',
+      messageKey: equipment.key,
+      label: equipment.label,
+      defaultValue: false
+    };
+  })) };
+}
+
 function countdownSection() {
   return { type: 'section', items: [
     {
@@ -189,11 +206,14 @@ function customWorkouts() {
 module.exports = function(app) {
   return [
     { type: 'heading', defaultValue: app.name },
-    durationSection(app),
+    durationSection(app)
+  ].concat(app.customWorkouts ? [equipmentSection()] : [], [
     countdownSection(),
     otherSection()
-  ].concat(
+  ],
     app.customWorkouts ? customWorkouts() : [],
     [{ type: 'submit', defaultValue: 'Save' }]
   );
 };
+
+module.exports.EQUIPMENT = EQUIPMENT;

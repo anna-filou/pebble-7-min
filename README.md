@@ -33,6 +33,7 @@ there is a change in both.
 | **`apps/<app>/`** | **What is different in each app** |
 | `src/c/main.c` | 7 Min Workout: opens the workout. Work It: the lists of workouts and minutes |
 | `src/c/start_screen.c`, `src/c/list.c` | Only Work It: the screen before a workout, with the durations; and what all its lists have in common |
+| `src/c/equipment_screen.c` | Only Work It: the switches for equipment |
 | `src/c/app_config.h` | Whether the app has every workout and exercise |
 | `src/pkjs/index.js` | The app's name for the settings page, and whether it has custom workouts |
 | `package.json`, `package-lock.json` | Name, version, and the list of figures and images |
@@ -60,7 +61,7 @@ there is a change in both.
 | `images/` | Pebble's action bar icons, the dots of the progress bar, Pebble's star for "Done" |
 | `wscript` | The build script |
 | **Outside the apps** | |
-| `tools/exercise_list.py` | All exercises: name, type, whether they have two sides |
+| `tools/exercise_list.py` | All exercises: name, type, whether they have two sides or need dumbbells |
 | `tools/export-figures.py` | Turns that list and the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
 | `tools/store-gif/` | How the moving store pictures are recorded |
 | `tools/mockup/` | The figures themselves (`body.py`, `exercises.py`, `more_exercises.py`), and the scripts of the mockups |

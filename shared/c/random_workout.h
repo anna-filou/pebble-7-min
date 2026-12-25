@@ -10,6 +10,11 @@ typedef enum {
   NONE  // never in a random workout
 } WorkoutType;
 
+// What an exercise needs. Bits, so a number can also say what the owner of the watch has. The
+// numbers are the same in config.js.
+#define EQUIPMENT_NONE 0
+#define EQUIPMENT_DUMBBELLS 1
+
 #define MAX_RANDOM_STEPS 240  // 60 minutes of 15 seconds each, without rests
 
 typedef struct {
@@ -23,5 +28,9 @@ const char *random_workout_name(WorkoutType type);
 int random_workout_count(int minutes, int exercise_seconds, int rest_seconds);
 
 // Chooses "count" steps with rand(). An exercise with two sides takes two, left and right.
-// None comes back before all of its type have been used.
-void random_workout_choose(WorkoutType type, int count, RandomStep *steps);
+// None comes back before all of its type have been used. "equipment" is what there is; exercises
+// that need something else are left out.
+void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps);
+
+// All equipment that exercises of a type can use.
+int random_workout_equipment(WorkoutType type);

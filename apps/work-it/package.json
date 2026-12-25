@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.9.1",
+  "version": "0.10.0",
   "keywords": [
     "pebble-app"
   ],
@@ -39,7 +39,8 @@
       "COLOR",
       "DURATION",
       "LONG_REST",
-      "LONG_REST_EVERY"
+      "LONG_REST_EVERY",
+      "EQUIPMENT"
     ],
     "resources": {
       "media": [
@@ -463,6 +464,66 @@
           "type": "raw",
           "name": "FIGURE_DIAMOND_PUSH_UPS",
           "file": "figures/diamond_push_ups.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BICEP_CURLS",
+          "file": "figures/bicep_curls.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_OVERHEAD_PRESS",
+          "file": "figures/overhead_press.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_RAISES",
+          "file": "figures/side_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FRONT_RAISES",
+          "file": "figures/front_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BENT_OVER_FLYS",
+          "file": "figures/bent_over_flys.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TRICEPS_KICKBACKS",
+          "file": "figures/triceps_kickbacks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TRICEPS_EXTENSIONS",
+          "file": "figures/triceps_extensions.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_FLOOR_PRESS",
+          "file": "figures/floor_press.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_GOBLET_SQUATS",
+          "file": "figures/goblet_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DEADLIFTS",
+          "file": "figures/deadlifts.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WOOD_CHOPS",
+          "file": "figures/wood_chops.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PLANK_ROWS",
+          "file": "figures/plank_rows.bin"
         }
       ]
     }

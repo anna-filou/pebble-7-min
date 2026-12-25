@@ -19,6 +19,9 @@ def reach(base,t,l1,l2,bend):
     if d>m:t=(base[0]+(t[0]-base[0])*m/d,base[1]+(t[1]-base[1])*m/d);d=m
     d=max(d,abs(l1-l2)+.5);c=(l1*l1+d*d-l2*l2)/(2*l1*d)
     j=add(base,ang(base,t)+bend*math.degrees(math.acos(max(-1,min(1,c)))),l1);return j,t
+def disc(p):
+    """A dumbbell in the hand at p, seen from its end."""
+    return [('dot',[p],13.6,1,1.5),('dot',[p],13.6,0,0),('dot',[p],4,1,0)]
 LIMBS=('na','fa','nl','fl')        # near arm, far arm, near leg, far leg (front view: left, right)
 def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None,curl=0):
     """A key pose. A limb is (x, y): hand or foot there; or ('a', angle, angle) of its two
@@ -101,7 +104,7 @@ class Move:
         extra pixels of white edge)."""
         J=s.at(t);o=[];L=lambda pts,w,c=0,e=0:o.append(('line',list(pts),w,c,e))
         def bell(p):
-            if s.hands in('d','e'):o.append(('dot',[p],13.6,1,1.5));o.append(('dot',[p],13.6,0,0));o.append(('dot',[p],4,1,0))
+            if s.hands in('d','e'):o.extend(disc(p))
             if s.hands=='b':
                 L(((p[0]-8,p[1]),(p[0]+8,p[1])),4.5)
                 for d in(-9,9):o.append(('box',[(p[0]+d-2.2,p[1]-6),(p[0]+d+2.2,p[1]+6)],0,0,0))
@@ -152,9 +155,10 @@ class Traced(Move):
     k f x knee, ankle and toes (X left out: no foot). Then t and hold, as in K, and order: the
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
     the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
-    lasts until the next key that has one. to: turns a point of the photo into one of the drawing."""
-    def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7):
-        s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot=to,body,foot
+    lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
+    bells: a dumbbell in each hand."""
+    def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
+        s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
         for k in keys:
             if 'order' in k:s.orders.append((now,k['order'].split()))
@@ -183,7 +187,9 @@ class Traced(Move):
             elif n=='S':
                 c=[(x+.35*(H[0]-x),y+.35*(H[1]-y)) for x,y in (s_,S)]
                 o+=[('dot',[N],s.body[1],0,0),('poly',[S,s_,*c],0,0,0),('line',[S,s_],WA,0,0)]
-            elif n in 'Aa':limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
+            elif n in 'Aa':
+                limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
+                if s.bells:o+=disc(J[n])
             else:
                 near=n in 'LTC';a='KFX' if near else 'kfx';leg=[P if near else p,J[a[0]],J[a[1]]]
                 leg=[('line',leg[1:] if n in 'Cc' else leg[:2] if n in 'Tt' else leg,WL)]

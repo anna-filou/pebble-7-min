@@ -10,6 +10,6 @@ void app_start(void (*changed)(void));
 void app_stop(void);
 
 #if ALL_WORKOUTS
-// Tells the phone the durations that were set on the watch.
-void app_send_durations(void);
+// Tells the phone the durations and the equipment that were set on the watch.
+void app_send_settings(void);
 #endif

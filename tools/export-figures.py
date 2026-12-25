@@ -70,7 +70,7 @@ def pack(frames):
     for looks,part in groupby(frames,key=lambda f:[c[:9] for c in f[0]]):
         part=list(part)
         paths=list(zip(*[[q for c in shapes for q in struct.iter_unpack('<hh',c[9:])] for shapes,ms in part]))
-        different=list(dict.fromkeys(paths));assert len(different)<=32     # MAX_DIFFERENT in figure.c
+        different=list(dict.fromkeys(paths));assert len(different)<=48     # MAX_DIFFERENT in figure.c
         out+=bytes([len(part),len(looks),len(different)])+b''.join(looks)+bytes(map(different.index,paths))
         for i,(shapes,ms) in enumerate(part):
             out+=struct.pack('<H',ms)
@@ -88,9 +88,9 @@ if __name__=='__main__':
     print('total',total)
     note='Made by tools/export-figures.py from tools/exercise_list.py. Change them there, not here.'
     with open(ROOT+'/shared/c/exercise_list.h','w') as f:
-        f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, has a left and a right side, type in random workouts)'%note)
+        f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, has a left and a right side, type in random workouts, equipment)'%note)
         for label,group in (('CLASSIC',CLASSIC),('MORE',MORE)):
-            rows=['  X(%s, "%s", %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type) for n,type,notes in group]
+            rows=['  X(%s, "%s", %s, %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type,'EQUIPMENT_DUMBBELLS' if 'dumbbells' in notes else 'EQUIPMENT_NONE') for n,type,notes in group]
             f.write('\n#define %s_EXERCISES(X) \\\n'%label+' \\\n'.join(rows)+'\n')
     with open(ROOT+'/shared/js/exercise-list.js','w') as f:
         f.write('// %s\n// The order is the same as on the watch: an exercise is sent as its place in this list.\nmodule.exports = [\n'%note)

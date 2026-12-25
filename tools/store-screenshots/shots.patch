@@ -177,8 +177,8 @@
    return count > MAX_RANDOM_STEPS ? MAX_RANDOM_STEPS : count;
  }
  
--void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
-+static void prv_real_choose(WorkoutType type, int count, RandomStep *steps) {
+-void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
++static void prv_real_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
    unsigned char times[CHOICE_COUNT];  // how often each has been used
    int last[CHOICE_COUNT];             // the step where it was used last
    for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -187,7 +187,7 @@
    }
  }
 +
-+void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
++void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
 +  // Only exercises with one side, so the long rests come where the shots expect them.
 +  for (int i = 0; i < count; i++) steps[i] = (RandomStep) { 18, SIDE_NONE };
 +  for (int i = 0; i < SHOT_COUNT; i++) {

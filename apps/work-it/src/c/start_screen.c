@@ -3,12 +3,15 @@
 #include <pebble.h>
 
 #include "app.h"
+#include "equipment_screen.h"
 #include "list.h"
 #include "workout_screen.h"
 #include "workouts.h"
 
 enum {
-  ROW_START, ROW_EXERCISE, ROW_REST,
+  ROW_START,
+  ROW_EQUIPMENT,               // only for random workouts that can use some
+  ROW_EXERCISE, ROW_REST,
   ROW_LONG_REST,               // not for the built-in workouts
   ROW_COUNT,
   LONG_REST_EVERY              // has no row; it is chosen after the long rest
@@ -185,7 +188,7 @@ static void prv_values_select(MenuLayer *menu, MenuIndex *index, void *context) 
                          &durations.exercise;
     *changed = value;
     workouts_set_durations(durations);
-    app_send_durations();
+    app_send_settings();
     workouts_get_info(s_workout, &s_info);  // it may have more or fewer long rests now
   }
   if (s_values_row == ROW_LONG_REST && value > 0) {
@@ -230,12 +233,22 @@ static void prv_values_open(int row) {
 // The screen itself
 // ---------------------------------------------------------------------------
 
+static bool prv_has_equipment(void) {
+  return workouts_possible_equipment(s_workout) != EQUIPMENT_NONE;
+}
+
+// Which of the ROW_... a row of the list is.
+static int prv_row(const MenuIndex *index) {
+  return index->row >= ROW_EQUIPMENT && !prv_has_equipment() ? index->row + 1 : index->row;
+}
+
 static uint16_t prv_rows(MenuLayer *menu, uint16_t section, void *context) {
-  return workouts_can_have_long_rests(s_workout) ? ROW_COUNT : ROW_LONG_REST;
+  return (workouts_can_have_long_rests(s_workout) ? ROW_COUNT : ROW_LONG_REST) -
+         (prv_has_equipment() ? 0 : 1);
 }
 
 static int16_t prv_row_height(MenuLayer *menu, MenuIndex *index, void *context) {
-  return list_row_height(menu, index, index->row != ROW_START);
+  return list_row_height(menu, index, prv_row(index) != ROW_START);
 }
 
 static void prv_draw_header(GContext *ctx, const Layer *cell, uint16_t section, void *context) {
@@ -249,8 +262,9 @@ static void prv_draw_header(GContext *ctx, const Layer *cell, uint16_t section, 
 }
 
 static void prv_draw_row(GContext *ctx, const Layer *cell, MenuIndex *index, void *context) {
+  const int row = prv_row(index);
   char text[40];
-  if (index->row == ROW_START) {
+  if (row == ROW_START) {
     // On round screens, the other rows show their second line only when they are selected.
     char exercise[16];
     char both[64];
@@ -264,20 +278,28 @@ static void prv_draw_row(GContext *ctx, const Layer *cell, MenuIndex *index, voi
     menu_cell_basic_draw(ctx, cell, "Start", PBL_IF_ROUND_ELSE(both, NULL), NULL);
     return;
   }
-  const int value = prv_current(index->row);
-  if (index->row == ROW_LONG_REST && value > 0) {
+  if (row == ROW_EQUIPMENT) {
+    equipment_screen_write(text, sizeof(text));
+    menu_cell_basic_draw(ctx, cell, "Equipment", text, NULL);
+    return;
+  }
+  const int value = prv_current(row);
+  if (row == ROW_LONG_REST && value > 0) {
     snprintf(text, sizeof(text), LONG_REST_TEXT, value, prv_current(LONG_REST_EVERY));
   } else {
-    prv_write(text, sizeof(text), index->row, value);
+    prv_write(text, sizeof(text), row, value);
   }
-  menu_cell_basic_draw(ctx, cell, prv_name(index->row), text, NULL);
+  menu_cell_basic_draw(ctx, cell, prv_name(row), text, NULL);
 }
 
 static void prv_select(MenuLayer *menu, MenuIndex *index, void *context) {
-  if (index->row == ROW_START) {
+  const int row = prv_row(index);
+  if (row == ROW_START) {
     workout_screen_open(s_workout);
+  } else if (row == ROW_EQUIPMENT) {
+    equipment_screen_open();
   } else {
-    prv_values_open(index->row);
+    prv_values_open(row);
   }
 }
 

@@ -63,10 +63,16 @@ int workouts_random_minutes(void);
 // Whether a workout gets long rests, if they are set. The built-in ones don't.
 bool workouts_can_have_long_rests(int workout);
 
-// New ones from the watch, not from the phone. app_send_durations (app.h) tells the phone.
+// What the owner of the watch has for the random workouts (EQUIPMENT_... in random_workout.h),
+// and which of it can make a difference in a workout.
+int workouts_equipment(void);
+int workouts_possible_equipment(int workout);
+
+// New settings from the watch, not from the phone. app_send_settings (app.h) tells the phone.
 void workouts_set_durations(Durations durations);
+void workouts_set_equipment(int equipment);
 // Whether the phone doesn't have them yet. Until then, its old ones are ignored.
-bool workouts_durations_unsent(void);
+bool workouts_unsent(void);
 #endif
 
 // Makes the exercises of the owner's own workouts "to" / "from" times as long, until the next

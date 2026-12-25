@@ -6,9 +6,9 @@
 #include "workouts.h"
 
 // The settings from the phone: all workouts in one message (MAX_CUSTOM_BYTES in workouts.c)
-// and ten numbers.
+// and eleven numbers.
 #define INBOX_SIZE 3200
-#define OUTBOX_SIZE 64  // four numbers
+#define OUTBOX_SIZE 80  // five numbers
 
 static void (*s_changed)(void);
 
@@ -23,7 +23,7 @@ static void prv_minute_tick(struct tm *tick_time, TimeUnits units_changed) {
 #if ALL_WORKOUTS
 // If it doesn't arrive, the next message from the phone starts it again. The phone sends one
 // whenever the app opens.
-void app_send_durations(void) {
+void app_send_settings(void) {
   DictionaryIterator *message;
   if (app_message_outbox_begin(&message) != APP_MSG_OK) {
     return;
@@ -33,6 +33,7 @@ void app_send_durations(void) {
   dict_write_int32(message, MESSAGE_KEY_REST, durations.rest);
   dict_write_int32(message, MESSAGE_KEY_LONG_REST, durations.long_rest);
   dict_write_int32(message, MESSAGE_KEY_LONG_REST_EVERY, durations.long_rest_every);
+  dict_write_int32(message, MESSAGE_KEY_EQUIPMENT, workouts_equipment());
   app_message_outbox_send();
 }
 #endif
@@ -40,8 +41,8 @@ void app_send_durations(void) {
 static void prv_inbox_received(DictionaryIterator *message, void *context) {
   const bool changed = workouts_receive(message);
 #if ALL_WORKOUTS
-  if (workouts_durations_unsent()) {
-    app_send_durations();
+  if (workouts_unsent()) {
+    app_send_settings();
   }
 #endif
   if (!changed) {

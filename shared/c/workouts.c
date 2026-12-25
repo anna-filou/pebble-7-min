@@ -13,7 +13,7 @@
 #define EXERCISES(X) CLASSIC_EXERCISES(X)
 #endif
 
-#define AS_ID(id, name, figure, sides, type) id,
+#define AS_ID(id, name, figure, sides, type, equipment) id,
 enum { EXERCISES(AS_ID) KNOWN_COUNT };
 
 typedef struct {
@@ -21,7 +21,7 @@ typedef struct {
   uint32_t figure;             // 0: not drawn yet, so only the name is shown
 } Known;
 
-#define AS_KNOWN(id, name, figure, sides, type) { name, figure },
+#define AS_KNOWN(id, name, figure, sides, type, equipment) { name, figure },
 static const Known s_known[] = { EXERCISES(AS_KNOWN) };
 
 // ---------------------------------------------------------------------------
@@ -109,6 +109,7 @@ static const BuiltIn s_built_in[] = {
 #define KEY_UNSENT 12
 #define KEY_LONG_REST 13
 #define KEY_LONG_REST_EVERY 14
+#define KEY_EQUIPMENT 15
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 5
@@ -247,6 +248,7 @@ int workouts_count(void) {
 #if ALL_WORKOUTS
 static WorkoutType s_random_type;
 static int s_random_minutes;
+static int s_equipment = EQUIPMENT_NONE;
 
 void workouts_set_random(WorkoutType type, int minutes) {
   s_random_type = type;
@@ -262,7 +264,7 @@ int workouts_random_minutes(void) {
 static int prv_choose_exercises(Exercise *exercises) {
   static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
   const int most = random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest);
-  random_workout_choose(s_random_type, most, steps);
+  random_workout_choose(s_random_type, s_equipment, most, steps);
   // Long rests take time too, so it ends at the exercise that comes closest to the minutes.
   int count = 0;
   int least_off = 60 * s_random_minutes;
@@ -286,19 +288,37 @@ bool workouts_can_have_long_rests(int workout) {
   return workout == WORKOUT_RANDOM || workout >= BUILT_IN_COUNT;
 }
 
-static bool s_unsent;          // the durations were set here, and the phone has others
+static bool s_unsent;          // something was set here, and the phone doesn't have it yet
+
+static void prv_set_unsent(void) {
+  s_unsent = true;
+  persist_write_bool(KEY_UNSENT, true);
+}
+
+int workouts_equipment(void) {
+  return s_equipment;
+}
+
+void workouts_set_equipment(int equipment) {
+  s_equipment = equipment;
+  persist_write_int(KEY_EQUIPMENT, equipment);
+  prv_set_unsent();
+}
+
+int workouts_possible_equipment(int workout) {
+  return workout == WORKOUT_RANDOM ? random_workout_equipment(s_random_type) : EQUIPMENT_NONE;
+}
 
 void workouts_set_durations(Durations durations) {
   s_durations = durations;
-  s_unsent = true;
   persist_write_int(KEY_DURATION, durations.exercise);
   persist_write_int(KEY_REST, durations.rest);
   persist_write_int(KEY_LONG_REST, durations.long_rest);
   persist_write_int(KEY_LONG_REST_EVERY, durations.long_rest_every);
-  persist_write_bool(KEY_UNSENT, true);
+  prv_set_unsent();
 }
 
-bool workouts_durations_unsent(void) {
+bool workouts_unsent(void) {
   return s_unsent;
 }
 #endif
@@ -467,6 +487,7 @@ void workouts_init(void) {
   }
 #if ALL_WORKOUTS
   s_unsent = persist_read_bool(KEY_UNSENT);
+  s_equipment = persist_read_int(KEY_EQUIPMENT);  // 0 if it was never set
   if (persist_exists(KEY_LONG_REST) && persist_exists(KEY_LONG_REST_EVERY)) {
     s_durations.long_rest = persist_read_int(KEY_LONG_REST);
     s_durations.long_rest_every = persist_read_int(KEY_LONG_REST_EVERY);
@@ -517,13 +538,15 @@ static bool prv_is_in(DictionaryIterator *message, uint32_t message_key, int val
 }
 #endif
 
-static bool prv_receive_durations(DictionaryIterator *message) {
+// The settings that can be changed on the watch too.
+static bool prv_receive_shared(DictionaryIterator *message) {
 #if ALL_WORKOUTS
   if (s_unsent) {
     if (prv_is_in(message, MESSAGE_KEY_DURATION, s_durations.exercise) &&
         prv_is_in(message, MESSAGE_KEY_REST, s_durations.rest) &&
         prv_is_in(message, MESSAGE_KEY_LONG_REST, s_durations.long_rest) &&
-        prv_is_in(message, MESSAGE_KEY_LONG_REST_EVERY, s_durations.long_rest_every)) {
+        prv_is_in(message, MESSAGE_KEY_LONG_REST_EVERY, s_durations.long_rest_every) &&
+        prv_is_in(message, MESSAGE_KEY_EQUIPMENT, s_equipment)) {
       s_unsent = false;  // the phone has them now
       persist_write_bool(KEY_UNSENT, false);
     }
@@ -537,12 +560,13 @@ static bool prv_receive_durations(DictionaryIterator *message) {
                                 KEY_LONG_REST);
   changed |= prv_receive_number(message, MESSAGE_KEY_LONG_REST_EVERY,
                                 &s_durations.long_rest_every, KEY_LONG_REST_EVERY);
+  changed |= prv_receive_number(message, MESSAGE_KEY_EQUIPMENT, &s_equipment, KEY_EQUIPMENT);
 #endif
   return changed;
 }
 
 bool workouts_receive(DictionaryIterator *message) {
-  bool changed = prv_receive_durations(message);
+  bool changed = prv_receive_shared(message);
   changed |= prv_receive_number(message, MESSAGE_KEY_CLOCK, &s_clock, KEY_CLOCK);
   changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
   changed |= prv_receive_number(message, MESSAGE_KEY_BAR, &s_bar, KEY_BAR);

@@ -11,11 +11,12 @@ var builtIn = require('./built-in');
 var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
 // duration, rest, longRest: in seconds; a long rest comes after every longRestEvery exercises
+// equipment: the bits (EQUIPMENT in config.js) of what there is, for the random workouts
 // workouts: [{ name, exercises }]
 // bar, seconds: 0 or 1
 // color: a number, 0xRRGGBB
 var DEFAULTS = {
-  duration: 30, rest: 5, longRest: 30, longRestEvery: 5,
+  duration: 30, rest: 5, longRest: 30, longRestEvery: 5, equipment: 0,
   clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
   workouts: []
 };
@@ -53,6 +54,7 @@ function send(triesLeft) {
   if (allWorkouts) {
     message.LONG_REST = settings.longRest;
     message.LONG_REST_EVERY = settings.longRestEvery;
+    message.EQUIPMENT = settings.equipment;
   }
   Pebble.sendAppMessage(message, function() {}, function() {
     if (triesLeft > 0) {
@@ -79,14 +81,15 @@ module.exports = function(Clay, app) {
     send(3);
   });
 
-  // The durations were changed on the watch (only Work It can). It keeps sending them until
-  // it gets them back.
+  // The durations or the equipment were changed on the watch (only Work It can). It keeps
+  // sending them until it gets them back.
   Pebble.addEventListener('appmessage', function(e) {
     var settings = load();
     settings.duration = e.payload.DURATION;
     settings.rest = e.payload.REST;
     settings.longRest = e.payload.LONG_REST;
     settings.longRestEvery = e.payload.LONG_REST_EVERY;
+    settings.equipment = e.payload.EQUIPMENT;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     send(3);
   });
@@ -105,6 +108,9 @@ module.exports = function(Clay, app) {
       COLOR: settings.color,
       MOVE_PAUSED: settings.movePaused
     };
+    makeConfig.EQUIPMENT.forEach(function(equipment) {
+      values[equipment.key] = Boolean(settings.equipment & equipment.bit);
+    });
     for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
       var workout = settings.workouts[i] || { name: '', exercises: '' };
       values['NAME' + i] = workout.name;
@@ -136,6 +142,10 @@ module.exports = function(Clay, app) {
         workouts.push(workout);
       }
     }
+    var equipmentBits = 0;
+    makeConfig.EQUIPMENT.forEach(function(equipment) {
+      equipmentBits += value(equipment.key) ? equipment.bit : 0;
+    });
     var rest = parseInt(value('REST'), 10);
     var longRest = parseInt(value('LONG_REST'), 10);
     var clock = parseInt(value('CLOCK'), 10);
@@ -144,6 +154,7 @@ module.exports = function(Clay, app) {
       rest: rest >= 0 ? rest : DEFAULTS.rest,
       longRest: longRest >= 0 ? longRest : DEFAULTS.longRest,
       longRestEvery: Number(value('LONG_REST_EVERY')) || DEFAULTS.longRestEvery,
+      equipment: equipmentBits,
       clock: clock >= 0 ? clock : DEFAULTS.clock,
       bar: Number(value('BAR')),
       seconds: Number(value('SECONDS')),

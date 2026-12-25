@@ -3,10 +3,11 @@
 # The watch and the phone know an exercise by its place here, also in the custom workouts that
 # are stored on a watch. So add new ones at the end of MORE, and don't move or remove any.
 #
-# (name, type, notes). The type is where random workouts use it; NONE is for the ones with
-# dumbbells, which are only in 7-Minute Advanced. In the notes:
+# (name, type, notes). The type is where random workouts use it; NONE is for the ones that are only
+# in 7-Minute Advanced. In the notes:
 #   sides   it has a left and a right side, two steps after each other
 #   jumps   both feet leave the floor. For a setting to leave those out, which comes later
+#   dumbbells   it needs them: only in random workouts if they are switched on
 # design/exercises.md says how each one goes. The drawings are in
 # tools/mockup/exercises.py and more_exercises.py; one without a drawing shows only its name.
 
@@ -29,11 +30,11 @@ CLASSIC=[
 # Work It has these too
 MORE=[
     ('Reverse lunge and twist','LOWER_BODY',''),
-    ('Push-up, row, burpee','NONE',''),
-    ('Deadlift, curl, press','NONE','sides'),
+    ('Push-up, row, burpee','NONE','dumbbells'),
+    ('Deadlift, curl, press','NONE','sides dumbbells'),
     ('Plank with arm lift','UPPER_BODY',''),
-    ('Side lunge, press','NONE',''),
-    ('Bent-over row','NONE',''),
+    ('Side lunge, press','LOWER_BODY','dumbbells'),
+    ('Bent-over row','UPPER_BODY','dumbbells'),
 
     ('Shoulder taps','UPPER_BODY',''),
     ('Inchworms','UPPER_BODY',''),
@@ -100,4 +101,17 @@ MORE=[
     ('Thread the needle','STRETCHING','sides'),
 
     ('Diamond push-ups','UPPER_BODY',''),
+
+    ('Bicep curls','UPPER_BODY','dumbbells'),
+    ('Overhead press','UPPER_BODY','dumbbells'),
+    ('Side raises','UPPER_BODY','dumbbells'),
+    ('Front raises','UPPER_BODY','dumbbells'),
+    ('Bent-over flys','UPPER_BODY','dumbbells'),
+    ('Triceps kickbacks','UPPER_BODY','dumbbells'),
+    ('Triceps extensions','UPPER_BODY','dumbbells'),
+    ('Floor press','UPPER_BODY','dumbbells'),
+    ('Goblet squats','LOWER_BODY','dumbbells'),
+    ('Deadlifts','LOWER_BODY','dumbbells'),
+    ('Wood chops','CORE','sides dumbbells'),
+    ('Plank rows','CORE','dumbbells'),
 ]

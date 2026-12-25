@@ -1,8 +1,8 @@
 // Work It: random workouts, the built-in ones, and the owner's from the phone.
 //
 // This file has the first two lists: the types of random workouts and the other workouts, and
-// then the minutes of a random workout. start_screen.c comes next, with the durations, and
-// list.c is what all lists have in common. Everything else is in shared/, most of which 7 Min Workout uses too: workouts.c knows the
+// then the minutes of a random workout. start_screen.c comes next, with the durations and the
+// equipment (equipment_screen.c), and list.c is what all lists have in common. Everything else is in shared/, most of which 7 Min Workout uses too: workouts.c knows the
 // workouts, random_workout.c makes the random ones, workout_screen.c runs one, figure.c draws
 // the figures, and done_screen.c ends it.
 //
@@ -11,6 +11,7 @@
 #include <pebble.h>
 
 #include "app.h"
+#include "equipment_screen.h"
 #include "list.h"
 #include "start_screen.h"
 #include "workouts.h"
@@ -144,6 +145,7 @@ static void prv_changed(void) {
     menu_layer_reload_data(s_workouts.menu);
   }
   start_screen_refresh();
+  equipment_screen_refresh();
 }
 
 int main(void) {

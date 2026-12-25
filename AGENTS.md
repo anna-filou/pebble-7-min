@@ -184,8 +184,11 @@ its artwork.
   its own under "Rest", not both in one row, although it is below the edge at first (the owner's choice).
   The screen says "LONG REST" instead of "NEXT". Not in the 7-minute workouts, never between the two
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
-- Equipment (Work It, mockups 47 and 48; not built yet): switches for dumbbells, a kettlebell and an exercise
-  band (a loop), on the watch and on the phone, that add exercises to the random workouts. Dumbbells come first.
+- Equipment (Work It, B of mockup 47, and 48): a row "Equipment" under "Start" of random workouts opens a list with
+  switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Only
+  dumbbells for now; a kettlebell and an exercise band (a loop) come later, each with its exercises. Types
+  without such exercises (cardio, stretching) don't show the row. To add one: a bit in `random_workout.h`, a note in
+  `tools/exercise_list.py` (and `export-figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
@@ -204,7 +207,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 78 take 91 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 90 take 104 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.
@@ -232,8 +235,8 @@ The files named here are in `shared/c` and `shared/js`.
    message when saved and whenever the watch app opens. The custom workouts are
    one byte array; its layout is in `workouts.c`, and `custom.js` writes it.
    Limits (10 workouts, 30 exercises, 3000 bytes) are in both.
-   Durations that are changed on the watch go to the phone, which stores them and sends everything
-   again. Until the watch gets its own durations back (`s_unsent`), it ignores the phone's.
+   Durations and equipment that are changed on the watch go to the phone, which stores them and sends everything
+   again. Until the watch gets its own ones back (`s_unsent`), it ignores the phone's.
 7. **Settings page**: `config.js` makes the page for each app; only Work It's has custom
    workouts. Clay can't add sections while the page is open, so the
    page always has 10 workout sections and `page-script.js` hides the unused ones.
@@ -312,7 +315,7 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        30 to 37 are made of screenshots of test builds (35 and 36: the whole
                        7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time);
                        figures.py (38 to 42: all figures of the random workouts, by type, with their
-                       number; 46: the four with dumbbells)
+                       number; 46: the two that are only in 7-Minute Advanced)
                        43 and 44 (test builds): changing the durations on the watch, in Work It; the owner
                        chose A of mockup 43, a screen before the workout
                        45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises);

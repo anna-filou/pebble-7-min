@@ -78,5 +78,17 @@ module.exports = [
   { name: 'Neck stretch', sides: true },
   { name: 'Chest stretch', sides: false },
   { name: 'Thread the needle', sides: true },
-  { name: 'Diamond push-ups', sides: false }
+  { name: 'Diamond push-ups', sides: false },
+  { name: 'Bicep curls', sides: false },
+  { name: 'Overhead press', sides: false },
+  { name: 'Side raises', sides: false },
+  { name: 'Front raises', sides: false },
+  { name: 'Bent-over flys', sides: false },
+  { name: 'Triceps kickbacks', sides: false },
+  { name: 'Triceps extensions', sides: false },
+  { name: 'Floor press', sides: false },
+  { name: 'Goblet squats', sides: false },
+  { name: 'Deadlifts', sides: false },
+  { name: 'Wood chops', sides: true },
+  { name: 'Plank rows', sides: false }
 ];
