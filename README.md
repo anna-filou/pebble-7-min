@@ -9,8 +9,8 @@ Two apps that share most of their code:
 
 <table>
   <tr>
-    <td align="center"><img src="apps/7-min-workout/screenshots/emery_1_start.png" alt="Jumping jacks, not started yet" width="200"><br>7 Min Workout</td>
-    <td align="center"><img src="apps/work-it/screenshots/emery_1_list.png" alt="The list of workouts" width="200"><br>Work It</td>
+    <td align="center"><img src="apps/7-min-workout/screenshots/emery_1_work.png" alt="High knees, with an orange ring as the countdown" width="200"><br>7 Min Workout</td>
+    <td align="center"><img src="apps/work-it/screenshots/emery_5_list.png" alt="The list of workouts" width="200"><br>Work It</td>
   </tr>
 </table>
 

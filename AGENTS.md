@@ -103,7 +103,8 @@ its artwork.
   app's own figure, with the arms halfway up. The 7's frame is 2 pixels thick, as in 3 Tasks' icon.
 - The first store picture of each app is a short GIF of the app working (`screenshots/emery_0_demo.gif`):
   three exercises, each with another bright color and other settings, chosen by the owner.
-  `tools/store-gif/README.md` says which, and how it is made.
+  `tools/store-gif/README.md` says which, and how it is made. The other store pictures, five for each
+  watch, are made with `tools/store-screenshots/` (see its README).
 - 7 Min Workout has no menu, no advanced workout and no custom workouts; Work It has them.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their

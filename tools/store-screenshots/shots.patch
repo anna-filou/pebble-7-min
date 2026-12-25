@@ -1,0 +1,197 @@
+--- shared/c/clock_strip.c
++++ shared/c/clock_strip.c
+@@ -24,7 +24,7 @@
+ 
+ void clock_strip_draw(GContext *ctx, GRect box, GColor text_color, const char *right) {
+   char time_text[12];
+-  clock_copy_time_string(time_text, sizeof(time_text));
++  strcpy(time_text, "10:30");
+   const GFont time_font = fonts_get_system_font(TIME_FONT);
+   const int time_width = prv_text_width(time_text, time_font);
+   const int y = box.origin.y + (box.size.h - DIGIT_HEIGHT) / 2 - DIGIT_TOP;
+--- shared/c/workout_screen.c
++++ shared/c/workout_screen.c
+@@ -127,6 +127,8 @@
+ static uint32_t s_extra_start; // s_extra when this pause started
+ 
+ static Figure *s_figure;
++#include "shots.h"
++static int s_shot;
+ static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
+ static int s_name_top;         // set by prv_layout
+ static int s_name_height;
+@@ -382,7 +384,7 @@
+ 
+ // The colour of the frame or bar: white during a rest, or as set on the phone.
+ static GColor prv_color(void) {
+-  return s_resting ? GColorWhite : PBL_IF_COLOR_ELSE(workouts_color(), GColorBlack);
++  return s_resting ? GColorWhite : PBL_IF_COLOR_ELSE(GColorFromHEX(s_shots[s_shot].color), GColorBlack);
+ }
+ 
+ // The same for the whole workout, less strong: one shade lighter, or darker than white.
+@@ -653,6 +655,7 @@
+ }
+ 
+ static void prv_run_time(void) {
++  return;  // the time stands still
+   s_start = s_elapsed;
+   s_animation = animation_create();
+   animation_set_implementation(s_animation, &s_implementation);
+@@ -688,7 +691,7 @@
+   prv_show_frame();
+   if (!s_paused) {
+     prv_run_time();
+-  } else if (s_figure && (!s_started || workouts_move_paused())) {
++  } else if (false) {
+     prv_run_figure();
+   }
+ }
+@@ -740,10 +743,10 @@
+ }
+ 
+ static void prv_read_settings(void) {
+-  s_clock = workouts_show_clock(s_paused);
+-  s_bar = workouts_show_bar();
+-  s_progress = workouts_show_progress();
+-  s_seconds = workouts_show_seconds();
++  s_clock = s_shots[s_shot].bar;
++  s_bar = s_shots[s_shot].bar;
++  s_progress = s_shots[s_shot].bar;
++  s_seconds = false;
+ }
+ 
+ static void prv_set_paused(bool paused) {
+@@ -787,9 +790,10 @@
+   window_stack_pop(true);
+ }
+ 
++static void prv_next_shot(ClickRecognizerRef recognizer, void *context);
+ static void prv_running_clicks(void *context) {
+   window_single_click_subscribe(BUTTON_ID_UP, prv_previous_click);
+-  window_single_click_subscribe(BUTTON_ID_DOWN, prv_next_click);
++  window_single_click_subscribe(BUTTON_ID_DOWN, prv_next_shot);
+   window_single_click_subscribe(BUTTON_ID_SELECT, prv_pause_click);
+   window_single_click_subscribe(BUTTON_ID_BACK, prv_pause_click);
+ }
+@@ -797,10 +801,27 @@
+ static void prv_paused_clicks(void *context) {
+   window_single_click_subscribe(BUTTON_ID_UP, prv_previous_click);
+   window_single_click_subscribe(BUTTON_ID_SELECT, prv_resume_click);
+-  window_single_click_subscribe(BUTTON_ID_DOWN, prv_next_click);
++  window_single_click_subscribe(BUTTON_ID_DOWN, prv_next_shot);
+   window_single_click_subscribe(BUTTON_ID_BACK, prv_leave_click);
+ }
+ 
++static void prv_shoot(int shot) {
++  if (shot == SHOT_COUNT) {
++    done_screen_open(s_workout);
++    window_stack_remove(s_window, false);
++    return;
++  }
++  s_shot = shot;
++  prv_remove_action_bar();
++  s_index = s_shots[shot].index;
++  s_resting = s_shots[shot].resting;
++  s_duration = 1000 * (s_resting ? workouts_rest_before(&s_exercises[s_index]) : s_exercises[s_index].seconds);
++  s_elapsed = s_shots[shot].elapsed;
++  s_extra = s_shots[shot].pose - s_elapsed;
++  prv_set_paused(s_shots[shot].paused);
++}
++static void prv_next_shot(ClickRecognizerRef recognizer, void *context) { (void)prv_next_click; prv_shoot(s_shot + 1); }
++
+ // ---------------------------------------------------------------------------
+ // The window
+ // ---------------------------------------------------------------------------
+@@ -826,8 +847,7 @@
+   s_resting = false;
+   s_elapsed = 0;
+   s_extra = 0;
+-  s_started = false;
+-  prv_set_paused(true);
++  prv_shoot(0);
+ }
+ 
+ static void prv_unload(Window *window) {
+--- shared/c/shots.h
++++ shared/c/shots.h
+@@ -0,0 +1,35 @@
++// The screens in the store pictures. DOWN goes from one to the next, and the time stands still.
++#pragma once
++
++#include <pebble.h>
++
++#include "app_config.h"
++
++typedef struct {
++  int index;         // the place in the workout
++  int id;            // the exercise there (exercise_list.h), only for random workouts
++  bool resting;
++  uint32_t elapsed;  // of the exercise or rest, in milliseconds
++  uint32_t pose;     // where the figure is in its movement, in milliseconds
++  uint32_t color;
++  bool bar;          // with the clock and the progress bar; without them, it is the ring
++  bool paused;
++} Shot;
++
++static const Shot s_shots[] = {
++#if ALL_WORKOUTS
++  { 0, 50, false, 6000, 6300, 0x00AAFF, false, false },   // front kicks
++  { 10, 54, true, 10000, 6300, 0x000000, false, false },    // a long rest, then the windmill
++  { 20, 24, false, 9000, 7100, 0x00AA00, true, false },  // side lunges
++#else
++#if defined(PBL_PLATFORM_EMERY)
++  { 8, 0, false, 6000, 6200, 0xFF5500, false, false },    // high knees: the GIF has jumping jacks
++#else
++  { 0, 0, false, 6000, 7000, 0xFF5500, false, false },   // jumping jacks
++#endif
++  { 6, 0, true, 1600, 6700, 0x000000, false, false },       // then triceps dips
++  { 9, 0, false, 9000, 7400, 0x00AAFF, true, false },    // lunges
++  { 4, 0, false, 12000, 6200, 0x000000, false, true },    // step-ups
++#endif
++};
++#define SHOT_COUNT ((int)ARRAY_LENGTH(s_shots))
+--- shared/c/done_screen.c
++++ shared/c/done_screen.c
+@@ -43,7 +43,8 @@
+ 
+ static void prv_update(Animation *animation, const AnimationProgress progress) {
+   const uint32_t last = gdraw_command_sequence_get_total_duration(s_star) - 1;
+-  s_elapsed = (uint32_t)((uint64_t)progress * last / ANIMATION_NORMALIZED_MAX);
++  s_elapsed = last * 6 / 10;  // the star with its sparkles
++  (void)progress;
+   layer_mark_dirty(s_layer);
+ }
+ 
+--- shared/c/random_workout.c
++++ shared/c/random_workout.c
+@@ -3,6 +3,8 @@
+ #include <stdbool.h>
+ #include <stdlib.h>
+ 
++#include "shots.h"
++
+ #include "exercise_list.h"
+ 
+ typedef struct {
+@@ -30,7 +32,7 @@
+   return count > MAX_RANDOM_STEPS ? MAX_RANDOM_STEPS : count;
+ }
+ 
+-void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
++static void prv_real_choose(WorkoutType type, int count, RandomStep *steps) {
+   unsigned char times[CHOICE_COUNT];  // how often each has been used
+   int last[CHOICE_COUNT];             // the step where it was used last
+   for (int i = 0; i < CHOICE_COUNT; i++) {
+@@ -70,3 +72,12 @@
+     last[chosen] = at - 1;
+   }
+ }
++
++void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
++  // Only exercises with one side, so the long rests come where the shots expect them.
++  for (int i = 0; i < count; i++) steps[i] = (RandomStep) { 18, SIDE_NONE };
++  for (int i = 0; i < SHOT_COUNT; i++) {
++    if (s_shots[i].index < count) steps[s_shots[i].index].id = s_shots[i].id;
++  }
++  (void)prv_real_choose;
++}

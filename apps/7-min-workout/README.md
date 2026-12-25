@@ -7,10 +7,10 @@ large type. A thick frame shows the time that is left. Open the app, press SELEC
 
 <table>
   <tr>
-    <td align="center"><img src="screenshots/emery_1_start.png" alt="Jumping jacks, not started yet, with the action bar" width="200"><br>Start and pause</td>
-    <td align="center"><img src="screenshots/emery_2_work.png" alt="Squats" width="200"><br>Work</td>
-    <td align="center"><img src="screenshots/emery_3_rest.png" alt="Next: triceps dips" width="200"><br>Rest</td>
-    <td align="center"><img src="screenshots/emery_4_done.png" alt="Done" width="200"><br>Done</td>
+    <td align="center"><img src="screenshots/emery_1_work.png" alt="High knees" width="200"><br>Work</td>
+    <td align="center"><img src="screenshots/emery_2_rest.png" alt="Next: triceps dips" width="200"><br>Rest</td>
+    <td align="center"><img src="screenshots/emery_4_paused.png" alt="Step-ups, paused, with the action bar" width="200"><br>Pause</td>
+    <td align="center"><img src="screenshots/emery_5_done.png" alt="Done" width="200"><br>Done</td>
   </tr>
 </table>
 

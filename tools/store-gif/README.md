@@ -5,7 +5,7 @@ button presses. Only the countdown is faster. The owner chose what they show, in
 
 - 7 Min Workout: jumping jacks with a red ring, push-ups with a blue bar, squats with a purple
   ring.
-- Work It: choosing the type and the minutes (quick), skaters with a blue ring, push-ups with a
+- Work It: choosing the type and the minutes, and the screen with the durations (quick), skaters with a blue ring, push-ups with a
   red ring, jump squats with a purple bar.
 - The clock bar and the progress bar of the whole workout are there only with the bar, not with
   a ring.
@@ -29,5 +29,5 @@ How to make them again:
 The steps used:
 
 - 7 Min Workout: `select:9.5:2`, from .12 seconds
-- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:10.5:2`, from .2 seconds (20 min
-  was selected last)
+- Work It: `wait:.7:1 select:.8:1 select:.9:1 select:.4:1 wait:.4:2 select:10.5:2`, from .2
+  seconds (30 min was selected last)
