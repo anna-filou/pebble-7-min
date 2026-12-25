@@ -296,7 +296,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        30 to 37 are made of screenshots of test builds (35 and 36: the whole
                        7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time);
                        figures.py (38 to 42: all figures of the random workouts, by type)
-                       43 (a test build): two ways to change the durations on the watch, in Work It
+                       43 and 44 (test builds): changing the durations on the watch, in Work It; the owner
+                       chose A of mockup 43, a screen before the workout
 design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 
