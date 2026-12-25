@@ -11,7 +11,7 @@ button presses. Only the countdown is faster. The owner chose what they show, in
   a ring.
 - Red and purple are a bit more pastel than Pebble's own (`SOFTER` in `make-gif.py`).
 - Each exercise takes 2 seconds, and "NEXT" 0.9.
-- The figure moves on from "NEXT" into the exercise. (In the apps it starts again there.)
+- The figure moves on from "NEXT" into the exercise, as in the apps.
 
 How to make them again:
 

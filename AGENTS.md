@@ -158,7 +158,8 @@ its artwork.
   the owner's current app (`11-countdown.gif`). Mockups 1, 2, 5, 7 and 8 are
   older and show it the wrong way round.
 - The rest screen shows the next exercise clearly: "NEXT" in bold capitals, its name and
-  figure, in the same layout as the work screen.
+  figure, in the same layout as the work screen. When the rest ends by itself, the figure moves on
+  into the exercise; when a button skips the rest, it starts from the beginning.
   In Work It, if a long name leaves no room for the figure there (small screens), it gets one line,
   ending in "...".
 - Rest: 5 s by default, a setting on the phone.

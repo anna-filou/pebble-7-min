@@ -123,7 +123,7 @@ static uint32_t s_duration;    // of this part, in milliseconds
 static uint32_t s_elapsed;
 static uint32_t s_start;       // s_elapsed when the animation started (after a pause, not 0)
 static Animation *s_animation;
-static uint32_t s_extra;       // how far the figure moved during pauses, in milliseconds
+static uint32_t s_extra;       // how far the figure moved before this part or in pauses, in ms
 static uint32_t s_extra_start; // s_extra when this pause started
 
 static Figure *s_figure;
@@ -613,7 +613,12 @@ static void prv_stopped(Animation *animation, bool finished, void *context) {
     return;  // paused, or the screen was closed
   }
   const bool work_next = s_resting;
+  const uint32_t moved = s_elapsed + s_extra;
   prv_step(true);
+  if (work_next) {
+    s_extra = moved;  // the figure moves on from "NEXT" (after a button, it starts again)
+    prv_show_frame();
+  }
   // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
   // settings allow it (with the ambient light sensor on, only in the dark).
   light_enable_interaction();

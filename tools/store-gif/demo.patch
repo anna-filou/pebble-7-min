@@ -109,8 +109,8 @@
      prv_show_frame();
    }
  }
-@@ -616,11 +635,11 @@
-   prv_step(true);
+@@ -621,11 +640,11 @@
+   }
    // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
    // settings allow it (with the ambient light sensor on, only in the dark).
 -  light_enable_interaction();
@@ -124,7 +124,7 @@
    }
  }
  
-@@ -641,17 +660,20 @@
+@@ -646,17 +665,20 @@
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_figure_implementation);
    animation_set_curve(s_animation, AnimationCurveLinear);
@@ -147,7 +147,7 @@
    animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
    animation_schedule(s_animation);
  }
-@@ -690,11 +712,14 @@
+@@ -695,11 +717,14 @@
  // Starts the rest before an exercise, or its work. While paused, it only shows it.
  static void prv_begin(int index, bool resting) {
    prv_stop();
@@ -163,7 +163,7 @@
    prv_show();
  }
  
-@@ -703,9 +728,10 @@
+@@ -708,9 +733,10 @@
  static void prv_step(bool ahead) {
    if (ahead && s_resting) {
      prv_begin(s_index, false);
@@ -176,7 +176,7 @@
      done_screen_open(s_workout);
      window_stack_remove(s_window, false);
    } else if (s_index == 0) {
-@@ -732,11 +758,17 @@
+@@ -737,11 +763,17 @@
    }
  }
  
