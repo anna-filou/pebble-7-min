@@ -114,7 +114,7 @@
  static void prv_unload(Window *window) {
 --- shared/c/shots.h
 +++ shared/c/shots.h
-@@ -0,0 +1,35 @@
+@@ -0,0 +1,36 @@
 +// The screens in the store pictures. DOWN goes from one to the next, and the time stands still.
 +#pragma once
 +
@@ -128,16 +128,17 @@
 +  bool resting;
 +  uint32_t elapsed;  // of the exercise or rest, in milliseconds
 +  uint32_t pose;     // where the figure is in its movement, in milliseconds
-+  uint32_t color;
++  uint32_t color;    // FF5555 is not in the app: red, a bit softer, as in the GIFs
 +  bool bar;          // with the clock and the progress bar; without them, it is the ring
 +  bool paused;
 +} Shot;
 +
 +static const Shot s_shots[] = {
 +#if ALL_WORKOUTS
-+  { 0, 50, false, 6000, 6300, 0x00AAFF, false, false },   // front kicks
-+  { 10, 54, true, 10000, 6300, 0x000000, false, false },    // a long rest, then the windmill
-+  { 20, 24, false, 9000, 7100, 0x00AA00, true, false },  // side lunges
++  { 0, 50, false, 6000, 6300, 0x00AAFF, false, false },  // front kicks
++  { 20, 24, false, 9000, 7100, 0xFF5555, true, false },  // side lunges
++  { 11, 54, true, 1600, 6300, 0x000000, false, false },  // then the windmill
++  { 27, 51, false, 9000, 400, 0xFF5555, false, false },  // jump rope hops
 +#else
 +#if defined(PBL_PLATFORM_EMERY)
 +  { 8, 0, false, 6000, 6200, 0xFF5500, false, false },    // high knees: the GIF has jumping jacks

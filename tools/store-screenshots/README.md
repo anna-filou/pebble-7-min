@@ -18,4 +18,5 @@ How to make them again:
 
 - 7 Min Workout: each of its five pictures is one DOWN further.
 - Work It: the list, `select`, 30 min, `select` for the durations, `select` for the workout, then DOWN.
+  Colors: blue and a soft red, no green, and no long rest, which is confusing here (the owner's choice).
   `own_workouts` needs three custom workouts, written on the settings page.
