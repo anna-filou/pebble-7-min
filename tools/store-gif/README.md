@@ -10,6 +10,7 @@ button presses. Only the countdown is faster. The owner chose what they show, in
 - The clock bar and the progress bar of the whole workout are there only with the bar, not with
   a ring.
 - Red and purple are a bit more pastel than Pebble's own (`SOFTER` in `make-gif.py`).
+- Each exercise takes 2 seconds, and "NEXT" 0.9.
 - The figure moves on from "NEXT" into the exercise. (In the apps it starts again there.)
 
 How to make them again:
@@ -27,6 +28,6 @@ How to make them again:
 
 The steps used:
 
-- 7 Min Workout: `select:14:2`, from .12 seconds
-- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:15:2`, from .2 seconds (20 min
+- 7 Min Workout: `select:9.5:2`, from .12 seconds
+- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:10.5:2`, from .2 seconds (20 min
   was selected last)

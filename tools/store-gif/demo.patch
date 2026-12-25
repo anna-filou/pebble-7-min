@@ -124,7 +124,7 @@
    }
  }
  
-@@ -641,17 +660,22 @@
+@@ -641,17 +660,20 @@
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_figure_implementation);
    animation_set_curve(s_animation, AnimationCurveLinear);
@@ -137,9 +137,7 @@
  static void prv_run_time(void) {
    s_start = s_elapsed;
 +  s_moved = s_elapsed + s_extra;
-+  const uint32_t loop = s_figure ? figure_duration(s_figure) : 1500;
-+  const uint32_t least = 2800;
-+  s_real = s_resting ? 900 : loop < 200 ? 1000 : loop * ((least + loop - 1) / loop);
++  s_real = s_resting ? 900 : 2000;
 +  
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_implementation);
@@ -149,7 +147,7 @@
    animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
    animation_schedule(s_animation);
  }
-@@ -690,11 +714,14 @@
+@@ -690,11 +712,14 @@
  // Starts the rest before an exercise, or its work. While paused, it only shows it.
  static void prv_begin(int index, bool resting) {
    prv_stop();
@@ -165,7 +163,7 @@
    prv_show();
  }
  
-@@ -703,9 +730,10 @@
+@@ -703,9 +728,10 @@
  static void prv_step(bool ahead) {
    if (ahead && s_resting) {
      prv_begin(s_index, false);
@@ -178,7 +176,7 @@
      done_screen_open(s_workout);
      window_stack_remove(s_window, false);
    } else if (s_index == 0) {
-@@ -732,11 +760,17 @@
+@@ -732,11 +758,17 @@
    }
  }
  
