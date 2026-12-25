@@ -308,7 +308,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        moves.py (24 to 26, 28 and 29) and sideplank.py (27);
                        30 to 37 are made of screenshots of test builds (35 and 36: the whole
                        7-Minute Workout, moving; 37: a smaller clock bar on Pebble Time);
-                       figures.py (38 to 42: all figures of the random workouts, by type)
+                       figures.py (38 to 42: all figures of the random workouts, by type, with their
+                       number; 46: the four with dumbbells)
                        43 and 44 (test builds): changing the durations on the watch, in Work It; the owner
                        chose A of mockup 43, a screen before the workout
                        45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises);
