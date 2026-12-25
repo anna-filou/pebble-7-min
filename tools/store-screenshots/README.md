@@ -1,7 +1,7 @@
 # The store screenshots
 
 `apps/*/screenshots/<platform>_<n>_<what>.png`: the first five of each platform go to the store, in
-order. On Pebble Time 2, the first is the GIF (`emery_0_demo.gif`, see `tools/store-gif`), so its
+order (Work It has four on most). On Pebble Time 2, the first is the GIF (`emery_0_demo.gif`, see `tools/store-gif`), so its
 `work` picture has another exercise.
 
 They are the real apps in the emulator, but the time stands still, so that every watch shows the same
@@ -18,5 +18,6 @@ How to make them again:
 
 - 7 Min Workout: each of its five pictures is one DOWN further.
 - Work It: the list, `select`, 30 min, `select` for the durations, `select` for the workout, then DOWN.
-  Colors: blue and a soft red, no green, and no long rest, which is confusing here (the owner's choice).
+  Colors: blue and a soft red, no green, and no long rest, which is confusing here. The
+  exercises are the owner's choice too.
   `own_workouts` needs three custom workouts, written on the settings page.
