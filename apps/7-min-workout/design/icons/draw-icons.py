@@ -24,13 +24,13 @@ SEVEN = '''
 '''.split()
 
 
-# White, with the app's frame: a part of the time has run out.
+# White, with the app's frame: a part of the time has run out. It is as thick as in 3 Tasks' icon.
 icon = Image.new('RGBA', (25, 25), CLEAR)
 draw = ImageDraw.Draw(icon)
 draw.rectangle((1, 1, 23, 23), fill=BLACK)
-draw.rectangle((4, 4, 20, 20), fill=WHITE)
-draw.rectangle((1, 1, 11, 3), fill=WHITE)
-draw.rectangle((1, 1, 3, 8), fill=WHITE)
+draw.rectangle((3, 3, 21, 21), fill=WHITE)
+draw.rectangle((1, 1, 11, 2), fill=WHITE)
+draw.rectangle((1, 1, 2, 8), fill=WHITE)
 for y, row in enumerate(SEVEN):
     for x, cell in enumerate(row):
         if cell == '#':

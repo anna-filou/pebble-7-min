@@ -8,6 +8,8 @@ name in large type, and a thick frame that empties as the time runs out.
   as the owner is concerned (0.6.5, may become 1.0): keep its look and behaviour
   exactly as they are unless asked. New work is for Work It only. The code is still shared as much as
   possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
+  An exercise has the same figure in both apps, always (the owner's rule): one file in `shared/figures`.
+  A better figure goes to both, with a new version of each.
 - **Work It** (`apps/work-it`): the all-in-one app, with a list: random workouts, as in the old
   Sworkit app (the name is a wordplay on it), both 7-minute workouts, and custom workouts written
   on the phone. Every exercise in the app has a figure; other names in custom workouts are shown alone.
@@ -97,7 +99,10 @@ its artwork.
   rests they take more than 7, which looks wrong.
 - 7 Min Workout: the launcher icon and the store icon show the same drawing: a 7 in the app's frame (the
   other candidate was a jumping jack, `apps/7-min-workout/design/icons/candidates/`).
-- Work It: the launcher and store icons are a jumping jack (on light blue in the store).
+- Work It: the launcher and store icons are a jumping jack (on light blue in the store), traced from the
+  app's own figure, with the arms halfway up. The 7's frame is 2 pixels thick, as in 3 Tasks' icon.
+- The first store picture of each app is a GIF of the app working (`screenshots/emery_0_demo.gif`;
+  `tools/store-gif/README.md` says how it is made).
 - 7 Min Workout has no menu, no advanced workout and no custom workouts; Work It has them.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
   crosses the body, no cap (the owner sent reference pictures). Bones keep their

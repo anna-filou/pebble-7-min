@@ -2,7 +2,7 @@
 
 Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, and your own.
 
-<img src="screenshots/emery_1_list.png" alt="The list of workouts" width="200">
+<img src="screenshots/emery_0_demo.gif" alt="A random workout, and then one of your own, with the time sped up" width="200">
 
 ## How it works
 
@@ -24,7 +24,7 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 ## Workouts
 
 - **Random workout:** pick full body, upper body, lower body, core, cardio or stretching, and then 5 to
-  30 minutes. The exercises are different each time, and none comes back before all of its type have
+  60 minutes. The exercises are different each time, and none comes back before all of its type have
   been used. Exercises with a left and a right side take two turns. The workout ends as close to the
   minutes as whole exercises allow.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,

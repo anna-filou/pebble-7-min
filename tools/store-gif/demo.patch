@@ -1,0 +1,120 @@
+--- shared/c/clock_strip.c
++++ shared/c/clock_strip.c
+@@ -24,7 +24,7 @@
+ 
+ void clock_strip_draw(GContext *ctx, GRect box, GColor text_color, const char *right) {
+   char time_text[12];
+-  clock_copy_time_string(time_text, sizeof(time_text));
++  strcpy(time_text, "10:30");
+   const GFont time_font = fonts_get_system_font(TIME_FONT);
+   const int time_width = prv_text_width(time_text, time_font);
+   const int y = box.origin.y + (box.size.h - DIGIT_HEIGHT) / 2 - DIGIT_TOP;
+--- shared/c/done_screen.c
++++ shared/c/done_screen.c
+@@ -74,7 +74,7 @@
+   s_animation = animation_create();
+   animation_set_implementation(s_animation, &s_implementation);
+   animation_set_curve(s_animation, AnimationCurveLinear);
+-  animation_set_duration(s_animation, gdraw_command_sequence_get_total_duration(s_star));
++  animation_set_duration(s_animation, 2 * gdraw_command_sequence_get_total_duration(s_star));
+   animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
+   animation_schedule(s_animation);
+ }
+--- shared/c/random_workout.c
++++ shared/c/random_workout.c
+@@ -2,6 +2,7 @@
+ 
+ #include <stdbool.h>
+ #include <stdlib.h>
++#include <pebble.h>
+ 
+ #include "exercise_list.h"
+ 
+@@ -30,7 +31,7 @@
+   return count > MAX_RANDOM_STEPS ? MAX_RANDOM_STEPS : count;
+ }
+ 
+-void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
++static void prv_real_choose(WorkoutType type, int count, RandomStep *steps) {
+   unsigned char times[CHOICE_COUNT];  // how often each has been used
+   int last[CHOICE_COUNT];             // the step where it was used last
+   for (int i = 0; i < CHOICE_COUNT; i++) {
+@@ -70,3 +71,9 @@
+     last[chosen] = at - 1;
+   }
+ }
++
++void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
++  prv_real_choose(type, count, steps);
++  static const int demo[] = { 46,19,24,32,51 };
++  for (int i = 0; i < (int)ARRAY_LENGTH(demo); i++) steps[i] = (RandomStep) { demo[i], SIDE_NONE };
++}
+--- shared/c/workout_screen.c
++++ shared/c/workout_screen.c
+@@ -127,6 +127,7 @@
+ static uint32_t s_extra_start; // s_extra when this pause started
+ 
+ static Figure *s_figure;
++static uint32_t s_real;
+ static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
+ static int s_name_top;         // set by prv_layout
+ static int s_name_height;
+@@ -589,6 +590,7 @@
+ 
+ // Apps can't set how strong a buzz is, but a short one feels milder.
+ static void prv_buzz_mildly(void) {
++  return;
+   static const uint32_t pattern[] = { 100 };
+   vibes_enqueue_custom_pattern((VibePattern) { .durations = pattern, .num_segments = 1 });
+ }
+@@ -600,7 +602,10 @@
+   if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
+     prv_buzz_mildly();
+   }
+-  if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
++  s_extra = (uint32_t)((uint64_t)s_real * progress / ANIMATION_NORMALIZED_MAX) - s_elapsed;
++  static uint32_t last; const uint32_t now = (s_extra + s_elapsed) / REDRAW_MS;
++  if (now != last) {
++    last = now;
+     prv_show_frame();
+   }
+ }
+@@ -616,11 +621,11 @@
+   prv_step(true);
+   // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
+   // settings allow it (with the ambient light sensor on, only in the dark).
+-  light_enable_interaction();
++
+   if (work_next) {
+-    vibes_double_pulse();
++
+   } else {
+-    vibes_long_pulse();
++
+   }
+ }
+ 
+@@ -641,17 +646,21 @@
+   s_animation = animation_create();
+   animation_set_implementation(s_animation, &s_figure_implementation);
+   animation_set_curve(s_animation, AnimationCurveLinear);
+-  animation_set_duration(s_animation, figure_duration(s_figure));
++  animation_set_duration(s_animation, 2 * figure_duration(s_figure));
+   animation_set_play_count(s_animation, ANIMATION_PLAY_COUNT_INFINITE);
+   animation_schedule(s_animation);
+ }
+ 
+ static void prv_run_time(void) {
+   s_start = s_elapsed;
++  const uint32_t loop = s_figure ? figure_duration(s_figure) : 1500;
++  const uint32_t least = s_index == 0 ? 2600 : 1200;
++  s_real = s_resting ? 750 : loop < 200 ? 1000 : loop * ((least + loop - 1) / loop);
++  if (s_real > 4200) s_real = 4200;
+   s_animation = animation_create();
+   animation_set_implementation(s_animation, &s_implementation);
+   animation_set_curve(s_animation, AnimationCurveLinear);
+-  animation_set_duration(s_animation, s_duration - s_elapsed);
++  animation_set_duration(s_animation, 2 * s_real);
+   animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
+   animation_schedule(s_animation);
+ }

@@ -61,6 +61,7 @@ there is a change in both.
 | **Outside the apps** | |
 | `tools/exercise_list.py` | All exercises: name, type, whether they have two sides |
 | `tools/export-figures.py` | Turns that list and the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
+| `tools/store-gif/` | How the moving store pictures are recorded |
 | `tools/mockup/` | The figures themselves (`body.py`, `exercises.py`, `more_exercises.py`), and the scripts of the mockups |
 | `test/custom-test.js` | Tests for `custom.js`: `node test/custom-test.js` |
 | `test/random-test.c` | Tests for `random_workout.c`; the command is at its top |
