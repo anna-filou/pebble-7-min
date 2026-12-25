@@ -107,10 +107,14 @@ static const BuiltIn s_built_in[] = {
 #define KEY_DURATION 10
 #define KEY_RANDOM_MINUTES 11
 #define KEY_UNSENT 12
+#define KEY_LONG_REST 13
+#define KEY_LONG_REST_EVERY 14
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 5
 #define DEFAULT_DURATION 30
+#define DEFAULT_LONG_REST 30
+#define DEFAULT_LONG_REST_EVERY 5
 #define DEFAULT_RANDOM_MINUTES 10
 
 // When the clock is shown. The numbers are the same in config.js.
@@ -118,8 +122,9 @@ static const BuiltIn s_built_in[] = {
 #define CLOCK_ALWAYS 1
 #define CLOCK_PAUSED 2
 
-static int s_rest = DEFAULT_REST;
-static int s_exercise_seconds = DEFAULT_DURATION;
+static Durations s_durations = {
+  DEFAULT_DURATION, DEFAULT_REST, DEFAULT_LONG_REST, DEFAULT_LONG_REST_EVERY
+};
 static int s_clock = CLOCK_ALWAYS;
 static int s_move_paused = 0;
 static int s_bar = 0;
@@ -196,6 +201,42 @@ static int prv_custom_count(void) {
 }
 
 // ---------------------------------------------------------------------------
+// Rests
+// ---------------------------------------------------------------------------
+
+Durations workouts_durations(void) {
+  return s_durations;
+}
+
+bool workouts_rest_is_long(const Exercise *exercise) {
+  return exercise->long_rest && s_durations.long_rest > s_durations.rest;
+}
+
+int workouts_rest_before(const Exercise *exercise) {
+  return workouts_rest_is_long(exercise) ? s_durations.long_rest : s_durations.rest;
+}
+
+// Marks the exercises that come after a long rest. Call it for each exercise of a workout, in
+// order, with the one before it (NULL for the first). "done" counts between the calls.
+static void prv_mark_long_rest(Exercise *exercise, const Exercise *before, int *done) {
+  exercise->long_rest = false;
+  if (!before) {
+    *done = 0;
+    return;
+  }
+  // Two sides are one exercise, without a long rest between them.
+  if (before->side == SIDE_LEFT && exercise->side == SIDE_RIGHT &&
+      exercise->name == before->name) {
+    return;
+  }
+  (*done)++;
+  if (*done >= s_durations.long_rest_every) {
+    exercise->long_rest = true;
+    *done = 0;
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Reading workouts
 // ---------------------------------------------------------------------------
 
@@ -220,27 +261,40 @@ int workouts_random_minutes(void) {
 
 static int prv_choose_exercises(Exercise *exercises) {
   static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
-  const int count = random_workout_count(s_random_minutes, s_exercise_seconds, s_rest);
-  random_workout_choose(s_random_type, count, steps);
-  for (int i = 0; i < count; i++) {
+  const int most = random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest);
+  random_workout_choose(s_random_type, most, steps);
+  // Long rests take time too, so it ends at the exercise that comes closest to the minutes.
+  int count = 0;
+  int least_off = 60 * s_random_minutes;
+  int seconds = 0;
+  int done;
+  for (int i = 0; i < most; i++) {
     prv_set_known(&exercises[i], steps[i].id, steps[i].side);
-    exercises[i].seconds = s_exercise_seconds;
+    exercises[i].seconds = s_durations.exercise;
+    prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
+    seconds += exercises[i].seconds + (i > 0 ? workouts_rest_before(&exercises[i]) : 0);
+    const int off = abs(60 * s_random_minutes - seconds);
+    if (exercises[i].side != SIDE_LEFT && (count == 0 || off <= least_off)) {
+      count = i + 1;
+      least_off = off;
+    }
   }
   return count;
 }
 
-static bool s_unsent;          // the durations were set here, and the phone has others
-
-int workouts_exercise_seconds(void) {
-  return s_exercise_seconds;
+bool workouts_can_have_long_rests(int workout) {
+  return workout == WORKOUT_RANDOM || workout >= BUILT_IN_COUNT;
 }
 
-void workouts_set_durations(int exercise_seconds, int rest_seconds) {
-  s_exercise_seconds = exercise_seconds;
-  s_rest = rest_seconds;
+static bool s_unsent;          // the durations were set here, and the phone has others
+
+void workouts_set_durations(Durations durations) {
+  s_durations = durations;
   s_unsent = true;
-  persist_write_int(KEY_DURATION, s_exercise_seconds);
-  persist_write_int(KEY_REST, s_rest);
+  persist_write_int(KEY_DURATION, durations.exercise);
+  persist_write_int(KEY_REST, durations.rest);
+  persist_write_int(KEY_LONG_REST, durations.long_rest);
+  persist_write_int(KEY_LONG_REST_EVERY, durations.long_rest_every);
   persist_write_bool(KEY_UNSENT, true);
 }
 
@@ -258,7 +312,10 @@ void workouts_stretch(int to, int from) {
 }
 
 int workouts_minutes(const WorkoutInfo *info, int to, int from) {
-  const int seconds = info->seconds * to / from + s_rest * (info->count - 1);
+  int seconds = info->seconds * to / from + s_durations.rest * (info->count - 1);
+  if (s_durations.long_rest > s_durations.rest) {
+    seconds += (s_durations.long_rest - s_durations.rest) * info->long_rests;
+  }
   return seconds < 60 ? 1 : (seconds + 30) / 60;
 }
 
@@ -278,7 +335,8 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
     for (int i = 0; i < built_in->count; i++) {
       prv_set_known(&exercises[i], built_in->steps[i].id, built_in->steps[i].side);
       // The steps are written for exercises of 30 seconds. Some take twice as long, or half.
-      exercises[i].seconds = built_in->steps[i].seconds * s_exercise_seconds / DEFAULT_DURATION;
+      exercises[i].seconds = built_in->steps[i].seconds * s_durations.exercise / DEFAULT_DURATION;
+      exercises[i].long_rest = false;
     }
     return built_in->count;
   }
@@ -288,15 +346,17 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
   prv_read_name(&reader, name);
   int count = prv_read_byte(&reader);
   count = count > MAX_CUSTOM_EXERCISES ? MAX_CUSTOM_EXERCISES : count;
+  int done;
   for (int i = 0; i < count; i++) {
     prv_read_exercise(&reader, &exercises[i], s_own_names[i]);
     exercises[i].seconds = exercises[i].seconds * s_stretch_to / s_stretch_from;
+    prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
   }
   return count;
 }
 
 void workouts_get_info(int workout, WorkoutInfo *info) {
-  info->count = info->seconds = info->each = 0;
+  info->count = info->seconds = info->each = info->long_rests = 0;
 #if ALL_WORKOUTS
   if (workout == WORKOUT_RANDOM) {
     snprintf(info->name, NAME_BYTES, "%s, %d min", random_workout_name(s_random_type),
@@ -312,6 +372,8 @@ void workouts_get_info(int workout, WorkoutInfo *info) {
   } else {
     Reader reader = prv_find_custom(workout - BUILT_IN_COUNT);
     Exercise exercise;
+    Exercise before;
+    int done;
     char name[NAME_BYTES];
     prv_read_name(&reader, info->name);
     info->count = prv_read_byte(&reader);
@@ -323,14 +385,13 @@ void workouts_get_info(int workout, WorkoutInfo *info) {
       } else if (info->each != exercise.seconds) {
         info->each = 0;
       }
+      prv_mark_long_rest(&exercise, i > 0 ? &before : NULL, &done);
+      info->long_rests += exercise.long_rest;
+      before = exercise;
     }
     snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", info->count,
              info->count == 1 ? "" : "s", workouts_minutes(info, 1, 1));
   }
-}
-
-int workouts_rest_seconds(void) {
-  return s_rest;
 }
 
 bool workouts_show_clock(bool paused) {
@@ -393,10 +454,10 @@ static void prv_store_custom(void) {
 
 void workouts_init(void) {
   if (persist_exists(KEY_REST)) {
-    s_rest = persist_read_int(KEY_REST);
+    s_durations.rest = persist_read_int(KEY_REST);
   }
   if (persist_exists(KEY_DURATION)) {
-    s_exercise_seconds = persist_read_int(KEY_DURATION);
+    s_durations.exercise = persist_read_int(KEY_DURATION);
   }
   if (persist_exists(KEY_CLOCK)) {
     s_clock = persist_read_int(KEY_CLOCK);
@@ -406,6 +467,10 @@ void workouts_init(void) {
   }
 #if ALL_WORKOUTS
   s_unsent = persist_read_bool(KEY_UNSENT);
+  if (persist_exists(KEY_LONG_REST) && persist_exists(KEY_LONG_REST_EVERY)) {
+    s_durations.long_rest = persist_read_int(KEY_LONG_REST);
+    s_durations.long_rest_every = persist_read_int(KEY_LONG_REST_EVERY);
+  }
 #endif
   s_bar = persist_read_int(KEY_BAR);          // 0 if it was never set
   s_seconds = persist_read_int(KEY_SECONDS);
@@ -445,21 +510,34 @@ static bool prv_receive_number(DictionaryIterator *message, uint32_t message_key
   return true;
 }
 
+#if ALL_WORKOUTS
+static bool prv_is_in(DictionaryIterator *message, uint32_t message_key, int value) {
+  const Tuple *tuple = dict_find(message, message_key);
+  return tuple && tuple->value->int32 == value;
+}
+#endif
+
 static bool prv_receive_durations(DictionaryIterator *message) {
 #if ALL_WORKOUTS
   if (s_unsent) {
-    const Tuple *duration = dict_find(message, MESSAGE_KEY_DURATION);
-    const Tuple *rest = dict_find(message, MESSAGE_KEY_REST);
-    if (duration && duration->value->int32 == s_exercise_seconds &&
-        rest && rest->value->int32 == s_rest) {
+    if (prv_is_in(message, MESSAGE_KEY_DURATION, s_durations.exercise) &&
+        prv_is_in(message, MESSAGE_KEY_REST, s_durations.rest) &&
+        prv_is_in(message, MESSAGE_KEY_LONG_REST, s_durations.long_rest) &&
+        prv_is_in(message, MESSAGE_KEY_LONG_REST_EVERY, s_durations.long_rest_every)) {
       s_unsent = false;  // the phone has them now
       persist_write_bool(KEY_UNSENT, false);
     }
     return false;
   }
 #endif
-  bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
-  changed |= prv_receive_number(message, MESSAGE_KEY_DURATION, &s_exercise_seconds, KEY_DURATION);
+  bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_durations.rest, KEY_REST);
+  changed |= prv_receive_number(message, MESSAGE_KEY_DURATION, &s_durations.exercise, KEY_DURATION);
+#if ALL_WORKOUTS
+  changed |= prv_receive_number(message, MESSAGE_KEY_LONG_REST, &s_durations.long_rest,
+                                KEY_LONG_REST);
+  changed |= prv_receive_number(message, MESSAGE_KEY_LONG_REST_EVERY,
+                                &s_durations.long_rest_every, KEY_LONG_REST_EVERY);
+#endif
   return changed;
 }
 

@@ -18,6 +18,7 @@ typedef struct {
   uint32_t figure;             // resource id of its animation; 0 if it has none
   uint16_t seconds;
   uint8_t side;                // on the right side, the figure faces the other way
+  bool long_rest;              // the rest before it can be a long one
 } Exercise;
 
 typedef struct {
@@ -27,7 +28,16 @@ typedef struct {
   int count;                   // how many exercises
   int seconds;                 // of all exercises together, without the rests
   int each;                    // of every exercise; 0 if they aren't all equally long
+  int long_rests;              // how many of its rests are long
 } WorkoutInfo;
+
+// In seconds, except the last one.
+typedef struct {
+  int exercise;
+  int rest;                    // between exercises; 0: none
+  int long_rest;               // instead of a normal rest, now and then; 0: none
+  int long_rest_every;         // after how many exercises. Two sides count as one.
+} Durations;
 
 // Reads what is stored on the watch. Call once, at the start.
 void workouts_init(void);
@@ -50,9 +60,11 @@ void workouts_set_random(WorkoutType type, int minutes);
 // The minutes it was set to last, also before the app was closed.
 int workouts_random_minutes(void);
 
-int workouts_exercise_seconds(void);
+// Whether a workout gets long rests, if they are set. The built-in ones don't.
+bool workouts_can_have_long_rests(int workout);
+
 // New ones from the watch, not from the phone. app_send_durations (app.h) tells the phone.
-void workouts_set_durations(int exercise_seconds, int rest_seconds);
+void workouts_set_durations(Durations durations);
 // Whether the phone doesn't have them yet. Until then, its old ones are ignored.
 bool workouts_durations_unsent(void);
 #endif
@@ -63,7 +75,10 @@ void workouts_stretch(int to, int from);
 // The minutes of one of the owner's workouts with its rests, if it is stretched like that.
 int workouts_minutes(const WorkoutInfo *info, int to, int from);
 
-int workouts_rest_seconds(void);
+Durations workouts_durations(void);
+// Whether the rest before an exercise is longer than a normal one, and how long it is.
+bool workouts_rest_is_long(const Exercise *exercise);
+int workouts_rest_before(const Exercise *exercise);
 // Whether the time and the time left are above a workout, while it is paused or running.
 bool workouts_show_clock(bool paused);
 bool workouts_show_bar(void);      // the countdown as a bar, not as a frame or ring

@@ -63,6 +63,28 @@ function workoutSection(number) {
   };
 }
 
+function longRestItems() {
+  return [
+    {
+      type: 'select',
+      messageKey: 'LONG_REST',
+      label: 'Long rest',
+      description: 'Not in the 7-minute workouts.',
+      defaultValue: '30',
+      options: secondsOptions([0, 15, 20, 30, 45, 60, 90, 120])
+    },
+    {
+      type: 'select',
+      messageKey: 'LONG_REST_EVERY',
+      label: 'Long rest every',
+      defaultValue: '5',
+      options: [2, 3, 4, 5, 6, 8, 10].map(function(count) {
+        return { label: count + ' exercises', value: String(count) };
+      })
+    }
+  ];
+}
+
 function durationSection(app) {
   return { type: 'section', items: [
     {
@@ -81,9 +103,10 @@ function durationSection(app) {
       label: 'Rest between exercises',
       defaultValue: '5',
       options: secondsOptions([0, 5, 10, 15, 20, 30, 45, 60])
-    },
-    { type: 'text', id: 'length', defaultValue: '' },  // page-script.js fills it in
-  ] };
+    }
+  ].concat(app.customWorkouts ? longRestItems() : [], [
+    { type: 'text', id: 'length', defaultValue: '' }  // page-script.js fills it in
+  ]) };
 }
 
 function countdownSection() {

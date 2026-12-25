@@ -10,14 +10,17 @@ var builtIn = require('./built-in');
 
 var STORAGE_KEY = 'settings';
 // clock: 0 never, 1 always, 2 only when paused (up to version 0.2.2, true or false)
-// duration, rest: in seconds
+// duration, rest, longRest: in seconds; a long rest comes after every longRestEvery exercises
 // workouts: [{ name, exercises }]
 // bar, seconds: 0 or 1
 // color: a number, 0xRRGGBB
 var DEFAULTS = {
-  duration: 30, rest: 5, clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
+  duration: 30, rest: 5, longRest: 30, longRestEvery: 5,
+  clock: 1, bar: 0, seconds: 0, progress: false, color: 0, movePaused: false,
   workouts: []
 };
+
+var allWorkouts = false;  // Work It: also random and custom workouts, and long rests
 
 function load() {
   var stored = {};
@@ -36,7 +39,7 @@ function load() {
 
 function send(triesLeft) {
   var settings = load();
-  Pebble.sendAppMessage({
+  var message = {
     DURATION: settings.duration,
     REST: settings.rest,
     CLOCK: settings.clock,
@@ -46,7 +49,12 @@ function send(triesLeft) {
     COLOR: settings.color,
     MOVE_PAUSED: settings.movePaused ? 1 : 0,
     WORKOUTS: custom.packWorkouts(settings.workouts, settings.duration)
-  }, function() {}, function() {
+  };
+  if (allWorkouts) {
+    message.LONG_REST = settings.longRest;
+    message.LONG_REST_EVERY = settings.longRestEvery;
+  }
+  Pebble.sendAppMessage(message, function() {}, function() {
     if (triesLeft > 0) {
       setTimeout(function() { send(triesLeft - 1); }, 500);
     } else {
@@ -58,6 +66,7 @@ function send(triesLeft) {
 // app: { name, customWorkouts: true or false }
 // Clay, Pebble's settings kit, comes from the app, because it isn't found from this folder.
 module.exports = function(Clay, app) {
+  allWorkouts = app.customWorkouts;
   // We open and close the page ourselves, because the workouts are packed for the watch first.
   var clay = new Clay(makeConfig(app), pageScript, {
     autoHandleEvents: false,
@@ -76,6 +85,8 @@ module.exports = function(Clay, app) {
     var settings = load();
     settings.duration = e.payload.DURATION;
     settings.rest = e.payload.REST;
+    settings.longRest = e.payload.LONG_REST;
+    settings.longRestEvery = e.payload.LONG_REST_EVERY;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
     send(3);
   });
@@ -85,6 +96,8 @@ module.exports = function(Clay, app) {
     var values = {
       DURATION: String(settings.duration),
       REST: String(settings.rest),
+      LONG_REST: String(settings.longRest),
+      LONG_REST_EVERY: String(settings.longRestEvery),
       CLOCK: String(settings.clock),
       BAR: String(settings.bar),
       SECONDS: String(settings.seconds),
@@ -124,10 +137,13 @@ module.exports = function(Clay, app) {
       }
     }
     var rest = parseInt(value('REST'), 10);
+    var longRest = parseInt(value('LONG_REST'), 10);
     var clock = parseInt(value('CLOCK'), 10);
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
       duration: Number(value('DURATION')) || DEFAULTS.duration,
       rest: rest >= 0 ? rest : DEFAULTS.rest,
+      longRest: longRest >= 0 ? longRest : DEFAULTS.longRest,
+      longRestEvery: Number(value('LONG_REST_EVERY')) || DEFAULTS.longRestEvery,
       clock: clock >= 0 ? clock : DEFAULTS.clock,
       bar: Number(value('BAR')),
       seconds: Number(value('SECONDS')),

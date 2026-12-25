@@ -6,9 +6,9 @@
 #include "workouts.h"
 
 // The settings from the phone: all workouts in one message (MAX_CUSTOM_BYTES in workouts.c)
-// and eight numbers.
+// and ten numbers.
 #define INBOX_SIZE 3200
-#define OUTBOX_SIZE 32  // two numbers
+#define OUTBOX_SIZE 64  // four numbers
 
 static void (*s_changed)(void);
 
@@ -28,8 +28,11 @@ void app_send_durations(void) {
   if (app_message_outbox_begin(&message) != APP_MSG_OK) {
     return;
   }
-  dict_write_int32(message, MESSAGE_KEY_DURATION, workouts_exercise_seconds());
-  dict_write_int32(message, MESSAGE_KEY_REST, workouts_rest_seconds());
+  const Durations durations = workouts_durations();
+  dict_write_int32(message, MESSAGE_KEY_DURATION, durations.exercise);
+  dict_write_int32(message, MESSAGE_KEY_REST, durations.rest);
+  dict_write_int32(message, MESSAGE_KEY_LONG_REST, durations.long_rest);
+  dict_write_int32(message, MESSAGE_KEY_LONG_REST_EVERY, durations.long_rest_every);
   app_message_outbox_send();
 }
 #endif

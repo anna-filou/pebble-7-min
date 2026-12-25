@@ -179,6 +179,10 @@ its artwork.
   as on the phone. For custom ones it counts for that one time only: another duration, or x0.5 to x2 if
   the exercises differ. Call that "Exercise durations", not "times" ("x2" would sound like
   repeating the workout). The font has no "×".
+- Long rests (Work It, A of mockup 45): 30 s after every 5 exercises by default, as in Sworkit. A row of
+  its own under "Rest", not both in one row, although it is below the edge at first (the owner's choice).
+  The screen says "LONG REST" instead of "NEXT". Not in the 7-minute workouts, never between the two
+  sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -306,7 +310,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        figures.py (38 to 42: all figures of the random workouts, by type)
                        43 and 44 (test builds): changing the durations on the watch, in Work It; the owner
                        chose A of mockup 43, a screen before the workout
-                       45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises)
+                       45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises);
+                       the owner chose A, a row of its own
 design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 

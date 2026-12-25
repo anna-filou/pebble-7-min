@@ -42,11 +42,18 @@ Your own workouts have their own exercise durations. If you change those on the 
 that one time; the workout stays as you wrote it. If the exercises aren't all equally long, all of
 them get longer or shorter together, from x0.5 to x2.
 
+**Long rests:** after every 5 exercises, the rest is 30 seconds long, so you can catch your breath. How
+long and how often can be changed, or turned off with "None". The left and right side of an exercise
+count as one, without a long rest between them. Random workouts have fewer exercises then, so they
+still take the minutes you picked. The 7-minute workouts have no long rests.
+
 ## Settings (on the phone)
 
 - **Exercise duration:** 30 seconds, or 15 to 60. Each side of the side plank takes half of it. "7-Minute Advanced" has some that take twice as long.
   In your own workouts, it counts for the exercises without a number.
 - **Rest between exercises:** 5 seconds, or none to 60.
+- **Long rest:** 30 seconds, or none to 120. It takes the place of a normal rest, so it must be longer.
+- **Long rest every:** 5 exercises, or 2 to 10.
 - **Countdown style:** a ring around the screen, or a bar at the bottom. The bar gets shorter
   during an exercise, and grows during a rest.
 - **Countdown color:** 16 colours, for exercises. Black-and-white watches always show black.

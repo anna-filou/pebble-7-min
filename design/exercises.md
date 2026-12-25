@@ -121,7 +121,8 @@ or small variations.
 ## How a workout is put together
 
 - The exercise duration and the rest set on the phone (30 and 5 seconds by default). So 10
-  minutes is 17 exercises, and the real length is the nearest that fits: 9:50.
+  minutes is 17 exercises, and the real length is the nearest that fits: 9:50. With long rests (30 seconds
+  after every 5 exercises by default), it is 16.
 - Nothing comes back until every exercise of that type has been used.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.

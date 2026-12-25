@@ -225,7 +225,7 @@ static int prv_seconds_left(void) {
     seconds += s_exercises[s_index].seconds;
   }
   for (int i = s_index + 1; i < s_count; i++) {
-    seconds += workouts_rest_seconds() + s_exercises[i].seconds;
+    seconds += workouts_rest_before(&s_exercises[i]) + s_exercises[i].seconds;
   }
   return seconds;
 }
@@ -233,7 +233,7 @@ static int prv_seconds_left(void) {
 static int prv_seconds_in_all(void) {
   int seconds = s_exercises[0].seconds;
   for (int i = 1; i < s_count; i++) {
-    seconds += workouts_rest_seconds() + s_exercises[i].seconds;
+    seconds += workouts_rest_before(&s_exercises[i]) + s_exercises[i].seconds;
   }
   return seconds;
 }
@@ -549,7 +549,8 @@ static void prv_draw(Layer *layer, GContext *ctx) {
 
   graphics_context_set_text_color(ctx, text_color);
   if (s_resting) {
-    graphics_draw_text(ctx, "NEXT", fonts_get_system_font(NEXT_FONT),
+    const bool is_long = workouts_rest_is_long(&s_exercises[s_index]);
+    graphics_draw_text(ctx, is_long ? "LONG REST" : "NEXT", fonts_get_system_font(NEXT_FONT),
                        prv_text_box(prv_text_top(), NEXT_HEIGHT + 8),
                        GTextOverflowModeWordWrap, GTextAlignmentCenter, NULL);
   }
@@ -696,8 +697,9 @@ static void prv_show(void) {
 static void prv_begin(int index, bool resting) {
   prv_stop();
   s_index = index;
-  s_resting = resting && workouts_rest_seconds() > 0;
-  s_duration = 1000 * (s_resting ? workouts_rest_seconds() : s_exercises[index].seconds);
+  const int rest = resting ? workouts_rest_before(&s_exercises[index]) : 0;
+  s_resting = rest > 0;
+  s_duration = 1000 * (s_resting ? rest : s_exercises[index].seconds);
   s_elapsed = 0;
   s_extra = 0;
   prv_show();
@@ -715,7 +717,7 @@ static void prv_step(bool ahead) {
     window_stack_remove(s_window, false);
   } else if (s_index == 0) {
     prv_begin(0, false);
-  } else if (!s_resting && workouts_rest_seconds() > 0) {
+  } else if (!s_resting && workouts_rest_before(&s_exercises[s_index]) > 0) {
     prv_begin(s_index, true);
   } else {
     prv_begin(s_index - 1, false);
