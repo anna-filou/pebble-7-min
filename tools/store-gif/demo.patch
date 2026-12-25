@@ -51,15 +51,43 @@
 +}
 --- shared/c/workout_screen.c
 +++ shared/c/workout_screen.c
-@@ -127,6 +127,7 @@
+@@ -127,6 +127,18 @@
  static uint32_t s_extra_start; // s_extra when this pause started
  
  static Figure *s_figure;
 +static uint32_t s_real;
++
++// Each exercise has other settings, to show what is possible.
++typedef struct { uint32_t color; bool bar, clock, progress, seconds; } Look;
++static const Look s_looks[] = {
++  { ALL_WORKOUTS ? 0x00AAFF : 0x00AA00, 0, 1, 0, 0 }, { 0xFF5500, 1, 1, 0, 0 }, { ALL_WORKOUTS ? 0x00AA00 : 0x00AAFF, 0, 0, 1, 0 },
++  { 0xAA00AA, 1, 0, 0, 1 }, { 0xFFAA00, 0, 1, 1, 0 }, { 0x000000, 0, 0, 0, 0 },
++  { 0x00AAAA, 1, 1, 1, 0 }, { 0x0000FF, 0, 1, 0, 1 }, { 0x5500AA, 1, 0, 1, 0 },
++  { 0x0055AA, 0, 0, 1, 1 }, { 0xFF00AA, 1, 1, 1, 1 }, { 0x00AA00, 0, 1, 1, 0 },
++  { 0xAA00AA, 0, 0, 0, 0 },
++};
++static const Look *prv_look(void);
  static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
  static int s_name_top;         // set by prv_layout
  static int s_name_height;
-@@ -589,6 +590,7 @@
+@@ -382,7 +394,7 @@
+ 
+ // The colour of the frame or bar: white during a rest, or as set on the phone.
+ static GColor prv_color(void) {
+-  return s_resting ? GColorWhite : PBL_IF_COLOR_ELSE(workouts_color(), GColorBlack);
++  return s_resting ? GColorWhite : PBL_IF_COLOR_ELSE(GColorFromHEX(prv_look()->color), GColorBlack);
+ }
+ 
+ // The same for the whole workout, less strong: one shade lighter, or darker than white.
+@@ -573,6 +585,7 @@
+ // ---------------------------------------------------------------------------
+ 
+ static void prv_begin(int index, bool resting);
++static void prv_read_settings(void);
+ static void prv_step(bool ahead);
+ 
+ static void prv_show_frame(void) {
+@@ -589,6 +602,7 @@
  
  // Apps can't set how strong a buzz is, but a short one feels milder.
  static void prv_buzz_mildly(void) {
@@ -67,7 +95,7 @@
    static const uint32_t pattern[] = { 100 };
    vibes_enqueue_custom_pattern((VibePattern) { .durations = pattern, .num_segments = 1 });
  }
-@@ -600,7 +602,10 @@
+@@ -600,7 +614,10 @@
    if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
      prv_buzz_mildly();
    }
@@ -79,7 +107,7 @@
      prv_show_frame();
    }
  }
-@@ -616,11 +621,11 @@
+@@ -616,11 +633,11 @@
    prv_step(true);
    // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
    // settings allow it (with the ambient light sensor on, only in the dark).
@@ -94,7 +122,7 @@
    }
  }
  
-@@ -641,17 +646,21 @@
+@@ -641,17 +658,21 @@
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_figure_implementation);
    animation_set_curve(s_animation, AnimationCurveLinear);
@@ -118,3 +146,32 @@
    animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
    animation_schedule(s_animation);
  }
+@@ -691,6 +712,7 @@
+ static void prv_begin(int index, bool resting) {
+   prv_stop();
+   s_index = index;
++  prv_read_settings();
+   s_resting = resting && workouts_rest_seconds() > 0;
+   s_duration = 1000 * (s_resting ? workouts_rest_seconds() : s_exercises[index].seconds);
+   s_elapsed = 0;
+@@ -732,11 +754,16 @@
+   }
+ }
+ 
++// Work It's own workout goes on where the random one stopped.
++static const Look *prv_look(void) {
++  return &s_looks[(s_index + (s_workout == 2 ? 5 : 0)) % ARRAY_LENGTH(s_looks)];
++}
++
+ static void prv_read_settings(void) {
+-  s_clock = workouts_show_clock(s_paused);
+-  s_bar = workouts_show_bar();
+-  s_progress = workouts_show_progress();
+-  s_seconds = workouts_show_seconds();
++  s_clock = prv_look()->clock;
++  s_bar = prv_look()->bar;
++  s_progress = prv_look()->progress;
++  s_seconds = prv_look()->seconds;
+ }
+ 
+ static void prv_set_paused(bool paused) {

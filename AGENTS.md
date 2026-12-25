@@ -101,7 +101,8 @@ its artwork.
   other candidate was a jumping jack, `apps/7-min-workout/design/icons/candidates/`).
 - Work It: the launcher and store icons are a jumping jack (on light blue in the store), traced from the
   app's own figure, with the arms halfway up. The 7's frame is 2 pixels thick, as in 3 Tasks' icon.
-- The first store picture of each app is a GIF of the app working (`screenshots/emery_0_demo.gif`;
+- The first store picture of each app is a GIF of the app working, each exercise with other colors
+  and settings to show the variety (`screenshots/emery_0_demo.gif`;
   `tools/store-gif/README.md` says how it is made).
 - 7 Min Workout has no menu, no advanced workout and no custom workouts; Work It has them.
 - The figures are thick, like pictograms: a real torso, white lines where a limb
