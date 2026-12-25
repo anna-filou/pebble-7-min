@@ -3,7 +3,7 @@
 A 7-minute workout on your Pebble: 12 exercises, each with a moving figure and its name in
 large type. A thick frame shows the time that is left. Open the app, press SELECT, and go.
 
-<img src="screenshots/emery_0_demo.gif" alt="The whole workout, with the time sped up" width="200">
+<img src="screenshots/emery_0_demo.gif" alt="Three exercises, with the time sped up" width="200">
 
 <table>
   <tr>

@@ -2,7 +2,7 @@
 
 Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, and your own.
 
-<img src="screenshots/emery_0_demo.gif" alt="A random workout, and then one of your own, with the time sped up" width="200">
+<img src="screenshots/emery_0_demo.gif" alt="Choosing a random workout, and three exercises, with the time sped up" width="200">
 
 ## How it works
 

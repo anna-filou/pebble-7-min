@@ -46,7 +46,7 @@
 +
 +void random_workout_choose(WorkoutType type, int count, RandomStep *steps) {
 +  prv_real_choose(type, count, steps);
-+  static const int demo[] = { 46,19,24,32,51 };
++  static const int demo[] = { 46,2,47 };
 +  for (int i = 0; i < (int)ARRAY_LENGTH(demo); i++) steps[i] = (RandomStep) { demo[i], SIDE_NONE };
 +}
 --- shared/c/workout_screen.c
@@ -57,14 +57,14 @@
  static Figure *s_figure;
 +static uint32_t s_real;
 +
-+// Each exercise has other settings, to show what is possible.
-+typedef struct { uint32_t color; bool bar, clock, progress, seconds; } Look;
++// The three exercises of the GIF, each with other settings.
++typedef struct { int index; uint32_t color; bool bar, clock; } Look;
 +static const Look s_looks[] = {
-+  { ALL_WORKOUTS ? 0x00AAFF : 0x00AA00, 0, 1, 0, 0 }, { 0xFF5500, 1, 1, 0, 0 }, { ALL_WORKOUTS ? 0x00AA00 : 0x00AAFF, 0, 0, 1, 0 },
-+  { 0xAA00AA, 1, 0, 0, 1 }, { 0xFFAA00, 0, 1, 1, 0 }, { 0x000000, 0, 0, 0, 0 },
-+  { 0x00AAAA, 1, 1, 1, 0 }, { 0x0000FF, 0, 1, 0, 1 }, { 0x5500AA, 1, 0, 1, 0 },
-+  { 0x0055AA, 0, 0, 1, 1 }, { 0xFF00AA, 1, 1, 1, 1 }, { 0x00AA00, 0, 1, 1, 0 },
-+  { 0xAA00AA, 0, 0, 0, 0 },
++#if ALL_WORKOUTS
++  { 0, 0x00AAFF, 0, 0 }, { 1, 0xFF0000, 0, 1 }, { 2, 0xAA00AA, 1, 0 },
++#else
++  { 0, 0xFF0000, 0, 0 }, { 2, 0x00AAFF, 1, 0 }, { 5, 0xAA00AA, 0, 1 },
++#endif
 +};
 +static const Look *prv_look(void);
  static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
@@ -135,9 +135,9 @@
  static void prv_run_time(void) {
    s_start = s_elapsed;
 +  const uint32_t loop = s_figure ? figure_duration(s_figure) : 1500;
-+  const uint32_t least = s_index == 0 ? 2600 : 1200;
++  const uint32_t least = 2800;
 +  s_real = s_resting ? 750 : loop < 200 ? 1000 : loop * ((least + loop - 1) / loop);
-+  if (s_real > 4200) s_real = 4200;
++  
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_implementation);
    animation_set_curve(s_animation, AnimationCurveLinear);
@@ -154,13 +154,27 @@
    s_resting = resting && workouts_rest_seconds() > 0;
    s_duration = 1000 * (s_resting ? workouts_rest_seconds() : s_exercises[index].seconds);
    s_elapsed = 0;
-@@ -732,11 +754,16 @@
+@@ -703,9 +725,10 @@
+ static void prv_step(bool ahead) {
+   if (ahead && s_resting) {
+     prv_begin(s_index, false);
+-  } else if (ahead && s_index + 1 < s_count) {
+-    prv_begin(s_index + 1, true);
++  } else if (ahead && s_index < s_looks[2].index) {
++    prv_begin(prv_look()[1].index, true);
+   } else if (ahead) {
++    return;  // the GIF ends here
+     done_screen_open(s_workout);
+     window_stack_remove(s_window, false);
+   } else if (s_index == 0) {
+@@ -732,11 +755,17 @@
    }
  }
  
-+// Work It's own workout goes on where the random one stopped.
 +static const Look *prv_look(void) {
-+  return &s_looks[(s_index + (s_workout == 2 ? 5 : 0)) % ARRAY_LENGTH(s_looks)];
++  int i = 0;
++  while (i < 2 && s_looks[i].index < s_index) i++;
++  return &s_looks[i];
 +}
 +
  static void prv_read_settings(void) {
@@ -170,8 +184,8 @@
 -  s_seconds = workouts_show_seconds();
 +  s_clock = prv_look()->clock;
 +  s_bar = prv_look()->bar;
-+  s_progress = prv_look()->progress;
-+  s_seconds = prv_look()->seconds;
++  s_progress = false;
++  s_seconds = false;
  }
  
  static void prv_set_paused(bool paused) {
