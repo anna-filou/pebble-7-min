@@ -70,6 +70,16 @@ module.exports = function(Clay, app) {
     send(3);
   });
 
+  // The durations were changed on the watch (only Work It can). It keeps sending them until
+  // it gets them back.
+  Pebble.addEventListener('appmessage', function(e) {
+    var settings = load();
+    settings.duration = e.payload.DURATION;
+    settings.rest = e.payload.REST;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(settings));
+    send(3);
+  });
+
   Pebble.addEventListener('showConfiguration', function() {
     var settings = load();
     var values = {

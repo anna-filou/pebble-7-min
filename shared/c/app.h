@@ -2,7 +2,14 @@
 // keep the clock on the screen right.
 #pragma once
 
+#include "app_config.h"
+
 // Call before opening the first window. "changed" is called when new settings or workouts
 // arrive from the phone; it may be NULL.
 void app_start(void (*changed)(void));
 void app_stop(void);
+
+#if ALL_WORKOUTS
+// Tells the phone the durations that were set on the watch.
+void app_send_durations(void);
+#endif

@@ -23,6 +23,10 @@ typedef struct {
 typedef struct {
   char name[NAME_BYTES];
   char summary[NAME_BYTES];    // "12 exercises", "5 exercises, 4 min"
+  // Only of the owner's own workouts, or else 0:
+  int count;                   // how many exercises
+  int seconds;                 // of all exercises together, without the rests
+  int each;                    // of every exercise; 0 if they aren't all equally long
 } WorkoutInfo;
 
 // Reads what is stored on the watch. Call once, at the start.
@@ -45,7 +49,19 @@ void workouts_write_name(const Exercise *exercise, char *name);
 void workouts_set_random(WorkoutType type, int minutes);
 // The minutes it was set to last, also before the app was closed.
 int workouts_random_minutes(void);
+
+int workouts_exercise_seconds(void);
+// New ones from the watch, not from the phone. app_send_durations (app.h) tells the phone.
+void workouts_set_durations(int exercise_seconds, int rest_seconds);
+// Whether the phone doesn't have them yet. Until then, its old ones are ignored.
+bool workouts_durations_unsent(void);
 #endif
+
+// Makes the exercises of the owner's own workouts "to" / "from" times as long, until the next
+// call. It isn't stored.
+void workouts_stretch(int to, int from);
+// The minutes of one of the owner's workouts with its rests, if it is stretched like that.
+int workouts_minutes(const WorkoutInfo *info, int to, int from);
 
 int workouts_rest_seconds(void);
 // Whether the time and the time left are above a workout, while it is paused or running.

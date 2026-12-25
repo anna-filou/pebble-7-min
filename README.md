@@ -32,6 +32,7 @@ there is a change in both.
 | --- | --- |
 | **`apps/<app>/`** | **What is different in each app** |
 | `src/c/main.c` | 7 Min Workout: opens the workout. Work It: the lists of workouts and minutes |
+| `src/c/start_screen.c`, `src/c/list.c` | Only Work It: the screen before a workout, with the durations; and what all its lists have in common |
 | `src/c/app_config.h` | Whether the app has every workout and exercise |
 | `src/pkjs/index.js` | The app's name for the settings page, and whether it has custom workouts |
 | `package.json`, `package-lock.json` | Name, version, and the list of figures and images |

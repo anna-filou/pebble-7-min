@@ -6,8 +6,9 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 
 ## How it works
 
-- Pick a workout with UP and DOWN, and open it with SELECT. It waits at the first exercise,
-  with the figure moving. SELECT starts it.
+- Pick a workout with UP and DOWN, and open it with SELECT. The next screen shows how long the
+  exercises and the rests are. "Start" is selected already; the rows under it change the durations.
+- The workout waits at the first exercise, with the figure moving. SELECT starts it.
 - Black on white is work, white on black is rest. During a rest, the screen shows what comes
   next. The frame starts full and empties counterclockwise from the top.
 - The top has the clock, and the time left in the whole workout. On round watches, the time
@@ -32,6 +33,14 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 - **7-Minute Advanced:** 9 steps of 30 or 60 seconds with two dumbbells, after the New York
   Times' advanced 7-minute workout.
 - **Your own:** up to 10, written on the phone.
+
+## Durations
+
+They can be changed on the watch, before a workout, or on the phone. Both show the same ones.
+
+Your own workouts have their own exercise durations. If you change those on the watch, it is for
+that one time; the workout stays as you wrote it. If the exercises aren't all equally long, all of
+them get longer or shorter together, from x0.5 to x2.
 
 ## Settings (on the phone)
 

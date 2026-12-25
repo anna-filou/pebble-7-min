@@ -173,6 +173,12 @@ its artwork.
   last choice is selected again), and the workout waits paused at its first exercise. How the
   exercises are chosen is in `design/exercises.md`. Exercises marked "jumps" in
   `tools/exercise_list.py` get a setting to leave them out later (the owner's idea).
+- The screen before every workout (Work It, mockup 44): "Start" (selected), the exercise duration and
+  the rest. The owner wants to see the durations right then, not in a row of the first list, which
+  nobody notices any more after a while. For random and built-in workouts, a change is the same setting
+  as on the phone. For custom ones it counts for that one time only: another duration, or x0.5 to x2 if
+  the exercises differ. Call that "Exercise durations", not "times" ("x2" would sound like
+  repeating the workout). The font has no "×".
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -218,6 +224,8 @@ The files named here are in `shared/c` and `shared/js`.
    message when saved and whenever the watch app opens. The custom workouts are
    one byte array; its layout is in `workouts.c`, and `custom.js` writes it.
    Limits (10 workouts, 30 exercises, 3000 bytes) are in both.
+   Durations that are changed on the watch go to the phone, which stores them and sends everything
+   again. Until the watch gets its own durations back (`s_unsent`), it ignores the phone's.
 7. **Settings page**: `config.js` makes the page for each app; only Work It's has custom
    workouts. Clay can't add sections while the page is open, so the
    page always has 10 workout sections and `page-script.js` hides the unused ones.

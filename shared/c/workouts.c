@@ -106,6 +106,7 @@ static const BuiltIn s_built_in[] = {
 #define KEY_COLOR 9
 #define KEY_DURATION 10
 #define KEY_RANDOM_MINUTES 11
+#define KEY_UNSENT 12
 #define KEY_CUSTOM 100         // and the next ones: PERSIST_DATA_MAX_LENGTH bytes in each
 
 #define DEFAULT_REST 5
@@ -227,7 +228,39 @@ static int prv_choose_exercises(Exercise *exercises) {
   }
   return count;
 }
+
+static bool s_unsent;          // the durations were set here, and the phone has others
+
+int workouts_exercise_seconds(void) {
+  return s_exercise_seconds;
+}
+
+void workouts_set_durations(int exercise_seconds, int rest_seconds) {
+  s_exercise_seconds = exercise_seconds;
+  s_rest = rest_seconds;
+  s_unsent = true;
+  persist_write_int(KEY_DURATION, s_exercise_seconds);
+  persist_write_int(KEY_REST, s_rest);
+  persist_write_bool(KEY_UNSENT, true);
+}
+
+bool workouts_durations_unsent(void) {
+  return s_unsent;
+}
 #endif
+
+static int s_stretch_to = 1;
+static int s_stretch_from = 1;
+
+void workouts_stretch(int to, int from) {
+  s_stretch_to = to;
+  s_stretch_from = from;
+}
+
+int workouts_minutes(const WorkoutInfo *info, int to, int from) {
+  const int seconds = info->seconds * to / from + s_rest * (info->count - 1);
+  return seconds < 60 ? 1 : (seconds + 30) / 60;
+}
 
 void workouts_write_name(const Exercise *exercise, char *name) {
   snprintf(name, NAME_BYTES, "%s%s", exercise->name,
@@ -257,11 +290,13 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
   count = count > MAX_CUSTOM_EXERCISES ? MAX_CUSTOM_EXERCISES : count;
   for (int i = 0; i < count; i++) {
     prv_read_exercise(&reader, &exercises[i], s_own_names[i]);
+    exercises[i].seconds = exercises[i].seconds * s_stretch_to / s_stretch_from;
   }
   return count;
 }
 
 void workouts_get_info(int workout, WorkoutInfo *info) {
+  info->count = info->seconds = info->each = 0;
 #if ALL_WORKOUTS
   if (workout == WORKOUT_RANDOM) {
     snprintf(info->name, NAME_BYTES, "%s, %d min", random_workout_name(s_random_type),
@@ -279,14 +314,18 @@ void workouts_get_info(int workout, WorkoutInfo *info) {
     Exercise exercise;
     char name[NAME_BYTES];
     prv_read_name(&reader, info->name);
-    const int count = prv_read_byte(&reader);
-    int seconds = s_rest * (count - 1);
-    for (int i = 0; i < count; i++) {
+    info->count = prv_read_byte(&reader);
+    for (int i = 0; i < info->count; i++) {
       prv_read_exercise(&reader, &exercise, name);
-      seconds += exercise.seconds;
+      info->seconds += exercise.seconds;
+      if (i == 0) {
+        info->each = exercise.seconds;
+      } else if (info->each != exercise.seconds) {
+        info->each = 0;
+      }
     }
-    snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", count, count == 1 ? "" : "s",
-             seconds < 60 ? 1 : (seconds + 30) / 60);
+    snprintf(info->summary, NAME_BYTES, "%d exercise%s, %d min", info->count,
+             info->count == 1 ? "" : "s", workouts_minutes(info, 1, 1));
   }
 }
 
@@ -365,6 +404,9 @@ void workouts_init(void) {
   if (persist_exists(KEY_MOVE_PAUSED)) {
     s_move_paused = persist_read_int(KEY_MOVE_PAUSED);
   }
+#if ALL_WORKOUTS
+  s_unsent = persist_read_bool(KEY_UNSENT);
+#endif
   s_bar = persist_read_int(KEY_BAR);          // 0 if it was never set
   s_seconds = persist_read_int(KEY_SECONDS);
   s_progress = persist_read_int(KEY_PROGRESS);
@@ -403,9 +445,26 @@ static bool prv_receive_number(DictionaryIterator *message, uint32_t message_key
   return true;
 }
 
-bool workouts_receive(DictionaryIterator *message) {
+static bool prv_receive_durations(DictionaryIterator *message) {
+#if ALL_WORKOUTS
+  if (s_unsent) {
+    const Tuple *duration = dict_find(message, MESSAGE_KEY_DURATION);
+    const Tuple *rest = dict_find(message, MESSAGE_KEY_REST);
+    if (duration && duration->value->int32 == s_exercise_seconds &&
+        rest && rest->value->int32 == s_rest) {
+      s_unsent = false;  // the phone has them now
+      persist_write_bool(KEY_UNSENT, false);
+    }
+    return false;
+  }
+#endif
   bool changed = prv_receive_number(message, MESSAGE_KEY_REST, &s_rest, KEY_REST);
   changed |= prv_receive_number(message, MESSAGE_KEY_DURATION, &s_exercise_seconds, KEY_DURATION);
+  return changed;
+}
+
+bool workouts_receive(DictionaryIterator *message) {
+  bool changed = prv_receive_durations(message);
   changed |= prv_receive_number(message, MESSAGE_KEY_CLOCK, &s_clock, KEY_CLOCK);
   changed |= prv_receive_number(message, MESSAGE_KEY_MOVE_PAUSED, &s_move_paused, KEY_MOVE_PAUSED);
   changed |= prv_receive_number(message, MESSAGE_KEY_BAR, &s_bar, KEY_BAR);
