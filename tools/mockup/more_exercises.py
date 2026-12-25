@@ -56,6 +56,10 @@ c0=dict(FR,E=(23,17.8),A=(9,17.8),e=(77,17.8),a=(91,17.8),t=.21,hold=.05,order='
 c1=dict(FR,E=(24.5,8),A=(17,-6),e=(75.5,8),a=(83,-6),t=.21)
 c2=dict(FR,**OVERHEAD,t=.21,hold=.08)
 M['Overhead arm claps']=Traced([c0,c1,c2,c1])
+to=photo(.17,400,412)                  # at an angle: from the side it looks like a push-up; here the arms make a diamond
+d0=dict(Q=(215,186),N=(322,196),H=(478,232),S=(366,205),s=(290,190),P=(488,244),p=(468,222),E=(396,302),A=(334,392),e=(244,294),a=(280,384),K=(556,266),F=(622,290),k=(530,246),f=(590,272),t=.7,hold=.1,order='a !B l L !Q !A')
+d1=dict(d0,Q=(205,338),N=(306,302),H=(470,278),S=(346,312),s=(286,304),P=(482,290),p=(460,268),E=(446,340),e=(212,318),K=(554,290),k=(530,270),t=.6,hold=.05)
+M['Diamond push-ups']=Traced([d0,d1],to)
 
 # --- Lower body
 CLASP=('v',-5,13,7.2,9)                                     # hands together in front of the chest

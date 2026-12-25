@@ -184,6 +184,9 @@ its artwork.
   its own under "Rest", not both in one row, although it is below the edge at first (the owner's choice).
   The screen says "LONG REST" instead of "NEXT". Not in the 7-minute workouts, never between the two
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
+- Equipment (Work It, mockups 47 and 48; not built yet): switches for dumbbells, a kettlebell and an exercise
+  band (a loop), on the watch and on the phone, that add exercises to the random workouts. Dumbbells come first.
+  Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -201,7 +204,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 77 take 90 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 78 take 91 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.
@@ -314,6 +317,8 @@ tools/mockup/        - Scripts that draw the mockups: python3 tools/mockup/make.
                        chose A of mockup 43, a screen before the workout
                        45 (a test build): long rests in Work It, as in Sworkit (30 s after every 5 exercises);
                        the owner chose A, a row of its own
+                       47 (a test build) and 48: equipment in Work It (dumbbells, kettlebell, band), on the watch
+                       and on the phone
 design/exercises.md  - The exercises of Work It's random workouts, as text, and how a workout is put together
 ```
 

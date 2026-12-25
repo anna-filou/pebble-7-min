@@ -22,6 +22,7 @@ those out comes later (the owner's idea).
 | Arm circles | Arms out to the sides, small circles | |
 | Reverse plank | Face up, on hands and heels, body straight | Holds still |
 | Overhead arm claps | Arms out, clap over the head | |
+| Diamond push-ups | Hands together under the chest | |
 
 ## Lower body
 
@@ -114,7 +115,7 @@ or small variations.
 
 | Why | Exercises |
 | --- | --- |
-| Almost the same as one in the list | Wide push-ups, diamond push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
+| Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
@@ -131,5 +132,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 77 figures take 90 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 78 figures take 91 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.9.0",
+  "version": "0.9.1",
   "keywords": [
     "pebble-app"
   ],
@@ -458,6 +458,11 @@
           "type": "raw",
           "name": "FIGURE_THREAD_THE_NEEDLE",
           "file": "figures/thread_the_needle.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DIAMOND_PUSH_UPS",
+          "file": "figures/diamond_push_ups.bin"
         }
       ]
     }

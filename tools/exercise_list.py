@@ -98,4 +98,6 @@ MORE=[
     ('Neck stretch','STRETCHING','sides'),
     ('Chest stretch','STRETCHING',''),
     ('Thread the needle','STRETCHING','sides'),
+
+    ('Diamond push-ups','UPPER_BODY',''),
 ]

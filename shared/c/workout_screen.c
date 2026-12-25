@@ -108,7 +108,7 @@ static GBitmap *s_dots;        // a tile for the part of the progress bar that i
 
 static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
-static char s_name[NAME_BYTES];         // of the exercise that is shown
+static char s_name[NAME_BYTES + 12];    // of the exercise that is shown
 static int s_count;
 
 static int s_index;            // the exercise now, or the next one during a rest
@@ -327,6 +327,15 @@ static int prv_measure_text(const char *text, const char *font, int top) {
   return height;
 }
 
+// Without this, "push-ups" could be split into "push" and "-ups" on two lines: an invisible
+// "word joiner" before each hyphen.
+static void prv_keep_hyphens(char *name, size_t size) {
+  for (char *at = strchr(name, '-'); at && strlen(name) + 4 <= size; at = strchr(at + 4, '-')) {
+    memmove(at + 3, at, strlen(at) + 1);
+    memcpy(at, "\u2060", 3);
+  }
+}
+
 // Loads the figure in the largest size that fits under the name.
 static Figure *prv_load_figure(const Exercise *exercise) {
   return figure_create(exercise->figure, exercise->side == SIDE_RIGHT, s_resting,
@@ -345,6 +354,7 @@ static void prv_layout(void) {
   s_name_top = prv_text_top() + (s_resting ? NEXT_HEIGHT : 0);
   s_name_font = NAME_FONT;
   workouts_write_name(exercise, s_name);
+  prv_keep_hyphens(s_name, sizeof(s_name));
   s_name_height = prv_measure_text(s_name, s_name_font, s_name_top);
   if (s_name_height > NAME_ONE_LINE && exercise->figure) {
     const int small_height = prv_measure_text(s_name, SMALL_NAME_FONT, s_name_top);

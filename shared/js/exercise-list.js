@@ -77,5 +77,6 @@ module.exports = [
   { name: 'Warrior II', sides: true },
   { name: 'Neck stretch', sides: true },
   { name: 'Chest stretch', sides: false },
-  { name: 'Thread the needle', sides: true }
+  { name: 'Thread the needle', sides: true },
+  { name: 'Diamond push-ups', sides: false }
 ];
