@@ -2,6 +2,8 @@
 # shortly after the last movement
 import sys,pickle,io
 from PIL import Image
+# The owner wants red and purple a bit more pastel
+SOFTER={(255,0,0):(255,85,85),(170,0,170):(187,85,221),(255,85,255):(221,153,238)}
 seg,got=pickle.load(open(sys.argv[1],'rb'));start=float(sys.argv[3]) if len(sys.argv)>3 else 0
 def play(t):
     p=0
@@ -52,7 +54,7 @@ for i,(t,b,n) in enumerate(got):
     if P and p-P[-1][0]<.03:P[-1]=(P[-1][0],im,k)
     else:P.append((p,im,k))
 total=P[-1][0]+.25;t=[round(x[0]*100) for x in P]+[round(total*100)];t[0]=0
-cols=sorted({c for _,im,_ in P for _,c in im.getcolors()});pal=[v for c in cols for v in c];ix={c:i for i,c in enumerate(cols)}
+cols=sorted({c for _,im,_ in P for _,c in im.getcolors()});pal=[v for c in cols for v in SOFTER.get(c,c)];ix={c:i for i,c in enumerate(cols)}
 F=[]
 for _,im,_ in P:
     q=Image.new('P',im.size);q.putpalette(pal+[0]*(768-len(pal)));q.putdata([ix[c] for c in im.get_flattened_data()]);F.append(q)

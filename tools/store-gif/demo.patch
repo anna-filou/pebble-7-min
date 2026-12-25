@@ -51,26 +51,28 @@
 +}
 --- shared/c/workout_screen.c
 +++ shared/c/workout_screen.c
-@@ -127,6 +127,18 @@
+@@ -127,6 +127,20 @@
  static uint32_t s_extra_start; // s_extra when this pause started
  
  static Figure *s_figure;
-+static uint32_t s_real;
++static uint32_t s_real;   // how long this part takes in the GIF
++static uint32_t s_moved;  // how far the figure had moved when it started
 +
 +// The three exercises of the GIF, each with other settings.
-+typedef struct { int index; uint32_t color; bool bar, clock; } Look;
++// With the bar, there is also the clock and how much of the workout is done.
++typedef struct { int index; uint32_t color; bool bar; } Look;
 +static const Look s_looks[] = {
 +#if ALL_WORKOUTS
-+  { 0, 0x00AAFF, 0, 0 }, { 1, 0xFF0000, 0, 1 }, { 2, 0xAA00AA, 1, 0 },
++  { 0, 0x00AAFF, false }, { 1, 0xFF0000, false }, { 2, 0xAA00AA, true },
 +#else
-+  { 0, 0xFF0000, 0, 0 }, { 2, 0x00AAFF, 1, 0 }, { 5, 0xAA00AA, 0, 1 },
++  { 0, 0xFF0000, false }, { 2, 0x00AAFF, true }, { 5, 0xAA00AA, false },
 +#endif
 +};
 +static const Look *prv_look(void);
  static GDrawCommandFrame *s_frame;  // the figure's frame on the screen
  static int s_name_top;         // set by prv_layout
  static int s_name_height;
-@@ -382,7 +394,7 @@
+@@ -382,7 +396,7 @@
  
  // The colour of the frame or bar: white during a rest, or as set on the phone.
  static GColor prv_color(void) {
@@ -79,7 +81,7 @@
  }
  
  // The same for the whole workout, less strong: one shade lighter, or darker than white.
-@@ -573,6 +585,7 @@
+@@ -573,6 +587,7 @@
  // ---------------------------------------------------------------------------
  
  static void prv_begin(int index, bool resting);
@@ -87,7 +89,7 @@
  static void prv_step(bool ahead);
  
  static void prv_show_frame(void) {
-@@ -589,6 +602,7 @@
+@@ -589,6 +604,7 @@
  
  // Apps can't set how strong a buzz is, but a short one feels milder.
  static void prv_buzz_mildly(void) {
@@ -95,19 +97,19 @@
    static const uint32_t pattern[] = { 100 };
    vibes_enqueue_custom_pattern((VibePattern) { .durations = pattern, .num_segments = 1 });
  }
-@@ -600,7 +614,10 @@
+@@ -600,7 +616,10 @@
    if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
      prv_buzz_mildly();
    }
 -  if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
-+  s_extra = (uint32_t)((uint64_t)s_real * progress / ANIMATION_NORMALIZED_MAX) - s_elapsed;
++  s_extra = s_moved + (uint32_t)((uint64_t)s_real * progress / ANIMATION_NORMALIZED_MAX) - s_elapsed;
 +  static uint32_t last; const uint32_t now = (s_extra + s_elapsed) / REDRAW_MS;
 +  if (now != last) {
 +    last = now;
      prv_show_frame();
    }
  }
-@@ -616,11 +633,11 @@
+@@ -616,11 +635,11 @@
    prv_step(true);
    // As a flick of the wrist would: only for a moment, and only if the watch's own backlight
    // settings allow it (with the ambient light sensor on, only in the dark).
@@ -122,7 +124,7 @@
    }
  }
  
-@@ -641,17 +658,21 @@
+@@ -641,17 +660,22 @@
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_figure_implementation);
    animation_set_curve(s_animation, AnimationCurveLinear);
@@ -134,9 +136,10 @@
  
  static void prv_run_time(void) {
    s_start = s_elapsed;
++  s_moved = s_elapsed + s_extra;
 +  const uint32_t loop = s_figure ? figure_duration(s_figure) : 1500;
 +  const uint32_t least = 2800;
-+  s_real = s_resting ? 750 : loop < 200 ? 1000 : loop * ((least + loop - 1) / loop);
++  s_real = s_resting ? 900 : loop < 200 ? 1000 : loop * ((least + loop - 1) / loop);
 +  
    s_animation = animation_create();
    animation_set_implementation(s_animation, &s_implementation);
@@ -146,15 +149,23 @@
    animation_set_handlers(s_animation, (AnimationHandlers) { .stopped = prv_stopped }, NULL);
    animation_schedule(s_animation);
  }
-@@ -691,6 +712,7 @@
+@@ -690,11 +714,14 @@
+ // Starts the rest before an exercise, or its work. While paused, it only shows it.
  static void prv_begin(int index, bool resting) {
    prv_stop();
++  // From "NEXT" to the exercise, the figure moves on.
++  const uint32_t moved = s_resting ? s_elapsed + s_extra : 0;
    s_index = index;
 +  prv_read_settings();
    s_resting = resting && workouts_rest_seconds() > 0;
    s_duration = 1000 * (s_resting ? workouts_rest_seconds() : s_exercises[index].seconds);
    s_elapsed = 0;
-@@ -703,9 +725,10 @@
+-  s_extra = 0;
++  s_extra = moved;
+   prv_show();
+ }
+ 
+@@ -703,9 +730,10 @@
  static void prv_step(bool ahead) {
    if (ahead && s_resting) {
      prv_begin(s_index, false);
@@ -167,7 +178,7 @@
      done_screen_open(s_workout);
      window_stack_remove(s_window, false);
    } else if (s_index == 0) {
-@@ -732,11 +755,17 @@
+@@ -732,11 +760,17 @@
    }
  }
  
@@ -182,9 +193,9 @@
 -  s_bar = workouts_show_bar();
 -  s_progress = workouts_show_progress();
 -  s_seconds = workouts_show_seconds();
-+  s_clock = prv_look()->clock;
++  s_clock = prv_look()->bar;
 +  s_bar = prv_look()->bar;
-+  s_progress = false;
++  s_progress = prv_look()->bar;
 +  s_seconds = false;
  }
  

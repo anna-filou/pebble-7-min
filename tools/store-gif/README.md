@@ -4,9 +4,13 @@
 button presses. Only the countdown is faster. The owner chose what they show, in bright colors:
 
 - 7 Min Workout: jumping jacks with a red ring, push-ups with a blue bar, squats with a purple
-  ring and the clock bar.
+  ring.
 - Work It: choosing the type and the minutes (quick), skaters with a blue ring, push-ups with a
-  red ring and the clock bar, jump squats with a purple bar.
+  red ring, jump squats with a purple bar.
+- The clock bar and the progress bar of the whole workout are there only with the bar, not with
+  a ring.
+- Red and purple are a bit more pastel than Pebble's own (`SOFTER` in `make-gif.py`).
+- The figure moves on from "NEXT" into the exercise. (In the apps it starts again there.)
 
 How to make them again:
 
@@ -24,5 +28,5 @@ How to make them again:
 The steps used:
 
 - 7 Min Workout: `select:14:2`, from .12 seconds
-- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:14.5:2`, from .2 seconds (20 min
+- Work It: `wait:.7:1 select:.8:1 select:.4:1 wait:.4:2 select:15:2`, from .2 seconds (20 min
   was selected last)
