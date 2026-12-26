@@ -126,7 +126,8 @@ its artwork.
 - Wood chops follow the Sworkit video: the feet stay, the body tips over the front leg, then turns and reaches up. The body
   keeps the same width (as from the side), although the person turns: wider shoulders on the way looked like a changing
   perspective, and a front view like an odd squat. The leg nearest to us changes as the person turns (left, then right),
-  while the hips are side by side; with the same leg in front all the time, the legs seemed to swap. The goblet squat's one dumbbell is between the arms: the near arm is drawn
+  while the hips are side by side; with the same leg in front all the time, the legs seemed to swap. Both arms show, in a V that meets at the dumbbell;
+  on top of each other they looked like one arm. The goblet squat's one dumbbell is between the arms: the near arm is drawn
   over its bar, both plates stay clear. In the deadlift the hips go far back, and the dumbbell goes straight up and down, close to the legs.
 - Squats (all kinds: `squat` in `exercises.py`): the hips go back first, the knees go forward only a little and last, and the
   shoulders stay above the feet. Check the knee's path, not only the end poses: between two poses with the hip in a straight line,

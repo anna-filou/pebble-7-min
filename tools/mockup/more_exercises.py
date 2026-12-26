@@ -291,16 +291,18 @@ def lift(u,**o):
     h=(54+20*u,HY+8.5*u**1.5);a=270-72*u;x,y=add(h,a,TORSO);q=(49,y+math.sqrt(29.3**2-(49-x)**2))
     return K(h,a,q,q,(54,FL),(54,FL),head=a+5*u,**o)
 M['Deadlifts']=Move([lift(0,t=.3,hold=.12),lift(.3,t=.22),lift(.7,t=.3),lift(1,t=.3,hold=.15),lift(.7,t=.22),lift(.3,t=.3)],'pppp',hands='d')
-def chop(hip,torso,head,arm,l=1,bent=True,w=0,**o):
+def chop(hip,torso,head,arm,apart,l=1,bent=True,w=0,**o):
     """One pose from the video: the feet stay, the body tips over the right leg and comes up to the left, always with the same
     width. arm: direction from the shoulder. l: how long the arm looks. bent: the knees bend, to the right.
+    apart: from the left shoulder to the right one; the hands meet at the dumbbell.
     w: how far the hips are from the middle, while the person faces us. Then the legs change places: the left one is closer
     to us when the person faces right, and the right one when they face left."""
     N=add(hip,torso,TORSO);f,F=(63,FL),(37,FL);p,P=(hip[0]+w,hip[1]),(hip[0]-w,hip[1])
     knee=lambda h,q:reach(h,q,THIGH,SHIN,-1)[0] if bent else ((h[0]+q[0])/2,(h[1]+q[1])/2)
-    return dict(Q=add(N,head,NECK),N=N,H=hip,E=add(N,arm,ARM*l),A=add(N,arm,(ARM+FORE)*l),P=P,p=p,K=knee(P,F),F=F,k=knee(p,f),f=f,**o)
-c=[chop((47,61.5),332,326,82,t=.2,hold=.2,order='l !L B !Q !A'),chop((47.5,58),322,318,74,t=.16),chop((48.5,54),296,298,80,.9,w=4,t=.14),
-   chop((50,52.4),277,280,130,.7,False,4,t=.14,order='L !l B !Q !A'),chop((48,53),271,272,178,.95,False,2,t=.2),chop((45.5,54),277,277,228,1,False,t=.24,hold=.3)]
+    side=lambda l_,q:(add(N,arm,l_*l)[0]+q*apart[0]/2,add(N,arm,l_*l)[1]+q*apart[1]/2)
+    return dict(Q=add(N,head,NECK),N=N,H=hip,S=side(0,-1),s=side(0,1),E=side(ARM,-.6),A=side(ARM+FORE,-.25),e=side(ARM,.6),a=side(ARM+FORE,.25),P=P,p=p,K=knee(P,F),F=F,k=knee(p,f),f=f,**o)
+c=[chop((47,61.5),332,326,82,(11,-3),t=.2,hold=.2,order='l !L B !Q W'),chop((47.5,58),322,318,74,(11,-4),t=.16),chop((48.5,54),296,298,80,(12,0),.9,w=4,t=.14),
+   chop((50,52.4),277,280,130,(11,-5),.7,False,4,t=.14,order='L !l B !Q w'),chop((48,53),271,272,178,(5,-9),.95,False,2,t=.2),chop((45.5,54),277,277,228,(7,-7),1,False,t=.24,hold=.3)]
 back=[{q:v for q,v in k.items() if q not in('hold','order')} for k in c[4:0:-1]]
 back[2]['order']=c[0]['order']
 M['Wood chops']=Traced(c+[dict(k,t=t) for k,t in zip(back,(.17,.16,.17,.22))],bells=True)

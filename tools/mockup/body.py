@@ -158,13 +158,16 @@ class Traced(Move):
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
     the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
-    bells: a dumbbell in each hand (with one arm in order, there is one)."""
+    bells: a dumbbell in each hand.
+    W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
+    dumbbell in both hands. What is in front may change while the hips are side by side (8 apart): then no edges show it."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
         for k in keys:
             if 'order' in k:s.orders.append((now,k['order'].split()))
             now+=k['hold']+k['t']
+        s.turns=any(n in 'Ww' for a,r in s.orders for n in r)
         Move.__init__(s,keys)
     def vec(s,k,prev):return [c for n in s.names for c in s.to(*k[n])]
     def shapes(s,t,mirror=False):
@@ -173,8 +176,17 @@ class Traced(Move):
             if e:o.append(('line',pts,w,1,1.4))
             o.append(('line',pts,w,0,0))
         N,H=J['N'],J['H'];g=J.get;S,s_,P,p=g('S',N),g('s',N),g('P',H),g('p',H)
+        turn=round(3*max(0,1-math.dist(P,p)/8))*1.4/3      # for a body that turns (W, w): no edge while the hips are side by side
         for q in [r for a,r in s.orders if a<=t][-1]:
             e,n=q[0]=='!',q[-1]
+            if n in 'Ww':
+                arms=[[J['S'],J['E'],J['A']],[J['s'],J['e'],J['a']]]
+                if n=='W':arms.reverse()
+                o+=[('line',a,WA,1,1.4) for a in arms]+[('line',arms[0],WA,0,0)]
+                if turn:o.append(('line',arms[1],WA,1,turn))
+                o.append(('line',arms[1],WA,0,0))
+                if s.bells:o+=disc(((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2))
+                continue
             if n=='Q':
                 if e:o.append(('dot',[J['Q']],2*HEAD,1,1.6))
                 o.append(('dot',[J['Q']],2*HEAD,0,0))
@@ -183,8 +195,8 @@ class Traced(Move):
                     o.append(('taper',[H,N],s.body,1,1.4))
                     if 'S' in J:o.append(('line',[S,s_],WA,1,1.4))
                 o.append(('taper',[H,N],s.body,0,0))
-                if 'P' in J and 'S' in J:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
-                if 'S' in J:o+=[('poly',[S,s_,*(c if 'P' in J else (p,P))],0,0,0),('line',[S,s_],WA,0,0)]
+                if 'P' in J and not s.turns:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
+                if 'S' in J and not s.turns:o+=[('poly',[S,s_,*(c if 'P' in J else (p,P))],0,0,0),('line',[S,s_],WA,0,0)]
                 if 'P' in J:o.append(('line',[P,p],WL,0,0))
             elif n=='S':
                 c=[(x+.35*(H[0]-x),y+.35*(H[1]-y)) for x,y in (s_,S)]
@@ -200,7 +212,7 @@ class Traced(Move):
                     if u*(kx-fx)+v*(ky-fy)>0:u,v=-u,-v
                     g_=(WL-s.foot)/2;leg.insert(0,('line',[(fx+u*g_,fy+v*g_),(tx,ty)],s.foot))
                 w=1.4
-                if 'P' in J and 'S' not in J:w=round(3*max(0,1-math.dist(P,p)/8))*1.4/3   # a body that turns: no edge while the hips are side by side
+                if s.turns:w=turn
                 if n in 'Tt':          # the thigh in front of a calf that is bent backwards: its edge grows with the bend
                     (x,y),(X,Y),(u,v)=(P if near else p,J[a[0]],J[a[1]]);w=round(3*max(0,min(1,(abs((ang((X,Y),(u,v))-ang((x,y),(X,Y))+180)%360-180)-15)/50)))*1.4/3
                 if e and w:o+=[(*q,1,w) for q in leg]
