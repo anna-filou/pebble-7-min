@@ -270,7 +270,9 @@ f2=fl_(31.5,Q=(50,21.5),E=(23,30.5),A=(9,31),e=(77,30.5),a=(91,31),t=.4,hold=.2)
 M['Bent-over flys']=Traced([f0,f1,f2,f1],bells=True)
 kb=lambda q,**o:K((62,55),212,q,q,(56,FL),(56,FL),head=207,**o)
 M['Triceps kickbacks']=Move([kb(('a',6,112),t=.5,hold=.1),kb(('a',6,2),t=.5,hold=.25)],'aapp',knee=1,hands='d')
-M['Triceps extensions']=Move([stand(('a',300,48),head=252,t=.65,hold=.12),stand(('a',294,290),head=252,t=.6,hold=.2)],'aapp',hands='d')
+def toes(J,t):                                              # they show which side is the front
+    x,y=J['nl'][2];return [('line',[(x,y+1.4),(x-9,y+1.4)],8.6,0,0)],()
+M['Triceps extensions']=Move([stand(('a',300,48),head=252,t=.65,hold=.12),stand(('a',294,290),head=252,t=.6,hold=.2)],'aapp',hands='d',extra=toes)
 fp=lambda q,**o:K((56,85.5),180,q,q,(82,FL),(82,FL),head=182,**o)
 M['Floor press']=Move([fp(('v',4,3,2,-11),t=.6,hold=.12),fp(('v',0,-15,0,-29),t=.6,hold=.2)],'vvpp',knee=-1,hands='d')
 def upright(J,t):                                           # a dumbbell held by one end, in front of the chest
@@ -280,17 +282,20 @@ def upright(J,t):                                           # a dumbbell held by
     return (),o
 GOB=('a',66,214)
 M['Goblet squats']=Move([stand(GOB,t=.8,hold=.12),K((66,70),233,('a',70,200),('a',70,200),(50,FL),(50,FL),.75,.12,head=240)],'aapp',extra=upright)
-M['Deadlifts']=Move([stand(HANG,t=.8,hold=.12),K((61,53),197,R(90),R(90),(52,FL),(52,FL),.8,.15,head=203)],'aapp',hands='d')
-to=photo(.4,312,310)
-def chop(Q,N,H,a,l=29,w=1,**k):
-    """Both hands on one dumbbell, in the direction a from the neck. w: half the width of the shoulders in the picture."""
-    A=add(N,a,l/.4);S,s_=(N[0]-w,N[1]),(N[0]+w,N[1]);e=lambda q:((q[0]+A[0])/2,(q[1]+A[1])/2+3)
-    return dict(Q=Q,N=N,H=H,S=S,s=s_,P=(H[0]-w*.6,H[1]),p=(H[0]+w*.6,H[1]),E=e(S),e=e(s_),A=A,a=A,**k)
-c0=chop((388,180),(352,204),(298,232),72,K=(322,284),F=(266,306),k=(354,250),f=(350,308),t=.3,hold=.2,order='l !L B !Q !a !A')
-c1=chop((339,122),(327,158),(316,212),88,24,24,K=(284,262),F=(268,308),k=(349,262),f=(354,308),t=.25)
-c2=chop((316,96),(312,138),(312,202),168,25,20,K=(283,260),F=(270,308),k=(347,262),f=(360,308),t=.22)
-c3=chop((304,86),(298,130),(303,203),232,K=(282,258),F=(270,308),k=(336,258),f=(366,304),t=.3,hold=.3)
-M['Wood chops']=Traced([c0,c1,c2,c3,c2,c1],to,bells=True)
+def lift(u,**o):
+    """0 standing, 1 down. The hips go back, so the dumbbells go straight up and down, close to the legs."""
+    h=(54+20*u,HY+8.5*u**1.5);a=270-72*u;x,y=add(h,a,TORSO);q=(49,y+math.sqrt(29.3**2-(49-x)**2))
+    return K(h,a,q,q,(54,FL),(54,FL),head=a+5*u,**o)
+M['Deadlifts']=Move([lift(0,t=.3,hold=.12),lift(.3,t=.22),lift(.7,t=.3),lift(1,t=.3,hold=.15),lift(.7,t=.22),lift(.3,t=.3)],'pppp',hands='d')
+def chop(hip,torso,head,hand,**o):
+    """From the front all the time: both hands on one dumbbell, straight arms (shorter where they point at the viewer)."""
+    v=[('v',(hand[0]-x)/2,(hand[1]-y)/2,hand[0]-x,hand[1]-y) for x,y in sides(add(add(hip,torso,TORSO),torso,UP4),torso,12,-1)]
+    return K(hip,torso,*v,(35,FL),(67,FL),head=head,**o)
+def held(J,t):                                              # one dumbbell in both hands
+    return (),disc(tuple((p+q)/2 for p,q in zip(J['na'][2],J['fa'][2])))
+c0=chop((55,55.5),303,300,(80,57),t=.7,hold=.15)
+c1=chop((49,50.8),263,284,(21,-3),t=.7,hold=.25)
+M['Wood chops']=Move([c0,c1],'vvpp',front=True,bent=True,extra=held)
 RW=[b(hb,hba,t=.45,hold=.1),b(hb,hba,na=ROW,t=.45,hold=.25)]
 M['Plank rows']=Move(both(RW),'pppp',elbow=-1,hands='d')
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py

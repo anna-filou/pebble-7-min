@@ -113,8 +113,8 @@ its artwork.
   `exercises.py` and `more_exercises.py` have the key poses, `moves.py` the screens of mockups 24 and 25, and
   `tools/export-figures.py` turns them into the app's files. The owner approved the
   figures. `poses.py` has the old thin figures of mockups 1 to 23.
-- Only calf raises, reverse plank, hamstring stretch, chest stretch, pigeon pose, hollow body and supermans show feet (short ones); other
-  figures have none. In the chest stretch they show which side is the front.
+- Only calf raises, reverse plank, hamstring stretch, chest stretch, pigeon pose, hollow body, supermans and triceps extensions show feet (short ones); other
+  figures have none. In the chest stretch and the triceps extensions they show which side is the front.
 - From the owner's corrections: elbows bend the way a person's do; what is in front must not change
   abruptly (change the `order` of a traced figure only where nothing overlaps); in jumps the hips go up
   and down; in the skater the opposite arm and leg go together (hand to foot), the thigh hides most of the free foot, and
@@ -123,6 +123,8 @@ its artwork.
   hollow body has straight arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
   comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
+- One exercise, one view: the wood chop is from the front all the time (tracing a person who turns looked like a changing
+  perspective). In the deadlift the hips go far back, and the dumbbell goes straight up and down, close to the legs.
 - After a new figure, check the bends: seen from the side, elbows and knees bend in opposite directions. In the
   steam engine the elbow comes down close to the knee. The owner likes the bird dog as it is (head in line with the body).
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two
