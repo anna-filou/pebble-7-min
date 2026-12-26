@@ -123,8 +123,10 @@ its artwork.
   hollow body has straight arms along the body and toes up, so it doesn't look like the superman, which has its toes down; a far arm
   comes from behind the body, never from the near shoulder; a far arm starts
   behind the legs, and both arms are in front when they come to the near side.
-- One exercise, one view: the wood chop is from the front all the time (tracing a person who turns looked like a changing
-  perspective). In the deadlift the hips go far back, and the dumbbell goes straight up and down, close to the legs.
+- Wood chops follow the Sworkit video: the feet stay, the body tips over the front leg, then turns and reaches up. The body
+  keeps the same width (as from the side), although the person turns: wider shoulders on the way looked like a changing
+  perspective, and a front view like an odd squat. The goblet squat's one dumbbell is between the arms: the near arm is drawn
+  over its bar, both plates stay clear. In the deadlift the hips go far back, and the dumbbell goes straight up and down, close to the legs.
 - Squats (all kinds: `squat` in `exercises.py`): the hips go back first, the knees go forward only a little and last, and the
   shoulders stay above the feet. Check the knee's path, not only the end poses: between two poses with the hip in a straight line,
   the knees shot forward and came back.

@@ -43,7 +43,8 @@ class Move:
     a: the bones turn, v: as seen when an arm sweeps towards the viewer.
     From the front: bent: the knees go out to the sides, instead of pointing at the viewer;
     behind: the arms are behind the head. over: a raised leg (from the side, the near leg) is
-    in front of the body. extra(joints, seconds): more to draw, (shapes under, shapes on top)."""
+    in front of the body. extra(joints, seconds): more to draw, (shapes under, shapes on top), and maybe
+    a third: shapes between the arms, from the side."""
     def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False,bent=False,behind=False,over=False,extra=None):
         s.modes,s.front,s.hands,s.props,s.plain=modes,front,hands,props,plain
         s.bent,s.behind,s.over,s.extra=bent,behind,over,extra
@@ -109,7 +110,7 @@ class Move:
                 L(((p[0]-8,p[1]),(p[0]+8,p[1])),4.5)
                 for d in(-9,9):o.append(('box',[(p[0]+d-2.2,p[1]-6),(p[0]+d+2.2,p[1]+6)],0,0,0))
         o+=[(k,list(p),w,c,0) for k,p,w,c in s.props]
-        under,top=s.extra(J,t%s.period) if s.extra else ((),())
+        under,top,*between=s.extra(J,t%s.period) if s.extra else ((),())
         o+=under
         H,S=J['hip'],J['sh']
         if s.front:
@@ -144,6 +145,7 @@ class Move:
             head=[('dot',[J['head']],2*HEAD,1,1.6),('dot',[J['head']],2*HEAD,0,0)]
             if s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA)
             o+=head
+            for q in between:o+=q
             if not s.plain and not s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
         o+=top
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
@@ -156,7 +158,7 @@ class Traced(Move):
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
     the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
-    bells: a dumbbell in each hand."""
+    bells: a dumbbell in each hand (with one arm in order, there is one)."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
