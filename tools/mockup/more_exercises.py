@@ -85,7 +85,9 @@ def behind_head(a,look):                                    # both hands at the 
 gm=lambda h,a,**o:K(h,a,behind_head(a,a),behind_head(a,a),(48,FL),(48,FL),**o)
 M['Good mornings']=Move([gm((48,HY),UP,t=.8,hold=.1),gm((41,51),345,t=.8,hold=.2)],'aapp',knee=-1)
 M['Fire hydrants']=Move([quad(nl=('v',0,20,20,20.5),t=.5,hold=.1),quad(nl=('v',-3,3,16,1),t=.5,hold=.35)],'ppva',over=True)
-M['Single leg squats']=Move([K((50,HY),UP,R(100),R(100),(50,FL),('a',112,104),.8,.1),K((63,66),238,R(182),R(182),(50,FL),('a',178,176),.8,.15,head=244)],'aapa',knee=1)
+def single(u,**o):
+    h,a,q=squat(u,True);arm=R(100+82*u);return K(h,a,arm,arm,(50,FL),('a',112+66*u,104+72*u),head=q,**o)
+M['Single leg squats']=Move(squats(single,.8,.8),'aapa',knee=1)
 
 # --- Core
 def bicycle(m,**o):
@@ -150,7 +152,8 @@ w1=dict(Q=(50,4),N=(50,27),H=(50,48),S=(38,19.6),s=(62,19.6),P=(43.4,50),p=(56.6
 w2=mirrored(w0,50);w3=mirrored(w1,50)
 M['Skaters']=Traced([w0,w1,w2,w3])
 js=lambda h,a,arm,f=FL,**o:K(h,a,arm,arm,(50,f),(50,f),**o)
-M['Jump squats']=Move([js((50,HY),UP,R(95),t=.5),js((34,70),307,R(358),t=.32,hold=.12,head=300),js((49,HY),275,R(95),t=.17),js((50,HY-13),UP,R(118),FL-13,t=.18),js((49.5,HY+1),272,R(100),t=.12)],'aapp',knee=-1)
+def jd(u,arm,**o):h,a,q=squat(u);return js(h,a,arm,head=q,**o)
+M['Jump squats']=Move([js(*squat(0)[:2],R(95),t=.16),jd(.3,R(65),t=.16),jd(.65,R(20),t=.18),jd(1,R(358),t=.13,hold=.12),jd(.6,R(30),t=.19),js((49,HY),275,R(95),t=.17),js((50,HY-13),UP,R(118),FL-13,t=.18),js((49.5,HY+1),272,R(100),t=.12)],'aapp',knee=-1)
 to=photo(.135,480,485,True)
 U=dict(E=(608,280),A=(605,385),e=(565,270),a=(568,335))
 up=at(120,20,**U,Q=(715,122),N=(612,165),H=(408,150),K=(280,222),F=(155,310),k=(280,205),f=(150,265),t=.15,order='a l B !Q !L !A')
@@ -280,8 +283,9 @@ def upright(J,t):                                           # a dumbbell held by
     for g_,c in((1.5,1),(0,0)):
         o+=[('box',[(x-2.6-g_,y-6),(x+2.6+g_,y+6)],0,c,0)]+[('box',[(x-6.5-g_,y+d-3.2-g_),(x+6.5+g_,y+d+3.2+g_)],0,c,0) for d in(-7.5,7.5)]
     return (),o
-GOB=('a',66,214)
-M['Goblet squats']=Move([stand(GOB,t=.8,hold=.12),K((66,70),233,('a',70,200),('a',70,200),(50,FL),(50,FL),.75,.12,head=240)],'aapp',extra=upright)
+def goblet(u,**o):
+    h,a,q=squat(u,True);arm=('a',66+4*u,214-14*u);return K(h,a,arm,arm,(50,FL),(50,FL),head=q,**o)
+M['Goblet squats']=Move(squats(goblet),'aapp',extra=upright)
 def lift(u,**o):
     """0 standing, 1 down. The hips go back, so the dumbbells go straight up and down, close to the legs."""
     h=(54+20*u,HY+8.5*u**1.5);a=270-72*u;x,y=add(h,a,TORSO);q=(49,y+math.sqrt(29.3**2-(49-x)**2))

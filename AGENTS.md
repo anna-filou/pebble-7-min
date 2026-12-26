@@ -125,6 +125,9 @@ its artwork.
   behind the legs, and both arms are in front when they come to the near side.
 - One exercise, one view: the wood chop is from the front all the time (tracing a person who turns looked like a changing
   perspective). In the deadlift the hips go far back, and the dumbbell goes straight up and down, close to the legs.
+- Squats (all kinds: `squat` in `exercises.py`): the hips go back first, the knees go forward only a little and last, and the
+  shoulders stay above the feet. Check the knee's path, not only the end poses: between two poses with the hip in a straight line,
+  the knees shot forward and came back.
 - After a new figure, check the bends: seen from the side, elbows and knees bend in opposite directions. In the
   steam engine the elbow comes down close to the knee. The owner likes the bird dog as it is (head in line with the body).
 - Draw a pose from pictures of a person doing it, not from imagination (the owner's rule, after two

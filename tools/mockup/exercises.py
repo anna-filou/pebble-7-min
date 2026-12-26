@@ -28,7 +28,19 @@ su=[K((44,HY),UP,A0,A0,(44,FL),(44,FL),.35,.08),K((46,HY),272,A2,A1,(56,65),(44,
 back=[dict(q,hold=0) for q in su[3:0:-1]]
 swap=lambda q:dict(q,na=q['fa'],fa=q['na'],nl=q['fl'],fl=q['nl'])
 M['Step-ups']=Move(su+back+[swap(q) for q in su+back],'aapp',knee=-1,props=box)
-M['Squats']=Move([K((50,HY),UP,R(92),R(92),(50,FL),(50,FL),.8,.12),K((34,70),307,R(358),R(358),(50,FL),(50,FL),.75,.12,head=300)],'aapp',knee=-1)
+def squat(u,left=False):
+    """Hip, torso angle and head angle of a squat, from 0 (standing) to 1 (down), with the feet at x = 50. The hips
+    go back first; the knees go forward a little, and last. The shoulders stay above the feet. left: faces left."""
+    if u==0:return (50,HY),UP,UP
+    shin,thigh=15*u**1.6,84*u;x=50+20*sin(shin)-20*sin(thigh);y=FL-20*cos(shin)-20*cos(thigh)
+    a=UP+math.degrees(math.asin((50+3*u-x)/TORSO));h=a-7*u
+    return ((100-x,y),540-a,540-h) if left else ((x,y),a,h)
+def squats(pose,down=.8,up=.75,hold=.12):
+    """The key poses of a squat, down and up again. pose(u, t=, hold=) makes one."""
+    return [pose(0,t=down*.32,hold=hold),pose(.3,t=down*.32),pose(.65,t=down*.36),pose(1,t=up*.36,hold=hold),pose(.65,t=up*.32),pose(.3,t=up*.32)]
+def sq(u,**o):
+    h,a,q=squat(u);arm=R(92-94*min(1,1.15*u));return K(h,a,arm,arm,(50,FL),(50,FL),head=q,**o)
+M['Squats']=Move(squats(sq),'aapp',knee=-1)
 chair=(('line',((61,69),(88,69)),4,0),('line',((64,69),(64,93)),4,0),('line',((88,34),(88,93)),4,0))
 dip=lambda y,**o:K((48,y+29),UP,(62,63.5),(62,63.5),(19,FL),(19,FL),**o)
 M['Triceps dips']=Move([dip(36.5,t=.7,hold=.1),dip(49.5,t=.65,hold=.05)],'pppp',elbow=-1,knee=1,props=chair)
