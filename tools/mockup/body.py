@@ -183,7 +183,7 @@ class Traced(Move):
                     o.append(('taper',[H,N],s.body,1,1.4))
                     if 'S' in J:o.append(('line',[S,s_],WA,1,1.4))
                 o.append(('taper',[H,N],s.body,0,0))
-                if 'P' in J:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
+                if 'P' in J and 'S' in J:d=math.dist(P,p)/5.4;u=((p[0]-P[0])/d,(p[1]-P[1])/d);c=[(p[0]+u[0],p[1]+u[1]),(P[0]-u[0],P[1]-u[1])]
                 if 'S' in J:o+=[('poly',[S,s_,*(c if 'P' in J else (p,P))],0,0,0),('line',[S,s_],WA,0,0)]
                 if 'P' in J:o.append(('line',[P,p],WL,0,0))
             elif n=='S':
@@ -200,6 +200,7 @@ class Traced(Move):
                     if u*(kx-fx)+v*(ky-fy)>0:u,v=-u,-v
                     g_=(WL-s.foot)/2;leg.insert(0,('line',[(fx+u*g_,fy+v*g_),(tx,ty)],s.foot))
                 w=1.4
+                if 'P' in J and 'S' not in J:w=round(3*max(0,1-math.dist(P,p)/8))*1.4/3   # a body that turns: no edge while the hips are side by side
                 if n in 'Tt':          # the thigh in front of a calf that is bent backwards: its edge grows with the bend
                     (x,y),(X,Y),(u,v)=(P if near else p,J[a[0]],J[a[1]]);w=round(3*max(0,min(1,(abs((ang((X,Y),(u,v))-ang((x,y),(X,Y))+180)%360-180)-15)/50)))*1.4/3
                 if e and w:o+=[(*q,1,w) for q in leg]
