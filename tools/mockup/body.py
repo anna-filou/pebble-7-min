@@ -160,7 +160,8 @@ class Traced(Move):
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
     bells: a dumbbell in each hand.
     W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
-    dumbbell in both hands. What is in front may change while the hips are side by side (8 apart): then no edges show it."""
+    dumbbell in both hands; V or v before the body: the other arm, which is behind the body when that is seen from the side.
+    What is in front may change while the hips are side by side (8 apart): then no edges show it."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
@@ -179,10 +180,13 @@ class Traced(Move):
         turn=round(3*max(0,1-math.dist(P,p)/8))*1.4/3      # for a body that turns (W, w): no edge while the hips are side by side
         for q in [r for a,r in s.orders if a<=t][-1]:
             e,n=q[0]=='!',q[-1]
-            if n in 'Ww':
-                arms=[[J['S'],J['E'],J['A']],[J['s'],J['e'],J['a']]]
-                if n=='W':arms.reverse()
-                o+=[('line',a,WA,1,1.4) for a in arms]+[('line',arms[0],WA,0,0)]
+            if n in 'WwVv':
+                arms=[[J['S'],J['E'],J['A']],[J['s'],J['e'],J['a']]]          # the far one, the near one
+                if n in 'WV':arms.reverse()
+                if n in 'Vv':limb(arms[0],WA,True);continue
+                if turn<1.4:o.append(('line',arms[0],WA,1,1.4-turn))
+                o.append(('line',arms[1],WA,1,1.4))
+                if turn<1.4:o.append(('line',arms[0],WA,0,0))
                 if turn:o.append(('line',arms[1],WA,1,turn))
                 o.append(('line',arms[1],WA,0,0))
                 if s.bells:o+=disc(((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2))
