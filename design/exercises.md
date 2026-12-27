@@ -60,6 +60,7 @@ those out comes later (the owner's idea).
 | Kettlebell swings | Hips back, then push them forward, so it swings up to shoulder height | Kettlebell |
 | Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell, L/R |
 | Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell |
+| Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell |
 
 ## Core
 
@@ -138,7 +139,7 @@ or small variations.
 
 | Why | Exercises |
 | --- | --- |
-| Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
+| Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
@@ -156,5 +157,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 99 figures take 123 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 100 figures take 124 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

@@ -124,4 +124,5 @@ MORE=[
     ('Thrusters','LOWER_BODY','kettlebell'),
     ('Weighted sit-ups','CORE','kettlebell'),
     ('Standing twists','CORE','kettlebell'),
+    ('Sumo squats','LOWER_BODY','kettlebell'),
 ]

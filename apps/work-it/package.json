@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.11.1",
+  "version": "0.11.2",
   "keywords": [
     "pebble-app"
   ],
@@ -569,6 +569,11 @@
           "type": "raw",
           "name": "FIGURE_STANDING_TWISTS",
           "file": "figures/standing_twists.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SUMO_SQUATS",
+          "file": "figures/sumo_squats.bin"
         }
       ]
     }

@@ -99,5 +99,6 @@ module.exports = [
   { name: 'Single leg deadlifts', sides: true },
   { name: 'Thrusters', sides: false },
   { name: 'Weighted sit-ups', sides: false },
-  { name: 'Standing twists', sides: false }
+  { name: 'Standing twists', sides: false },
+  { name: 'Sumo squats', sides: false }
 ];

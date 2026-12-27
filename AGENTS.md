@@ -199,7 +199,7 @@ its artwork.
   without such exercises (cardio, stretching) don't show the row. To add one: a bit in `random_workout.h`, a note in
   `tools/exercise_list.py` (and `export-figures.py`, `figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
-- The nine kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters, which it doesn't have. `kettle` in `body.py` draws it: always with
+- The ten kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
   its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up. In the swings it goes back between the legs
   (`through` in `body.py`: the near leg is in front of it); in single leg deadlifts it hangs in front of the leg, never over it (the owner's corrections).
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
@@ -219,7 +219,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 99 take 123 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 100 take 124 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

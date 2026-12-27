@@ -348,4 +348,8 @@ F0=turn(0,90,(-6,1),(6,1),.3,4,t=.2)
 L2,L1=turn(0,156,(-6,-1),(5,0),.72,2.5,t=.3),turn(0,178,(-5,-3),(1,0),1,1,t=.3,hold=.2)
 to_left,to_right='L !l v B !Q w','l !L V B !Q W'                # which side is near
 M['Standing twists']=Traced([dict(R1,order=to_right),R2,dict(F0,order=to_left),L2,L1,dict(L2,t=.2),dict(F0,order=to_right),dict(R2,t=.3)],bells=True)
+def sumo(u,**o):
+    """0 standing with wide feet, 1 down. The knees go out over the feet, the kettlebell stays between them."""
+    return K((50,FL-36.3+17.8*u),UP,('v',-3+u,14,7,27.5),('v',3-u,14,-7,27.5),(27,FL),(73,FL),**o)
+M['Sumo squats']=Move([sumo(0,t=.8,hold=.12),sumo(1,t=.75,hold=.15)],'vvpp',knee=1,front=True,bent=True,extra=two)
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py
