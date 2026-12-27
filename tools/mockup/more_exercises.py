@@ -401,8 +401,8 @@ def back(J,t):                                              # behind the back, f
     x,y=J['na'][2];return toes(J,t)[0]+strand((x,y),(max(61.5,x-1),max(y+4,24)),(58.5,SOLE)),holds(J,'na')
 M['Band triceps extensions']=Move([stand(('a',300,48),head=252,t=.65,hold=.12),stand(('a',294,290),head=252,t=.6,hold=.2)],'aapp',extra=back)
 M['Band bicep curls']=Move([stand(('a',92,112),t=.6,hold=.1),stand(('a',95,226),t=.6,hold=.15)],'aapp',extra=side(45))
-hinge=lambda q,**o:K((60,52.5),234,q,q,(56,FL),(56,FL),head=226,**o)
-M['Band bent-over row']=Move([hinge(R(90),t=.6,hold=.12),hinge(('a',20,128),t=.6,hold=.25)],'aapp',knee=1,extra=side(51))
+hinge=lambda q,**o:K((69,52.8),217,q,q,(56,FL),(56,FL),head=204,**o)          # as in Sworkit's video, the hips further back
+M['Band bent-over row']=Move([hinge(R(92),t=.6,hold=.12),hinge(('a',8,140),t=.6,hold=.25)],'aapp',knee=1,extra=side(51))
 sit=lambda q,a,**o:K((67,84.5),a,q,q,R(180),R(180),**o)
 def soles(J,t):                                             # around the feet, which point up
     x,y=J['nl'][2];return (),strand(J['na'][2],(x-3,y-7))+[('line',[(x-1,y),(x-1,y-12)],8.6,0,0)]+holds(J,'na')

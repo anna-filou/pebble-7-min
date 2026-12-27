@@ -45,7 +45,7 @@ those out comes later (the owner's idea).
 | Band upright row | Under the feet, pull it up along the body, elbows high | Long band |
 | Band triceps extensions | Behind the back, straighten the arms above the head | Long band |
 | Band bicep curls | Under the feet, elbows at the sides | Long band |
-| Band bent-over row | Under the feet, leaning forward a little, pull it to the belly | Long band |
+| Band bent-over row | Under the feet, hips back, body tilted forward, pull it to the chest | Long band |
 | Band seated row | Around the feet, legs straight, pull it to the belly | Long band |
 
 ## Lower body

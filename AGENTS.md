@@ -205,8 +205,8 @@ its artwork.
   Left out, because Work It has them without a band: donkey kicks, fire hydrants, hip raises and side leg lifts.
 - The 14 long band exercises follow Sworkit's `resistance-band-...` videos (a tube with handles there) and free-exercise-db's photos. None needs a door or
   a hook. From the front, the closed loop shows: a line from hand to hand, or two strands at each side. From the side, it is one line.
-  The owner's corrections: hands wide apart in the shoulder press; the body more upright in the bent-over row than with
-  dumbbells; in the front squats the band goes around the outside of the legs. Names start with "Band", as many are there with dumbbells too.
+  The owner's corrections: hands wide apart in the shoulder press; in the bent-over row, the legs almost straight, the hips far back and the body
+  tilted well forward, but less than with dumbbells (too upright looked hunched); in the front squats the band goes around the outside of the legs. Names start with "Band", as many are there with dumbbells too.
 - The ten kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
   its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up. In the swings it goes back between the legs
   (`through` in `body.py`: the near leg is in front of it); in single leg deadlifts it hangs in front of the leg, never over it (the owner's corrections).
