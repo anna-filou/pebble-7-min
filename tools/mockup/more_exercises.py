@@ -308,4 +308,44 @@ back[2]['order']=c[0]['order']
 M['Wood chops']=Traced(c+[dict(k,t=t) for k,t in zip(back,(.17,.16,.17,.22))],bells=True)
 RW=[b(hb,hba,t=.45,hold=.1),b(hb,hba,na=ROW,t=.45,hold=.25)]
 M['Plank rows']=Move(both(RW),'pppp',elbow=-1,hands='d')
+
+# --- With a kettlebell
+mid=lambda J:((J['na'][2][0]+J['fa'][2][0])/2,(J['na'][2][1]+J['fa'][2][1])/2)
+one=lambda a=90:lambda J,t:((),kettle(J['na'][2],a))        # in the near hand, or the left one
+two=lambda J,t:((),kettle(mid(J)))                          # in both hands, hanging down
+along=lambda J,t:((),kettle(J['na'][2],ang(*J['na'][1:])))  # in line with the arms
+rk=lambda q,**o:K((63,57),208,q,(47,70),(80,88.5),(49,FL),head=203,**o)
+M['One-arm row']=Move([rk(R(90),t=.55,hold=.12),rk(('a',345,100),t=.55,hold=.2)],'appp',knee=1,elbow=1,extra=one())
+pk=lambda q,**o:K((50,HY),UP,q,('v',4,14.5,6,28),(42.6,FL),(57.4,FL),**o)
+M['One-arm press']=Move([pk(('v',-3.6,14.5,-4.1,.5),t=.6,hold=.15),pk(('v',-3,-17,-3,-36),t=.6,hold=.25)],'vvpp',front=True,extra=one(130))
+M['Upright row']=Move([wide(('v',-5,14,7.5,27),t=.6,hold=.15),wide(('v',-14,-5,7.5,11),t=.6,hold=.2)],'vvpp',front=True,extra=two)
+c0=dict(FR,E=(33,33),A=(45.5,24),e=(67,33),a=(54.5,24),Z=(50,40),t=.3,order='L l B !Q !A !a Z')
+c1=dict(FR,E=(26,24),A=(27,3),e=(57,26),a=(33,10),Z=(27,22),t=.3)
+c2=dict(FR,E=(24,2),A=(32,-15),e=(66,-7),a=(40,-19),Z=(27,-1),t=.25)
+c3=dict(FR,E=(27,-3),A=(45,-12),e=(73,-3),a=(55,-12),Z=(50,4),t=.25)
+other=lambda q:dict(mirrored(q,50),Z=(100-q['Z'][0],q['Z'][1]))
+halo=[c0,c1,dict(c2,order='L l B !A !a Z !Q'),c3,dict(other(c2),order=c0['order']),other(c1)]
+M['Halo']=Traced(halo,bells=True)
+def swing(u,arm,**o):
+    """0 standing, 1 down. As in a deadlift, the hips go back, and they push the kettlebell up."""
+    h=(54+15*u,HY+7*u);a=270-46*u;return K(h,a,R(arm),R(arm),(54,FL),(54,FL),head=a+8*u,**o)
+M['Kettlebell swings']=Move([swing(1,76,t=.2,hold=.06),swing(.45,112,t=.3),swing(0,186,t=.3,hold=.08),swing(.4,115,t=.25)],'aapp',extra=along)
+sd=lambda h,a,q,fl,**o:K(h,a,R(q),R(q),(52,FL),fl,**o)
+M['Single leg deadlifts']=Move([sd((52,HY),UP,97,R(90),t=.9,hold=.15),sd((56,HY+.5),196,90,R(-4),t=.8,hold=.2,head=203)],'aapa',knee=1,extra=one())
+def thrust(u,arm=None,**o):
+    h,a,q=squat(u,True);arm=arm or ('a',84+20*u,188-4*u);return K(h,a,arm,arm,(50,FL),(50,FL),head=q,**o)
+def held(J,t):                                              # at the chest, the ball is up and in front; over the head, on top
+    x,y=J['na'][2];return (),kettle((x,y),270-35*max(0,min(1,(y+10)/30)))
+M['Thrusters']=Move(squats(thrust)+[thrust(0,t=.35),thrust(0,R(258),t=.35,hold=.2)],'aapp',extra=held)
+def situp2(q,arm):return dict(q,na=R(arm),fa=R(arm))
+M['Weighted sit-ups']=Move([situp2(situp((55,85),180,186,0,t=.35,hold=.15),268),situp2(situp((55,85),196,236,38,t=.55),290),situp2(situp((55,85),272,290,16,t=.6,hold=.2),316),situp2(situp((55,85),200,236,34,t=.4),290)],'aapp',knee=-1,extra=along)
+def turn(q,arm,left,right,l,w,**o):
+    """One pose of the twist: only the arms and the hips turn. The rest as in chop."""
+    k=chop((50,HY),UP,UP,arm,left,right,l,False,w,**o);A,a=k['A'],k['a']
+    return dict(k,F=(42.6,FL),f=(57.4,FL),K=(43.5,70),k=(56.5,70),Z=((A[0]+a[0])/2,(A[1]+a[1])/2+15))
+R1,R2=turn(0,2,(-1,0),(5,-3),1,1,t=.3,hold=.2),turn(0,24,(-5,0),(6,-1),.72,2.5,t=.2)
+F0=turn(0,90,(-6,1),(6,1),.3,4,t=.2)
+L2,L1=turn(0,156,(-6,-1),(5,0),.72,2.5,t=.3),turn(0,178,(-5,-3),(1,0),1,1,t=.3,hold=.2)
+to_left,to_right='L !l v B !Q w','l !L V B !Q W'                # which side is near
+M['Standing twists']=Traced([dict(R1,order=to_right),R2,dict(F0,order=to_left),L2,L1,dict(L2,t=.2),dict(F0,order=to_right),dict(R2,t=.3)],bells=True)
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py

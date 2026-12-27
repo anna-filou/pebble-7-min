@@ -22,6 +22,11 @@ def reach(base,t,l1,l2,bend):
 def disc(p):
     """A dumbbell in the hand at p, seen from its end."""
     return [('dot',[p],13.6,1,1.5),('dot',[p],13.6,0,0),('dot',[p],4,1,0)]
+def kettle(p,a=90):
+    """A kettlebell with its handle in the hand at p. a: where the ball is, from there."""
+    q=lambda x,y:(p[0]+y*cos(a)-x*sin(a),p[1]+y*sin(a)+x*cos(a))
+    loop=('line',[q(-5.6,11),q(-4.6,2.6),q(4.6,2.6),q(5.6,11)],3.2);ball=('dot',[q(0,16)],16.4)
+    return [(*loop,1,1.5),(*ball,1,1.5),(*loop,0,0),(*ball,0,0)]
 LIMBS=('na','fa','nl','fl')        # near arm, far arm, near leg, far leg (front view: left, right)
 def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None,curl=0):
     """A key pose. A limb is (x, y): hand or foot there; or ('a', angle, angle) of its two
@@ -158,12 +163,13 @@ class Traced(Move):
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
     the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
-    bells: a dumbbell in each hand.
+    bells: a dumbbell in each hand; or, with a point Z in the keys, one kettlebell in both, its ball towards Z. Without
+    W or w, Z in order draws it.
     W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
     dumbbell in both hands; V or v before the body: the other arm, which is behind the body when that is seen from the side.
     What is in front may change while the hips are side by side (8 apart): then no edges show it."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
-        s.names=[n for n in 'QNHSsPpEAeaKFXkfx' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
+        s.names=[n for n in 'QNHSsPpEAeaKFXkfxZ' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
         for k in keys:
             if 'order' in k:s.orders.append((now,k['order'].split()))
@@ -178,8 +184,11 @@ class Traced(Move):
             o.append(('line',pts,w,0,0))
         N,H=J['N'],J['H'];g=J.get;S,s_,P,p=g('S',N),g('s',N),g('P',H),g('p',H)
         turn=round(3*max(0,1-math.dist(P,p)/8))*1.4/3      # for a body that turns (W, w): no edge while the hips are side by side
+        both=((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2) if 'a' in J else None
+        bell=lambda:kettle(both,ang(both,J['Z'])) if 'Z' in J else disc(both)
         for q in [r for a,r in s.orders if a<=t][-1]:
             e,n=q[0]=='!',q[-1]
+            if n=='Z':o+=bell();continue
             if n in 'WwVv':
                 arms=[[J['S'],J['E'],J['A']],[J['s'],J['e'],J['a']]]          # the far one, the near one
                 if n in 'WV':arms.reverse()
@@ -189,7 +198,7 @@ class Traced(Move):
                 if turn<1.4:o.append(('line',arms[0],WA,0,0))
                 if turn:o.append(('line',arms[1],WA,1,turn))
                 o.append(('line',arms[1],WA,0,0))
-                if s.bells:o+=disc(((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2))
+                if s.bells:o+=bell()
                 continue
             if n=='Q':
                 if e:o.append(('dot',[J['Q']],2*HEAD,1,1.6))
@@ -207,7 +216,7 @@ class Traced(Move):
                 o+=[('dot',[N],s.body[1],0,0),('poly',[S,s_,*c],0,0,0),('line',[S,s_],WA,0,0)]
             elif n in 'Aa':
                 limb([S if n=='A' else s_,*(J[i] for i in ('EA' if n=='A' else 'ea'))],WA,e)
-                if s.bells:o+=disc(J[n])
+                if s.bells and 'Z' not in J:o+=disc(J[n])
             else:
                 near=n in 'LTC';a='KFX' if near else 'kfx';leg=[P if near else p,J[a[0]],J[a[1]]]
                 leg=[('line',leg[1:] if n in 'Cc' else leg[:2] if n in 'Tt' else leg,WL)]

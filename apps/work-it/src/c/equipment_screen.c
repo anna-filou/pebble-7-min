@@ -13,6 +13,7 @@ static const struct {
   int bit;
 } s_equipment[] = {
   { "Dumbbells", EQUIPMENT_DUMBBELLS },
+  { "Kettlebell", EQUIPMENT_KETTLEBELL },
 };
 
 static List s_list;

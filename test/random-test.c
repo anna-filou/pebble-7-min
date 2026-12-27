@@ -73,19 +73,20 @@ int main(void) {
 
   for (int round = 0; round < 3000; round++) {
     for (int type = FULL_BODY; type < TYPE_COUNT; type++) {
-      check(type, round % 2 ? EQUIPMENT_DUMBBELLS : EQUIPMENT_NONE, 1 + rand() % MAX_RANDOM_STEPS);
+      // none, dumbbells, a kettlebell, both
+      check(type, round % 4, 1 + rand() % MAX_RANDOM_STEPS);
     }
   }
 
-  assert(random_workout_equipment(FULL_BODY) == EQUIPMENT_DUMBBELLS);
-  assert(random_workout_equipment(CORE) == EQUIPMENT_DUMBBELLS);
+  assert(random_workout_equipment(FULL_BODY) == (EQUIPMENT_DUMBBELLS | EQUIPMENT_KETTLEBELL));
+  assert(random_workout_equipment(CORE) == (EQUIPMENT_DUMBBELLS | EQUIPMENT_KETTLEBELL));
   assert(random_workout_equipment(CARDIO) == EQUIPMENT_NONE);
   assert(random_workout_equipment(STRETCHING) == EQUIPMENT_NONE);
 
   // One of each, to read
   for (int type = FULL_BODY; type < TYPE_COUNT; type++) {
     RandomStep steps[17];
-    random_workout_choose(type, EQUIPMENT_DUMBBELLS, 17, steps);
+    random_workout_choose(type, EQUIPMENT_KETTLEBELL, 17, steps);
     printf("%s:", random_workout_name(type));
     for (int i = 0; i < 17; i++) {
       printf(" %s%s;", s_known[steps[i].id].name, steps[i].side == SIDE_LEFT ? " (L)" :

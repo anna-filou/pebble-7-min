@@ -61,7 +61,7 @@ there is a change in both.
 | `images/` | Pebble's action bar icons, the dots of the progress bar, Pebble's star for "Done" |
 | `wscript` | The build script |
 | **Outside the apps** | |
-| `tools/exercise_list.py` | All exercises: name, type, whether they have two sides or need dumbbells |
+| `tools/exercise_list.py` | All exercises: name, type, whether they have two sides or need dumbbells or a kettlebell |
 | `tools/export-figures.py` | Turns that list and the drawn exercises into the figures and lists, and adds them to each app's `package.json` |
 | `tools/store-gif/` | How the moving store pictures are recorded |
 | `tools/mockup/` | The figures themselves (`body.py`, `exercises.py`, `more_exercises.py`), and the scripts of the mockups |

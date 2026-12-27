@@ -90,7 +90,7 @@ if __name__=='__main__':
     with open(ROOT+'/shared/c/exercise_list.h','w') as f:
         f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, has a left and a right side, type in random workouts, equipment)'%note)
         for label,group in (('CLASSIC',CLASSIC),('MORE',MORE)):
-            rows=['  X(%s, "%s", %s, %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type,'EQUIPMENT_DUMBBELLS' if 'dumbbells' in notes else 'EQUIPMENT_NONE') for n,type,notes in group]
+            rows=['  X(%s, "%s", %s, %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type,next(('EQUIPMENT_'+e.upper() for e in ('dumbbells','kettlebell') if e in notes),'EQUIPMENT_NONE')) for n,type,notes in group]
             f.write('\n#define %s_EXERCISES(X) \\\n'%label+' \\\n'.join(rows)+'\n')
     with open(ROOT+'/shared/js/exercise-list.js','w') as f:
         f.write('// %s\n// The order is the same as on the watch: an exercise is sent as its place in this list.\nmodule.exports = [\n'%note)

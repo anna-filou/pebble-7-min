@@ -194,11 +194,13 @@ its artwork.
   The screen says "LONG REST" instead of "NEXT". Not in the 7-minute workouts, never between the two
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
 - Equipment (Work It, B of mockup 47, and 48): a row "Equipment" under "Start" of random workouts opens a list with
-  switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Only
-  dumbbells for now; a kettlebell and an exercise band (a loop) come later, each with its exercises. Types
+  switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Dumbbells
+  and one kettlebell for now; an exercise band (a loop) comes later, with its exercises. Types
   without such exercises (cardio, stretching) don't show the row. To add one: a bit in `random_workout.h`, a note in
-  `tools/exercise_list.py` (and `export-figures.py`), a line in `equipment_screen.c` and one in `config.js`.
+  `tools/exercise_list.py` (and `export-figures.py`, `figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
+- The nine kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters, which it doesn't have. `kettle` in `body.py` draws it: always with
+  its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up.
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
@@ -216,7 +218,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 90 take 104 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 99 take 123 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

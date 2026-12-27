@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.10.6",
+  "version": "0.11.0",
   "keywords": [
     "pebble-app"
   ],
@@ -524,6 +524,51 @@
           "type": "raw",
           "name": "FIGURE_PLANK_ROWS",
           "file": "figures/plank_rows.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ONE_ARM_ROW",
+          "file": "figures/one_arm_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ONE_ARM_PRESS",
+          "file": "figures/one_arm_press.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_UPRIGHT_ROW",
+          "file": "figures/upright_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HALO",
+          "file": "figures/halo.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_SWINGS",
+          "file": "figures/kettlebell_swings.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SINGLE_LEG_DEADLIFTS",
+          "file": "figures/single_leg_deadlifts.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_THRUSTERS",
+          "file": "figures/thrusters.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_SIT_UPS",
+          "file": "figures/weighted_sit_ups.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STANDING_TWISTS",
+          "file": "figures/standing_twists.bin"
         }
       ]
     }

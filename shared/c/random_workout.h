@@ -14,6 +14,7 @@ typedef enum {
 // numbers are the same in config.js.
 #define EQUIPMENT_NONE 0
 #define EQUIPMENT_DUMBBELLS 1
+#define EQUIPMENT_KETTLEBELL 2
 
 #define MAX_RANDOM_STEPS 240  // 60 minutes of 15 seconds each, without rests
 

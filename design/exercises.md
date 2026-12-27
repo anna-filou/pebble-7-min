@@ -1,7 +1,7 @@
 # Exercises for Work It's random workouts
 
 All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
-chair, and those marked **Dumbbells**, which are only used if "Dumbbells" is on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
+chair, and those marked **Dumbbells** or **Kettlebell**, which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
@@ -32,6 +32,10 @@ those out comes later (the owner's idea).
 | Triceps kickbacks | Bent forward, elbows still, stretch the arms back | Dumbbells |
 | Triceps extensions | Elbows up, from behind the head to straight arms | Dumbbells |
 | Floor press | On the back, from the chest straight up | Dumbbells |
+| One-arm row | Bent forward, one hand on the front knee, pull it up to the side | Kettlebell, L/R |
+| One-arm press | From the shoulder straight up | Kettlebell, L/R |
+| Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell |
+| Halo | Both hands, in a circle around the head | Kettlebell |
 
 ## Lower body
 
@@ -53,6 +57,9 @@ those out comes later (the owner's idea).
 | Side lunge, press | Wide step, stand up, press overhead, other side | Dumbbells |
 | Goblet squats | One dumbbell held upright at the chest | Dumbbells |
 | Deadlifts | Straight back, lower them to the shins | Dumbbells |
+| Kettlebell swings | Hips back, then push them forward, so it swings up to shoulder height | Kettlebell |
+| Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell, L/R |
+| Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell |
 
 ## Core
 
@@ -74,6 +81,8 @@ those out comes later (the owner's idea).
 | Standing side crunches | Standing, elbow to the knee of the same side, taking turns | |
 | Wood chops | One dumbbell in both hands, from beside one knee up over the other shoulder | Dumbbells, L/R |
 | Plank rows | In a push-up position, pull one up to the side, taking turns | Dumbbells |
+| Weighted sit-ups | Straight arms up all the time | Kettlebell |
+| Standing twists | Straight arms in front, turn from side to side | Kettlebell |
 
 ## Cardio
 
@@ -142,10 +151,10 @@ or small variations.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.
 - An L/R exercise counts as two, and its sides follow each other.
-- Dumbbell exercises are mixed in with the others if "Dumbbells" is on (a row before the workout, and on the
+- Dumbbell and kettlebell exercises are mixed in with the others if "Dumbbells" or "Kettlebell" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 90 figures take 104 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 99 figures take 123 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

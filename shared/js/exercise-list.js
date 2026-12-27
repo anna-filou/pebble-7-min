@@ -90,5 +90,14 @@ module.exports = [
   { name: 'Goblet squats', sides: false },
   { name: 'Deadlifts', sides: false },
   { name: 'Wood chops', sides: true },
-  { name: 'Plank rows', sides: false }
+  { name: 'Plank rows', sides: false },
+  { name: 'One-arm row', sides: true },
+  { name: 'One-arm press', sides: true },
+  { name: 'Upright row', sides: false },
+  { name: 'Halo', sides: false },
+  { name: 'Kettlebell swings', sides: false },
+  { name: 'Single leg deadlifts', sides: true },
+  { name: 'Thrusters', sides: false },
+  { name: 'Weighted sit-ups', sides: false },
+  { name: 'Standing twists', sides: false }
 ];

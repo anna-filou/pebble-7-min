@@ -111,7 +111,10 @@ function durationSection(app) {
 
 // What the random workouts can use. phone.js adds the bits of the ones that are switched on, and
 // the watch gets that number (EQUIPMENT_... in random_workout.h).
-var EQUIPMENT = [{ key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 }];
+var EQUIPMENT = [
+  { key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 },
+  { key: 'KETTLEBELL', label: 'Kettlebell', bit: 2 }
+];
 
 function equipmentSection() {
   return { type: 'section', items: [
