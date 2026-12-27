@@ -113,7 +113,8 @@ function durationSection(app) {
 // the watch gets that number (EQUIPMENT_... in random_workout.h).
 var EQUIPMENT = [
   { key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 },
-  { key: 'KETTLEBELL', label: 'Kettlebell', bit: 2 }
+  { key: 'KETTLEBELL', label: 'Kettlebell', bit: 2 },
+  { key: 'BAND', label: 'Exercise band (loop)', bit: 4 }
 ];
 
 function equipmentSection() {

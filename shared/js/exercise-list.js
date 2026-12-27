@@ -100,5 +100,14 @@ module.exports = [
   { name: 'Thrusters', sides: false },
   { name: 'Weighted sit-ups', sides: false },
   { name: 'Standing twists', sides: false },
-  { name: 'Sumo squats', sides: false }
+  { name: 'Sumo squats', sides: false },
+  { name: 'Pull-aparts', sides: false },
+  { name: 'External rotations', sides: false },
+  { name: 'Pull-downs', sides: false },
+  { name: 'Band squats', sides: false },
+  { name: 'Side taps', sides: false },
+  { name: 'Standing kickbacks', sides: true },
+  { name: 'Clam shells', sides: true },
+  { name: 'Squat and leg raise', sides: false },
+  { name: 'Leg openers', sides: false }
 ];

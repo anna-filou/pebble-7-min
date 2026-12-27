@@ -352,4 +352,31 @@ def sumo(u,**o):
     """0 standing with wide feet, 1 down. The knees go out over the feet, the kettlebell stays between them."""
     return K((50,FL-36.3+17.8*u),UP,('v',-3+u,14,7,27.5),('v',3-u,14,-7,27.5),(27,FL),(73,FL),**o)
 M['Sumo squats']=Move([sumo(0,t=.8,hold=.12),sumo(1,t=.75,hold=.15)],'vvpp',knee=1,front=True,bent=True,extra=two)
+
+# --- With an exercise band (a loop)
+part=lambda a,b,u:(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)
+def legs(bone,u,**o):                                       # around both legs: bone 0 the thigh, 1 the calf; u: how far down it
+    return lambda J,t:((),band(*(part(*J[l][bone:bone+2],u) for l in('nl','fl')),**o))
+hands=lambda J,t:((),band(J['na'][2],J['fa'][2],past=1,w=6)+[('dot',[J[l][2]],WA,0,0) for l in('na','fa')])   # the hands hold it
+M['Pull-aparts']=Move([wide(('v',-4,6,2,6),t=.6,hold=.12),wide(('v',-13.5,5,-26,12),t=.6,hold=.25)],'vvpp',front=True,extra=hands)
+M['External rotations']=Move([wide(('v',-3,14,2,13),t=.6,hold=.12),wide(('v',-3,14,-16,9),t=.6,hold=.25)],'vvpp',front=True,extra=hands)
+M['Pull-downs']=Move([wide(('v',-3,-14,-1,-28),t=.65,hold=.12),wide(('v',-11,10,-17,1),t=.65,hold=.25)],'vvpp',front=True,extra=hands)
+clasped=lambda h,nl,fl,**o:K(h,UP,CLASP,flip(CLASP),nl,fl,**o)
+def leg(h,s,knee,foot):                                     # from the front, s: -1 the left one. knee: how far out it is, and its y
+    x,y=h[0]+6.6*s,h[1];return ('v',50+s*knee[0]-x,knee[1]-y,50+s*foot-x,FL-y)
+def bs(u,**o):h=(50,FL-39+17*u);return clasped(h,*(leg(h,s,(10+9*u,70+2.5*u),13) for s in(-1,1)),**o)
+M['Band squats']=Move([bs(0,t=.8,hold=.12),bs(1,t=.75,hold=.15)],'vvvv',front=True,bent=True,extra=legs(0,.72))
+tap=lambda m,**o:clasped((50-2*abs(m)*(m<0)+2*abs(m)*(m>0),HY+4),(43 if m>=0 else 23,FL),(57 if m<=0 else 77,FL),**o)
+M['Side taps']=Move([tap(0,t=.35,hold=.06),tap(-1,t=.35,hold=.15),tap(0,t=.35,hold=.06),tap(1,t=.35,hold=.15)],'vvpp',front=True,extra=legs(1,.1))
+kb=lambda a,q,**o:K((49,HY+.6),q,('a',72,150),('a',72,150),('a',a,a),(46,FL),head=q+6,**o)
+M['Standing kickbacks']=Move([kb(74,262,t=.55,hold=.1),kb(38,254,t=.55,hold=.3)],'aaap',knee=1,extra=legs(1,.3))
+to=photo(.27,298,322)
+c0=dict(Q=(146,186),N=(203,228),H=(294,255),S=(225,206),s=(181,250),P=(290,236),p=(300,274),E=(262,188),A=(292,232),e=(166,284),a=(176,316),K=(386,258),F=(446,250),k=(384,296),f=(446,274),t=.6,hold=.15,order='a l B !L !Q !A')
+M['Clam shells']=Traced([c0,dict(c0,K=(388,212),F=(447,246),hold=.3)],to,top=lambda J:band(part(J['K'],J['F'],.12),part(J['k'],J['f'],.12)))
+def sr(u,m=0,**o):
+    """u: down; m: which leg is out to the side."""
+    h=(50-3*m,HY+.5+15*u);up=lambda s:('v',s*20*sin(38),20*cos(38),s*40*sin(38),40*cos(38))
+    return clasped(h,*(up(s) if m==s else leg(h,s,(7.5+5*u,70+2*u),8) for s in(-1,1)),**o)
+M['Squat and leg raise']=Move([sr(1,t=.6,hold=.1),sr(0,t=.35),sr(0,-1,t=.35,hold=.15),sr(0,t=.6),sr(1,t=.6,hold=.1),sr(0,t=.35),sr(0,1,t=.35,hold=.15),sr(0,t=.6)],'vvvv',front=True,bent=True,extra=legs(1,.1))
+M['Leg openers']=Move([lie(R(-19),R(-21),t=.6,hold=.1),lie(R(-5),R(-38),t=.6,hold=.25)],'aaaa',extra=legs(0,.95))
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py

@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.11.2",
+  "version": "0.12.0",
   "keywords": [
     "pebble-app"
   ],
@@ -574,6 +574,51 @@
           "type": "raw",
           "name": "FIGURE_SUMO_SQUATS",
           "file": "figures/sumo_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PULL_APARTS",
+          "file": "figures/pull_aparts.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_EXTERNAL_ROTATIONS",
+          "file": "figures/external_rotations.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PULL_DOWNS",
+          "file": "figures/pull_downs.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_SQUATS",
+          "file": "figures/band_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SIDE_TAPS",
+          "file": "figures/side_taps.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_STANDING_KICKBACKS",
+          "file": "figures/standing_kickbacks.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CLAM_SHELLS",
+          "file": "figures/clam_shells.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SQUAT_AND_LEG_RAISE",
+          "file": "figures/squat_and_leg_raise.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_LEG_OPENERS",
+          "file": "figures/leg_openers.bin"
         }
       ]
     }

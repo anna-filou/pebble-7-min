@@ -7,7 +7,7 @@
 # in 7-Minute Advanced. In the notes:
 #   sides   it has a left and a right side, two steps after each other
 #   jumps   both feet leave the floor. For a setting to leave those out, which comes later
-#   dumbbells, kettlebell   it needs them: only in random workouts if they are switched on
+#   dumbbells, kettlebell, band   it needs them: only in random workouts if they are switched on
 # design/exercises.md says how each one goes. The drawings are in
 # tools/mockup/exercises.py and more_exercises.py; one without a drawing shows only its name.
 
@@ -125,4 +125,14 @@ MORE=[
     ('Weighted sit-ups','CORE','kettlebell'),
     ('Standing twists','CORE','kettlebell'),
     ('Sumo squats','LOWER_BODY','kettlebell'),
+
+    ('Pull-aparts','UPPER_BODY','band'),
+    ('External rotations','UPPER_BODY','band'),
+    ('Pull-downs','UPPER_BODY','band'),
+    ('Band squats','LOWER_BODY','band'),
+    ('Side taps','LOWER_BODY','band'),
+    ('Standing kickbacks','LOWER_BODY','sides band'),
+    ('Clam shells','LOWER_BODY','sides band'),
+    ('Squat and leg raise','LOWER_BODY','band'),
+    ('Leg openers','CORE','band'),
 ]

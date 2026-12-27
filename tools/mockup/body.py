@@ -27,6 +27,10 @@ def kettle(p,a=90):
     q=lambda x,y:(p[0]+y*cos(a)-x*sin(a),p[1]+y*sin(a)+x*cos(a))
     loop=('line',[q(-5.6,11),q(-4.6,2.6),q(4.6,2.6),q(5.6,11)],3.2);ball=('dot',[q(0,16)],16.4)
     return [(*loop,1,1.5),(*ball,1,1.5),(*loop,0,0),(*ball,0,0)]
+def band(p,q,past=3.6,w=6.6):
+    """An exercise band (a loop) around two legs or in two hands, at p and q: two strands. past: how far it goes on after them."""
+    d=max(.1,math.dist(p,q));x,y=(q[0]-p[0])/d*past,(q[1]-p[1])/d*past
+    s=[(p[0]-x,p[1]-y),(q[0]+x,q[1]+y)];return [('line',s,w,1,1.2),('line',s,w,0,0),('line',s,w-3.8,1,0)]
 LIMBS=('na','fa','nl','fl')        # near arm, far arm, near leg, far leg (front view: left, right)
 def K(hip,torso,na,fa,nl,fl,t=.5,hold=0,head=None,curl=0):
     """A key pose. A limb is (x, y): hand or foot there; or ('a', angle, angle) of its two
@@ -177,9 +181,10 @@ class Traced(Move):
     W or w, Z in order draws it.
     W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
     dumbbell in both hands; V or v before the body: the other arm, which is behind the body when that is seen from the side.
+    top(points): more to draw, on top.
     What is in front may change while the hips are side by side (8 apart): then no edges show it."""
-    def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False):
-        s.names=[n for n in 'QNHSsPpEAeaKFXkfxZ' if n in keys[0]];s.to,s.body,s.foot,s.bells=to,body,foot,bells
+    def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False,top=None):
+        s.names=[n for n in 'QNHSsPpEAeaKFXkfxZ' if n in keys[0]];s.to,s.body,s.foot,s.bells,s.top=to,body,foot,bells,top
         keys=[{'hold':0,**k} for k in keys];s.orders=[];now=0
         for k in keys:
             if 'order' in k:s.orders.append((now,k['order'].split()))
@@ -240,6 +245,7 @@ class Traced(Move):
                     (x,y),(X,Y),(u,v)=(P if near else p,J[a[0]],J[a[1]]);w=round(3*max(0,min(1,(abs((ang((X,Y),(u,v))-ang((x,y),(X,Y))+180)%360-180)-15)/50)))*1.4/3
                 if e and w:o+=[(*q,1,w) for q in leg]
                 o+=[(*q,0,0) for q in leg]
+        if s.top:o+=s.top(J)
         return [(k,[(100-x,y) for x,y in q],w,c,e) for k,q,w,c,e in o] if mirror else o
 class Turned:
     """A move seen from the front, on its side on the floor, with the head to the right."""

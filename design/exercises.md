@@ -1,7 +1,7 @@
 # Exercises for Work It's random workouts
 
 All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
-chair, and those marked **Dumbbells** or **Kettlebell**, which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
+chair, and those marked **Dumbbells**, **Kettlebell** or **Band** (a loop), which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
@@ -36,6 +36,9 @@ those out comes later (the owner's idea).
 | One-arm press | From the shoulder straight up | Kettlebell, L/R |
 | Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell |
 | Halo | Both hands, in a circle around the head | Kettlebell |
+| Pull-aparts | Arms in front, pull it apart to the sides at chest height | Band |
+| External rotations | Elbows at the sides, turn the forearms outwards | Band |
+| Pull-downs | From overhead down to the chest, pulling it apart | Band |
 
 ## Lower body
 
@@ -61,6 +64,11 @@ those out comes later (the owner's idea).
 | Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell, L/R |
 | Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell |
 | Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell |
+| Band squats | It is above the knees: push them apart | Band |
+| Side taps | It is below the knees: tap to the side, taking turns | Band |
+| Standing kickbacks | It is around the calves: one straight leg back | Band, L/R |
+| Clam shells | On the side, knees bent, lift the top knee | Band, L/R |
+| Squat and leg raise | Squat, stand up, one leg out to the side, taking turns | Band |
 
 ## Core
 
@@ -84,6 +92,7 @@ those out comes later (the owner's idea).
 | Plank rows | In a push-up position, pull one up to the side, taking turns | Dumbbells |
 | Weighted sit-ups | Straight arms up all the time | Kettlebell |
 | Standing twists | Straight arms in front, turn from side to side | Kettlebell |
+| Leg openers | On the back, legs just off the floor, open and close them | Band |
 
 ## Cardio
 
@@ -139,7 +148,7 @@ or small variations.
 
 | Why | Exercises |
 | --- | --- |
-| Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
+| Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells without a band (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
@@ -152,10 +161,10 @@ or small variations.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.
 - An L/R exercise counts as two, and its sides follow each other.
-- Dumbbell and kettlebell exercises are mixed in with the others if "Dumbbells" or "Kettlebell" is on (a row before the workout, and on the
+- Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell" or "Band" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 100 figures take 124 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 109 figures take 135 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.
