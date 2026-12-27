@@ -329,9 +329,9 @@ M['Halo']=Traced(halo,bells=True)
 def swing(u,arm,**o):
     """0 standing, 1 down. As in a deadlift, the hips go back, and they push the kettlebell up."""
     h=(54+15*u,HY+7*u);a=270-46*u;return K(h,a,R(arm),R(arm),(54,FL),(54,FL),head=a+8*u,**o)
-M['Kettlebell swings']=Move([swing(1,76,t=.2,hold=.06),swing(.45,112,t=.3),swing(0,186,t=.3,hold=.08),swing(.4,115,t=.25)],'aapp',extra=along)
+M['Kettlebell swings']=Move([swing(1,66,t=.2,hold=.06),swing(.45,112,t=.3),swing(0,186,t=.3,hold=.08),swing(.4,115,t=.25)],'aapp',extra=lambda J,t:((),*along(J,t)),through=True)
 sd=lambda h,a,q,fl,**o:K(h,a,R(q),R(q),(52,FL),fl,**o)
-M['Single leg deadlifts']=Move([sd((52,HY),UP,97,R(90),t=.9,hold=.15),sd((56,HY+.5),196,90,R(-4),t=.8,hold=.2,head=203)],'aapa',knee=1,extra=one())
+M['Single leg deadlifts']=Move([sd((52,HY),UP,116,R(90),t=.9,hold=.15),sd((56,HY+.5),196,90,R(-4),t=.8,hold=.2,head=203)],'aapa',knee=1,extra=one())
 def thrust(u,arm=None,**o):
     h,a,q=squat(u,True);arm=arm or ('a',84+20*u,188-4*u);return K(h,a,arm,arm,(50,FL),(50,FL),head=q,**o)
 def held(J,t):                                              # at the chest, the ball is up and in front; over the head, on top

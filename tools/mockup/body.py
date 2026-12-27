@@ -49,10 +49,11 @@ class Move:
     From the front: bent: the knees go out to the sides, instead of pointing at the viewer;
     behind: the arms are behind the head. over: a raised leg (from the side, the near leg) is
     in front of the body. extra(joints, seconds): more to draw, (shapes under, shapes on top), and maybe
-    a third: shapes between the arms, from the side."""
-    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False,bent=False,behind=False,over=False,extra=None):
+    a third: shapes between the arms, from the side. through: from the side, the arms and what they
+    hold (that third) go between the legs: the near leg is in front of them."""
+    def __init__(s,keys,modes='aapp',elbow=1,knee=1,front=False,hands=None,props=(),plain=False,bent=False,behind=False,over=False,extra=None,through=False):
         s.modes,s.front,s.hands,s.props,s.plain=modes,front,hands,props,plain
-        s.bent,s.behind,s.over,s.extra=bent,behind,over,extra
+        s.bent,s.behind,s.over,s.extra,s.through=bent,behind,over,extra,through
         s.bend=(elbow,-elbow if front else elbow,knee,-knee if front else knee)
         T=[];P=[];now=0
         for k in keys:
@@ -143,6 +144,10 @@ class Move:
                 L(J['fa'],WA);L(J['na'],WA)
             elif not same('na','fa'):
                 L(J['fa'],WA);bell(J['fa'][2]);o.append(('taper',J['back'],(WH,WT),1,1.4))
+            if s.through:
+                L(J['fl'],WL);L(J['na'],WA,1,1.6);L(J['na'],WA)
+                for q in between:o+=q
+                L(J['nl'],WL,1,1.4)
             if not same('nl','fl'):L(J['fl'],WL);L(J['nl'],WL,1,1.4)
             o.append(('taper',J['back'],(WH,WT),0,0))
             if s.over:L(J['nl'],WL,1,1.4)
@@ -150,8 +155,13 @@ class Move:
             head=[('dot',[J['head']],2*HEAD,1,1.6),('dot',[J['head']],2*HEAD,0,0)]
             if s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA)
             o+=head
+            if s.through:               # the upper arm is still in front of the body
+                a,b,c=J['na'];b2=(b[0]+(c[0]-b[0])*.3,b[1]+(c[1]-b[1])*.3)
+                L((a,b),WA,1,1.6);L((a,b,b2),WA);return s.finish(o,top,mirror)
             for q in between:o+=q
             if not s.plain and not s.behind:L(J['na'],WA,1,1.6);L(J['na'],WA);bell(J['na'][2])
+        return s.finish(o,top,mirror)
+    def finish(s,o,top,mirror):
         o+=top
         if mirror:o=[(k,[(100-x,y) for x,y in p],w,c,e) for k,p,w,c,e in o]
         return o

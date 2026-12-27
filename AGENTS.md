@@ -200,7 +200,8 @@ its artwork.
   `tools/exercise_list.py` (and `export-figures.py`, `figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
 - The nine kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters, which it doesn't have. `kettle` in `body.py` draws it: always with
-  its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up.
+  its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up. In the swings it goes back between the legs
+  (`through` in `body.py`: the near leg is in front of it); in single leg deadlifts it hangs in front of the leg, never over it (the owner's corrections).
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
   many as the owner wants within reason (proposed limit: 10).
 
