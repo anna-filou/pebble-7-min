@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.13.1",
+  "version": "0.13.2",
   "keywords": [
     "pebble-app"
   ],
@@ -192,11 +192,6 @@
         },
         {
           "type": "raw",
-          "name": "FIGURE_OVERHEAD_ARM_CLAPS",
-          "file": "figures/overhead_arm_claps.bin"
-        },
-        {
-          "type": "raw",
           "name": "FIGURE_SIDE_LUNGES",
           "file": "figures/side_lunges.bin"
         },
@@ -334,11 +329,6 @@
           "type": "raw",
           "name": "FIGURE_JUMP_ROPE_HOPS",
           "file": "figures/jump_rope_hops.bin"
-        },
-        {
-          "type": "raw",
-          "name": "FIGURE_STEP_TOUCH",
-          "file": "figures/step_touch.bin"
         },
         {
           "type": "raw",

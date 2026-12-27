@@ -1,7 +1,8 @@
 # Every exercise, in the order of the apps' lists. tools/export-figures.py reads it.
 #
 # The watch and the phone know an exercise by its place here, also in the custom workouts that
-# are stored on a watch. So add new ones at the end of MORE, and don't move or remove any.
+# are stored on a watch. So add new ones at the end of MORE, and don't move or remove any once the
+# app is in the store: until the phone has sent the custom workouts again, they show other exercises.
 #
 # (name, type, notes). The type is where random workouts use it; NONE is for the ones that are only
 # in 7-Minute Advanced. In the notes:
@@ -41,7 +42,6 @@ MORE=[
     ('Supermans','UPPER_BODY',''),
     ('Arm circles','UPPER_BODY',''),
     ('Reverse plank','UPPER_BODY',''),
-    ('Overhead arm claps','UPPER_BODY',''),
 
     ('Side lunges','LOWER_BODY',''),
     ('Glute bridges','LOWER_BODY',''),
@@ -73,7 +73,6 @@ MORE=[
     ('Shadow boxing','CARDIO',''),
     ('Front kicks','CARDIO',''),
     ('Jump rope hops','CARDIO','jumps'),
-    ('Step touch','CARDIO',''),
     ('Steam engine','CARDIO',''),
     ('Windmill','CARDIO',''),
     ('Lunge jumps','CARDIO','jumps'),

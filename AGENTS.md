@@ -142,7 +142,7 @@ its artwork.
   comes from a photo; don't add photos to the repo. Keep our own view where it is clearer
   than the photo's (the quad stretch stays from the side). If unsure about a redesign, ask the owner, with the
   photo and the figure next to each other. A pose that is hard to read shows how to get into it.
-  From the front, arms go around the head and not behind it (tree pose, claps). From the
+  From the front, arms go around the head and not behind it (tree pose). From the
   side, an arm passes in front of the head, never behind it so that the hand comes out on the other side.
 - Side plank, plank and wall sit don't move. Dumbbells stay in the hands
   throughout, also in the burpee. The plank's arm lift goes forward.
@@ -199,6 +199,7 @@ its artwork.
   without such exercises (cardio, stretching) don't show the row. To add one: a bit in `random_workout.h`, a note in
   `tools/exercise_list.py` (and `export-figures.py`, `figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
+- No exercises that are too easy to be one: the owner had step touch and overhead arm claps removed.
 - Two kinds of exercise bands, both closed loops: the short one goes around the legs, the long one (what the owner has and means by "bands") is stood on, for
   exercises as with weights. Pull-aparts and pull-downs need the long one.
 - The seven short band exercises follow Sworkit's videos (`resistance-loop-...`, `no-moneys`). `band` in `body.py` draws two strands, or it looks like a stick; in the hands, the hands are on top.
@@ -227,7 +228,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 121 take 147 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 119 take 145 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

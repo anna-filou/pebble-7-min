@@ -21,7 +21,6 @@ those out comes later (the owner's idea).
 | Supermans | On the stomach, lift arms and legs | |
 | Arm circles | Arms out to the sides, small circles | |
 | Reverse plank | Face up, on hands and heels, body straight | Holds still |
-| Overhead arm claps | Arms out, clap over the head | |
 | Diamond push-ups | Hands together under the chest | |
 | Bent-over row | Bent forward, pull both up to the sides | Dumbbells |
 | Bicep curls | | Dumbbells |
@@ -121,7 +120,6 @@ those out comes later (the owner's idea).
 | Shadow boxing | Punches in the air, taking turns | |
 | Front kicks | Kick forward, taking turns | |
 | Jump rope hops | Small hops, turning a rope that isn't there | Jumps |
-| Step touch | Step to the side, feet together, and back | |
 | Steam engine | Hands behind the head, elbow to the opposite knee, taking turns | |
 | Windmill | Feet wide, hand to the opposite foot, taking turns | |
 | Lunge jumps | From a lunge, jump and switch legs | Jumps |
@@ -162,6 +160,7 @@ or small variations.
 | --- | --- |
 | Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells without a band (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
+| Too easy (the owner's choice) | Overhead arm claps, step touch: in the app until 0.13.1 |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
 ## How a workout is put together
@@ -178,5 +177,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 121 figures take 147 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 119 figures take 147 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

@@ -52,10 +52,6 @@ to=photo(.125,500,450)
 r0=at(40,20,Q=(625,25),N=(645,175),H=(600,345),E=(685,275),A=(655,400),e=(640,275),a=(615,345),K=(405,345),F=(205,350),X=(185,270),k=(400,335),f=(205,340),x=(182,265),t=.8,hold=.3,order='a l !B L !Q !A')
 r1=at(80,20,Q=(868,80),N=(735,165),H=(500,238),E=(752,280),A=(735,400),e=(700,280),a=(660,335),K=(330,292),F=(170,345),X=(118,280),k=(330,285),f=(170,335),x=(115,273),t=.8,hold=2)
 M['Reverse plank']=Traced([r0,r1],to,foot=8)
-c0=dict(FR,E=(23,17.8),A=(9,17.8),e=(77,17.8),a=(91,17.8),t=.21,hold=.05,order='L l B A a !Q')
-c1=dict(FR,E=(24.5,8),A=(17,-6),e=(75.5,8),a=(83,-6),t=.21)
-c2=dict(FR,**OVERHEAD,t=.21,hold=.08)
-M['Overhead arm claps']=Traced([c0,c1,c2,c1])
 to=photo(.17,400,412)                  # at an angle: from the side it looks like a push-up; here the arms make a diamond
 d0=dict(Q=(215,186),N=(322,196),H=(478,232),S=(366,205),s=(290,190),P=(488,244),p=(468,222),E=(396,302),A=(334,392),e=(244,294),a=(280,384),K=(556,266),F=(622,290),k=(530,246),f=(590,272),t=.7,hold=.1,order='a !B l L !Q !A')
 d1=dict(d0,Q=(205,338),N=(306,302),H=(470,278),S=(346,312),s=(286,304),P=(482,290),p=(460,268),E=(446,340),e=(212,318),K=(554,290),k=(530,270),t=.6,hold=.05)
@@ -175,10 +171,6 @@ def rope(J,t):                                              # over the head, dow
     return ((),o) if top else (o,())
 jr=lambda y,f,**o:K((50,y),UP,('v',-6,14,-19,21),('v',6,14,19,21),(43.4,f),(56.6,f),**o)
 M['Jump rope hops']=Move([jr(HY+1,FL,t=.2,hold=.05),jr(HY-6,FL-7,t=.25),jr(HY+1,FL,t=.15,hold=.1)],'vvpp',front=True,extra=rope)
-IN_,OUT_=('v',-6,13,6,8),('v',-10,10,-17,-2)
-st=lambda x,l,r,arm=OUT_,ly=0,ry=0,**o:K((x,HY+1),UP,arm,flip(arm),(l,FL-ly),(r,FL-ry),**o)
-M['Step touch']=Move([st(34,27,41,IN_,t=.22,hold=.06),st(43,27,57,ry=5,t=.22),st(50,33,67,t=.22,hold=.04),st(57,43,73,ly=5,t=.22),
-  st(66,59,73,IN_,t=.22,hold=.06),st(57,43,73,ly=5,t=.22),st(50,33,67,t=.22,hold=.04),st(43,27,57,ry=5,t=.22)],'vvpp',front=True)
 def steam(m,**o):                                           # the right knee comes up to the left elbow
     a=UP-9*m;l,r=ears(a-UP);e=T(a-UP,-3,14.5,0,-1)
     if m>0:l=e
