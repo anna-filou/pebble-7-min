@@ -290,7 +290,8 @@ def lift(u,**o):
     """0 standing, 1 down. The hips go back, so the dumbbells go straight up and down, close to the legs."""
     h=(54+20*u,HY+8.5*u**1.5);a=270-72*u;x,y=add(h,a,TORSO);q=(49,y+math.sqrt(29.3**2-(49-x)**2))
     return K(h,a,q,q,(54,FL),(54,FL),head=a+5*u,**o)
-M['Deadlifts']=Move([lift(0,t=.3,hold=.12),lift(.3,t=.22),lift(.7,t=.3),lift(1,t=.3,hold=.15),lift(.7,t=.22),lift(.3,t=.3)],'pppp',hands='d')
+lifts=[lift(0,t=.3,hold=.12),lift(.3,t=.22),lift(.7,t=.3),lift(1,t=.3,hold=.15),lift(.7,t=.22),lift(.3,t=.3)]
+M['Deadlifts']=Move(lifts,'pppp',hands='d')
 def chop(hip,torso,head,arm,left,right,l=1,bent=True,w=0,**o):
     """One pose from the video: the feet stay, the body tips over the right leg and comes up to the left, always with the same
     width. arm: direction from the shoulder. l: how long the arm looks. bent: the knees bend, to the right.
@@ -353,14 +354,12 @@ def sumo(u,**o):
     return K((50,FL-36.3+17.8*u),UP,('v',-3+u,14,7,27.5),('v',3-u,14,-7,27.5),(27,FL),(73,FL),**o)
 M['Sumo squats']=Move([sumo(0,t=.8,hold=.12),sumo(1,t=.75,hold=.15)],'vvpp',knee=1,front=True,bent=True,extra=two)
 
-# --- With an exercise band (a loop)
+# --- With a short exercise band (a loop)
 part=lambda a,b,u:(a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u)
 def legs(bone,u,**o):                                       # around both legs: bone 0 the thigh, 1 the calf; u: how far down it
     return lambda J,t:((),band(*(part(*J[l][bone:bone+2],u) for l in('nl','fl')),**o))
 hands=lambda J,t:((),band(J['na'][2],J['fa'][2],past=1,w=6)+[('dot',[J[l][2]],WA,0,0) for l in('na','fa')])   # the hands hold it
-M['Pull-aparts']=Move([wide(('v',-4,6,2,6),t=.6,hold=.12),wide(('v',-13.5,5,-26,12),t=.6,hold=.25)],'vvpp',front=True,extra=hands)
 M['External rotations']=Move([wide(('v',-3,14,2,13),t=.6,hold=.12),wide(('v',-3,14,-16,9),t=.6,hold=.25)],'vvpp',front=True,extra=hands)
-M['Pull-downs']=Move([wide(('v',-3,-14,-1,-28),t=.65,hold=.12),wide(('v',-11,10,-17,1),t=.65,hold=.25)],'vvpp',front=True,extra=hands)
 clasped=lambda h,nl,fl,**o:K(h,UP,CLASP,flip(CLASP),nl,fl,**o)
 def leg(h,s,knee,foot):                                     # from the front, s: -1 the left one. knee: how far out it is, and its y
     x,y=h[0]+6.6*s,h[1];return ('v',50+s*knee[0]-x,knee[1]-y,50+s*foot-x,FL-y)
@@ -379,4 +378,47 @@ def sr(u,m=0,**o):
     return clasped(h,*(up(s) if m==s else leg(h,s,(7.5+5*u,70+2*u),8) for s in(-1,1)),**o)
 M['Squat and leg raise']=Move([sr(1,t=.6,hold=.1),sr(0,t=.35),sr(0,-1,t=.35,hold=.15),sr(0,t=.6),sr(1,t=.6,hold=.1),sr(0,t=.35),sr(0,1,t=.35,hold=.15),sr(0,t=.6)],'vvvv',front=True,bent=True,extra=legs(1,.1))
 M['Leg openers']=Move([lie(R(-19),R(-21),t=.6,hold=.1),lie(R(-5),R(-38),t=.6,hold=.25)],'aaaa',extra=legs(0,.95))
+
+# --- With a long exercise band (a closed loop too, as the owner's: from the front, there is a line from hand to hand)
+SOLE=93.6
+def strand(*p,w=2.8):return [('line',list(p),w,1,1.3),('line',list(p),w,0,0)]
+holds=lambda J,*l:[('dot',[J[i][2]],WA,0,0) for i in l or ('na','fa')]        # the hands are over the band
+under=lambda x:strand((50-x,SOLE),(50+x,SOLE))
+def side(foot):                                             # from the side, both strands are one line, from the hands to the feet
+    return lambda J,t:((),strand(J['na'][2],(foot,SOLE))+holds(J,'na'))
+def ring(J,t):                                              # under the feet, up at both sides, and over the hands
+    a,b=J['na'][2],J['fa'][2]
+    return under(15)+strand(a,(35,SOLE))+strand(b,(65,SOLE)),strand((a[0],a[1]-2.5),(b[0],b[1]-2.5))+holds(J)
+def ends(J,t):                                              # standing on its middle, one end in each hand
+    return under(14)+band(J['na'][2],(35,SOLE-2),past=0,w=5.6)+band(J['fa'][2],(65,SOLE-2),past=0,w=5.6),holds(J)
+M['Band shoulder press']=Move([wide(('v',-10.5,9.5,-12,-4.5),t=.6,hold=.12),wide(('v',-6,-13.5,-9.5,-27),t=.6,hold=.2)],'vvpp',front=True,extra=ring)
+M['Band side raises']=Move([wide(('v',-4,14.5,-6,28),t=.4,hold=.12),wide(('v',-12,9,-24,17),t=.35),wide(('v',-15,0,-29,-1),t=.4,hold=.2),wide(('v',-12,9,-24,17),t=.35)],'vvpp',front=True,extra=ends)
+M['Band front raises']=Move([stand(R(112),t=.7,hold=.1),stand(R(180),t=.7,hold=.2)],'aapp',extra=side(45))
+apart=lambda q,**o:K((50,HY+1.6),UP,q,flip(q),(34,FL),(66,FL),**o)            # room for the band between the legs
+between=lambda J,t:((),under(10)+strand(J['na'][2],(42.8,SOLE))+strand(J['fa'][2],(57.2,SOLE))+holds(J))
+M['Band upright row']=Move([apart(('v',-5,14,7,27),t=.6,hold=.15),apart(('v',-14,-5,7,10),t=.6,hold=.2)],'vvpp',front=True,extra=between)
+def back(J,t):                                              # behind the back, from the heels
+    x,y=J['na'][2];return toes(J,t)[0]+strand((x,y),(max(61.5,x-1),max(y+4,24)),(58.5,SOLE)),holds(J,'na')
+M['Band triceps extensions']=Move([stand(('a',300,48),head=252,t=.65,hold=.12),stand(('a',294,290),head=252,t=.6,hold=.2)],'aapp',extra=back)
+M['Band bicep curls']=Move([stand(('a',92,112),t=.6,hold=.1),stand(('a',95,226),t=.6,hold=.15)],'aapp',extra=side(45))
+hinge=lambda q,**o:K((60,52.5),234,q,q,(56,FL),(56,FL),head=226,**o)
+M['Band bent-over row']=Move([hinge(R(90),t=.6,hold=.12),hinge(('a',20,128),t=.6,hold=.25)],'aapp',knee=1,extra=side(51))
+sit=lambda q,a,**o:K((67,84.5),a,q,q,R(180),R(180),**o)
+def soles(J,t):                                             # around the feet, which point up
+    x,y=J['nl'][2];return (),strand(J['na'][2],(x-3,y-7))+[('line',[(x-1,y),(x-1,y-12)],8.6,0,0)]+holds(J,'na')
+M['Band seated row']=Move([sit(('a',160,166),268,t=.6,hold=.12),sit(('a',42,186),277,t=.6,hold=.25)],'aaaa',extra=soles)
+M['Pull-aparts']=Move([wide(('v',-4,6,2,6),t=.6,hold=.12),wide(('v',-13.5,5,-26,12),t=.6,hold=.25)],'vvpp',front=True,extra=hands)
+M['Pull-downs']=Move([wide(('v',-3,-14,-1,-28),t=.65,hold=.12),wide(('v',-11,10,-17,1),t=.65,hold=.25)],'vvpp',front=True,extra=hands)
+RACK=('v',-7,11,-6,-1.5)                                    # hands at the shoulders
+def fs(u,**o):h=(50,FL-39+17*u);return K(h,UP,RACK,flip(RACK),*(leg(h,s,(10+9*u,70+2.5*u),13) for s in(-1,1)),**o)
+def outside(J,t):                                           # around the legs, on the outside of the knees
+    o=under(20)
+    for a,l,s in(('na','nl',-1),('fa','fl',1)):x,y=J[l][1];o+=strand(J[a][2],(50+s*max(20,abs(x-50)+8),y),(50+s*20.5,SOLE))
+    return o,strand(J['na'][2],J['fa'][2])+holds(J)
+M['Band front squats']=Move([fs(0,t=.8,hold=.12),fs(1,t=.75,hold=.15)],'vvvv',front=True,bent=True,extra=outside)
+lun=lambda y,**o:K((53,y),UP,('a',112,262),('a',112,262),(38,FL),(72,88.5),**o)
+M['Band lunges']=Move([lun(54,t=.65,hold=.1),lun(68.5,t=.65,hold=.15)],'aapp',knee=1,extra=side(35))
+M['Band deadlifts']=Move(lifts,'pppp',extra=side(47))
+bgm=lambda h,a,**o:K(h,a,('a',a-160,a+10),('a',a-160,a+10),(48,FL),(48,FL),**o)
+M['Band good mornings']=Move([bgm((48,HY),UP,t=.8,hold=.1),bgm((41,51),345,t=.8,hold=.2)],'aapp',knee=-1,extra=side(51))
 if __name__=='__main__':sheet(list(M)[18:])   # a check sheet, as in exercises.py

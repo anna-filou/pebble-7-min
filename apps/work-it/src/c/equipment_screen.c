@@ -14,7 +14,8 @@ static const struct {
 } s_equipment[] = {
   { "Dumbbells", EQUIPMENT_DUMBBELLS },
   { "Kettlebell", EQUIPMENT_KETTLEBELL },
-  { "Band", EQUIPMENT_BAND },
+  { "Short band", EQUIPMENT_SHORT_BAND },
+  { "Long band", EQUIPMENT_LONG_BAND },
 };
 
 static List s_list;
@@ -22,16 +23,18 @@ static List s_list;
 void equipment_screen_write(char *text, size_t size) {
   snprintf(text, size, "None");
   size_t length = 0;
-  int all = 0;
+  int count = 0;
   for (int i = 0; i < (int)ARRAY_LENGTH(s_equipment); i++) {
     if ((workouts_equipment() & s_equipment[i].bit) && length < size) {
       length += snprintf(text + length, size - length, "%s%s", length > 0 ? ", " : "",
                          s_equipment[i].name);
+      count++;
     }
-    all |= s_equipment[i].bit;
   }
-  if ((workouts_equipment() & all) == all) {  // the names of all don't fit on small screens
+  if (count == ARRAY_LENGTH(s_equipment)) {
     snprintf(text, size, "All");
+  } else if (count > 2) {  // more names don't fit
+    snprintf(text, size, "%d of %d", count, (int)ARRAY_LENGTH(s_equipment));
   }
 }
 

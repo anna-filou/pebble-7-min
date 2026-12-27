@@ -7,7 +7,7 @@
 # in 7-Minute Advanced. In the notes:
 #   sides   it has a left and a right side, two steps after each other
 #   jumps   both feet leave the floor. For a setting to leave those out, which comes later
-#   dumbbells, kettlebell, band   it needs them: only in random workouts if they are switched on
+#   dumbbells, kettlebell, short_band, long_band   it needs them: only in random workouts if they are switched on
 # design/exercises.md says how each one goes. The drawings are in
 # tools/mockup/exercises.py and more_exercises.py; one without a drawing shows only its name.
 
@@ -126,13 +126,26 @@ MORE=[
     ('Standing twists','CORE','kettlebell'),
     ('Sumo squats','LOWER_BODY','kettlebell'),
 
-    ('Pull-aparts','UPPER_BODY','band'),
-    ('External rotations','UPPER_BODY','band'),
-    ('Pull-downs','UPPER_BODY','band'),
-    ('Band squats','LOWER_BODY','band'),
-    ('Side taps','LOWER_BODY','band'),
-    ('Standing kickbacks','LOWER_BODY','sides band'),
-    ('Clam shells','LOWER_BODY','sides band'),
-    ('Squat and leg raise','LOWER_BODY','band'),
-    ('Leg openers','CORE','band'),
+    ('Pull-aparts','UPPER_BODY','long_band'),
+    ('External rotations','UPPER_BODY','short_band'),
+    ('Pull-downs','UPPER_BODY','long_band'),
+    ('Band squats','LOWER_BODY','short_band'),
+    ('Side taps','LOWER_BODY','short_band'),
+    ('Standing kickbacks','LOWER_BODY','sides short_band'),
+    ('Clam shells','LOWER_BODY','sides short_band'),
+    ('Squat and leg raise','LOWER_BODY','short_band'),
+    ('Leg openers','CORE','short_band'),
+
+    ('Band shoulder press','UPPER_BODY','long_band'),
+    ('Band side raises','UPPER_BODY','long_band'),
+    ('Band front raises','UPPER_BODY','long_band'),
+    ('Band upright row','UPPER_BODY','long_band'),
+    ('Band triceps extensions','UPPER_BODY','long_band'),
+    ('Band bicep curls','UPPER_BODY','long_band'),
+    ('Band bent-over row','UPPER_BODY','long_band'),
+    ('Band seated row','UPPER_BODY','long_band'),
+    ('Band front squats','LOWER_BODY','long_band'),
+    ('Band lunges','LOWER_BODY','sides long_band'),
+    ('Band deadlifts','LOWER_BODY','long_band'),
+    ('Band good mornings','LOWER_BODY','long_band'),
 ]

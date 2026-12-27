@@ -15,7 +15,8 @@ typedef enum {
 #define EQUIPMENT_NONE 0
 #define EQUIPMENT_DUMBBELLS 1
 #define EQUIPMENT_KETTLEBELL 2
-#define EQUIPMENT_BAND 4  // an exercise band that is a loop
+#define EQUIPMENT_SHORT_BAND 4  // exercise bands: a loop around the legs,
+#define EQUIPMENT_LONG_BAND 8   // and one to stand on, as long as the arms can stretch it
 
 #define MAX_RANDOM_STEPS 240  // 60 minutes of 15 seconds each, without rests
 

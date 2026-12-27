@@ -1,7 +1,7 @@
 # Exercises for Work It's random workouts
 
 All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
-chair, and those marked **Dumbbells**, **Kettlebell** or **Band** (a loop), which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
+chair, and those marked **Dumbbells**, **Kettlebell**, **Short band** (a loop around the legs) or **Long band** (a loop to stand on), which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
 those out comes later (the owner's idea).
@@ -36,9 +36,17 @@ those out comes later (the owner's idea).
 | One-arm press | From the shoulder straight up | Kettlebell, L/R |
 | Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell |
 | Halo | Both hands, in a circle around the head | Kettlebell |
-| Pull-aparts | Arms in front, pull it apart to the sides at chest height | Band |
-| External rotations | Elbows at the sides, turn the forearms outwards | Band |
-| Pull-downs | From overhead down to the chest, pulling it apart | Band |
+| Pull-aparts | Arms in front, pull it apart to the sides at chest height | Long band |
+| External rotations | Elbows at the sides, turn the forearms outwards | Short band |
+| Pull-downs | From overhead down to the chest, pulling it apart | Long band |
+| Band shoulder press | Under the feet, press it up from the shoulders | Long band |
+| Band side raises | Under the feet, straight arms out to the sides | Long band |
+| Band front raises | Under the feet, straight arms up to the front | Long band |
+| Band upright row | Under the feet, pull it up along the body, elbows high | Long band |
+| Band triceps extensions | Behind the back, straighten the arms above the head | Long band |
+| Band bicep curls | Under the feet, elbows at the sides | Long band |
+| Band bent-over row | Under the feet, leaning forward a little, pull it to the belly | Long band |
+| Band seated row | Around the feet, legs straight, pull it to the belly | Long band |
 
 ## Lower body
 
@@ -64,11 +72,15 @@ those out comes later (the owner's idea).
 | Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell, L/R |
 | Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell |
 | Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell |
-| Band squats | It is above the knees: push them apart | Band |
-| Side taps | It is below the knees: tap to the side, taking turns | Band |
-| Standing kickbacks | It is around the calves: one straight leg back | Band, L/R |
-| Clam shells | On the side, knees bent, lift the top knee | Band, L/R |
-| Squat and leg raise | Squat, stand up, one leg out to the side, taking turns | Band |
+| Short band squats | It is above the knees: push them apart | Short band |
+| Side taps | It is below the knees: tap to the side, taking turns | Short band |
+| Standing kickbacks | It is around the calves: one straight leg back | Short band, L/R |
+| Clam shells | On the side, knees bent, lift the top knee | Short band, L/R |
+| Squat and leg raise | Squat, stand up, one leg out to the side, taking turns | Short band |
+| Band front squats | Under the feet, around the outside of the legs, hands at the shoulders | Long band |
+| Band lunges | Under the front foot, hands at the shoulders | Long band, L/R |
+| Band deadlifts | Under the feet, hips back, straight arms | Long band |
+| Band good mornings | Under the feet and over the shoulders, bend forward from the hips | Long band |
 
 ## Core
 
@@ -92,7 +104,7 @@ those out comes later (the owner's idea).
 | Plank rows | In a push-up position, pull one up to the side, taking turns | Dumbbells |
 | Weighted sit-ups | Straight arms up all the time | Kettlebell |
 | Standing twists | Straight arms in front, turn from side to side | Kettlebell |
-| Leg openers | On the back, legs just off the floor, open and close them | Band |
+| Leg openers | On the back, legs just off the floor, open and close them | Short band |
 
 ## Cardio
 
@@ -161,10 +173,10 @@ or small variations.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.
 - An L/R exercise counts as two, and its sides follow each other.
-- Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell" or "Band" is on (a row before the workout, and on the
+- Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell", "Short band" or "Long band" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 109 figures take 135 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 121 figures take 147 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

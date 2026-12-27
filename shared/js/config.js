@@ -114,7 +114,8 @@ function durationSection(app) {
 var EQUIPMENT = [
   { key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 },
   { key: 'KETTLEBELL', label: 'Kettlebell', bit: 2 },
-  { key: 'BAND', label: 'Exercise band (loop)', bit: 4 }
+  { key: 'SHORT_BAND', label: 'Short band', bit: 4 },
+  { key: 'LONG_BAND', label: 'Long band', bit: 8 }
 ];
 
 function equipmentSection() {

@@ -109,5 +109,17 @@ module.exports = [
   { name: 'Standing kickbacks', sides: true },
   { name: 'Clam shells', sides: true },
   { name: 'Squat and leg raise', sides: false },
-  { name: 'Leg openers', sides: false }
+  { name: 'Leg openers', sides: false },
+  { name: 'Band shoulder press', sides: false },
+  { name: 'Band side raises', sides: false },
+  { name: 'Band front raises', sides: false },
+  { name: 'Band upright row', sides: false },
+  { name: 'Band triceps extensions', sides: false },
+  { name: 'Band bicep curls', sides: false },
+  { name: 'Band bent-over row', sides: false },
+  { name: 'Band seated row', sides: false },
+  { name: 'Band front squats', sides: false },
+  { name: 'Band lunges', sides: true },
+  { name: 'Band deadlifts', sides: false },
+  { name: 'Band good mornings', sides: false }
 ];

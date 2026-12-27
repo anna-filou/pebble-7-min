@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.12.0",
+  "version": "0.13.0",
   "keywords": [
     "pebble-app"
   ],
@@ -619,6 +619,66 @@
           "type": "raw",
           "name": "FIGURE_LEG_OPENERS",
           "file": "figures/leg_openers.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_SHOULDER_PRESS",
+          "file": "figures/band_shoulder_press.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_SIDE_RAISES",
+          "file": "figures/band_side_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_FRONT_RAISES",
+          "file": "figures/band_front_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_UPRIGHT_ROW",
+          "file": "figures/band_upright_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_TRICEPS_EXTENSIONS",
+          "file": "figures/band_triceps_extensions.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_BICEP_CURLS",
+          "file": "figures/band_bicep_curls.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_BENT_OVER_ROW",
+          "file": "figures/band_bent_over_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_SEATED_ROW",
+          "file": "figures/band_seated_row.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_FRONT_SQUATS",
+          "file": "figures/band_front_squats.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_LUNGES",
+          "file": "figures/band_lunges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_DEADLIFTS",
+          "file": "figures/band_deadlifts.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_GOOD_MORNINGS",
+          "file": "figures/band_good_mornings.bin"
         }
       ]
     }
