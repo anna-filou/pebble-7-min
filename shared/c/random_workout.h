@@ -31,16 +31,13 @@ typedef struct {
 
 const char *random_workout_name(WorkoutType type);
 
-// How many exercises come closest to a number of minutes, with a rest between them.
-int random_workout_count(int minutes, int exercise_seconds, int rest_seconds);
-
-// Fills all MAX_RANDOM_STEPS steps with rand(), and returns how many of them take as long as "count"
-// exercises. The ones after that are spares, for when an exercise is skipped. An exercise with two sides takes two steps, left and right:
+// Fills all MAX_RANDOM_STEPS steps with rand(). A workout uses as many as it needs, and the ones
+// after that are spares, for when an exercise is skipped. An exercise with two sides takes two steps, left and right:
 // each half as long, or as long as another exercise if it is a stretch.
 // None comes back before all of its type have been used. "equipment" is what there is; exercises
 // that need something else are left out. Without bodyweight exercises, full body leaves out the
 // types that have no others. One type alone uses them anyway if it has fewer than two others.
-int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps);
+void random_workout_choose(WorkoutType type, int equipment, RandomStep *steps);
 
 // All equipment that exercises of a type can use.
 int random_workout_equipment(WorkoutType type);

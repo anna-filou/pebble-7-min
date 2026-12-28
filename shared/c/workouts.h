@@ -19,7 +19,7 @@ typedef struct {
   uint16_t seconds;
   uint8_t side;                // on the right side, the figure faces the other way
   bool long_rest;              // the rest before it can be a long one
-  bool skipped;                // so it doesn't count for the next long rest
+  bool skipped;                // with the button, so it doesn't count
 } Exercise;
 
 typedef struct {
@@ -53,8 +53,13 @@ void workouts_get_info(int workout, WorkoutInfo *info);
 // WORKOUT_RANDOM has other exercises each time, and spares after them, for when one is skipped:
 // "with_spares" is how many there are then.
 int workouts_get_exercises(int workout, Exercise *exercises, int *with_spares);
+// Whether they are the left and the right side of one exercise.
+bool workouts_is_other_side(const Exercise *exercise, const Exercise *before);
 // Places the long rests again, after exercises were skipped.
 void workouts_mark_long_rests(Exercise *exercises, int count);
+// If this place has the left side of an exercise, puts a later one without sides there instead. For
+// the end of a random workout, when there is only time for one side.
+void workouts_avoid_sides(Exercise *exercises, int at, int count);
 // The name as shown, with its side ("Side plank, left"), in NAME_BYTES bytes.
 void workouts_write_name(const Exercise *exercise, char *name);
 

@@ -16,8 +16,9 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 - The watch counts the end of an exercise down: a short buzz 2 seconds before, another 1 second
   before, and a long one at the end. It buzzes twice when the next exercise starts.
 - DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
-  the next one, then to that exercise, and so on. In a random workout, skipping an exercise doesn't
-  make it shorter: another one comes at the end instead.
+  the next one, then to that exercise, and so on. DOWN on the left side of an exercise
+  skips the right side too. In a random workout, skipping doesn't make it shorter: another exercise
+  comes at the end instead.
 - SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the workout. During a
   pause, icons beside the buttons show what they do.
 - At each change, the backlight comes on for a moment, as with a flick of the wrist. The
@@ -27,8 +28,8 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 
 - **Random workout:** pick full body, upper body, lower body, core, cardio or stretching, and then 5 to
   60 minutes. The exercises are different each time, and none comes back before all of its type have
-  been used. Exercises with a left and a right side take two turns. The workout ends as close to the
-  minutes as whole exercises allow. Under "Equipment", dumbbells, a kettlebell, a short and a long exercise band can be
+  been used. Exercises with a left and a right side take two turns. The workout ends with the
+  exercise that makes the minutes full. Under "Equipment", dumbbells, a kettlebell, a short and a long exercise band can be
   switched on: their exercises (32, 23, 7 and 14) are then mixed in with the upper body, lower body and core ones.
   Switch "Bodyweight" off there to get only exercises with your equipment.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,

@@ -26,8 +26,9 @@
 // SELECT pauses, and so does BACK, so one wrong press doesn't end a workout; while paused,
 // BACK leaves. The action bar is black, or white beside a black frame, to stand apart from it.
 //
-// In a random workout, skipping an exercise doesn't make the workout shorter: another one comes at
-// the end instead. Going back takes it away again.
+// DOWN during the left side of an exercise skips the right side too. In a random workout, skipping
+// an exercise doesn't make the workout shorter: another one comes at the end instead. Going back
+// takes it away again.
 //
 // The watch counts the end of an exercise down: a mild buzz 2 seconds before, another 1 second
 // before, and a strong one at the end.
@@ -37,7 +38,6 @@
 
 #include "workout_screen.h"
 
-#include <limits.h>
 #include <pebble.h>
 
 #include "app_config.h"
@@ -96,6 +96,7 @@
 #define LEFT_SPACE (LARGE ? 5 : 3)       // between the figure and the digits
 #define LEFT_FONT_TOP (LARGE ? 10 : 7)   // empty space above the digits in the font
 
+#define BUZZ_MS 2000                     // before the end of an exercise: the first buzz
 #define REDRAW_MS 62                     // 16 times a second, as the figures
 
 // ---------------------------------------------------------------------------
@@ -114,9 +115,8 @@ static int s_workout;
 static Exercise s_exercises[MAX_EXERCISES];
 static char s_name[NAME_BYTES + 12];    // of the exercise that is shown
 static int s_count;
-static int s_with_spares;      // the ones after s_count can take the place of skipped ones
-static int s_wished;           // how many seconds the whole workout should take
-static uint32_t s_spent;       // the time in all parts before this one, in milliseconds
+static int s_all;              // with the spares, which can take the place of skipped ones
+static int s_wished;           // how many seconds of exercise a random workout should have
 
 static int s_index;            // the exercise now, or the next one during a rest
 static bool s_resting;
@@ -237,17 +237,13 @@ static int prv_seconds_left(void) {
   return seconds;
 }
 
-static bool prv_has_spares(void) {
-  return s_with_spares > 0;
-}
-
+// Without the skipped exercises.
 static int prv_seconds_in_all(void) {
-  if (prv_has_spares()) {
-    return (s_spent + s_elapsed) / 1000 + prv_seconds_left();  // the list may have changed
-  }
-  int seconds = s_exercises[0].seconds;
-  for (int i = 1; i < s_count; i++) {
-    seconds += workouts_rest_before(&s_exercises[i]) + s_exercises[i].seconds;
+  int seconds = 0;
+  for (int i = 0; i < s_count; i++) {
+    if (!s_exercises[i].skipped) {
+      seconds += (i > 0 ? workouts_rest_before(&s_exercises[i]) : 0) + s_exercises[i].seconds;
+    }
   }
   return seconds;
 }
@@ -622,7 +618,7 @@ static void prv_update(Animation *animation, const AnimationProgress progress) {
   const uint32_t before = s_elapsed;
   s_elapsed = s_start + (uint32_t)((uint64_t)(s_duration - s_start) * progress /
                                    ANIMATION_NORMALIZED_MAX);
-  if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
+  if (!s_resting && (prv_passed(before, BUZZ_MS) || prv_passed(before, 1000))) {
     prv_buzz_mildly();
   }
   if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
@@ -720,7 +716,6 @@ static void prv_show(void) {
 // Starts the rest before an exercise, or its work. While paused, it only shows it.
 static void prv_begin(int index, bool resting) {
   prv_stop();
-  s_spent += s_elapsed;
   s_index = index;
   const int rest = resting ? workouts_rest_before(&s_exercises[index]) : 0;
   s_resting = rest > 0;
@@ -730,35 +725,25 @@ static void prv_begin(int index, bool resting) {
   prv_show();
 }
 
-// Moves the end of the workout, so that it still takes as long as it should when it goes on with
-// this part. After an exercise is skipped, that is one exercise later.
-static void prv_move_end(int index, bool resting) {
-  int seconds = (s_spent + s_elapsed + 500) / 1000;
-  // It can end right here if the part that comes would be a new exercise, but not between two sides.
-  const bool can_end = resting && index > s_index && s_exercises[s_index].side != SIDE_LEFT;
-  int least_off = can_end ? abs(s_wished - seconds) : INT_MAX;
-  s_count = index;
-  for (int i = index; i < s_with_spares; i++) {
-    seconds += (i > index || resting ? workouts_rest_before(&s_exercises[i]) : 0) +
-               s_exercises[i].seconds;
-    const int off = abs(s_wished - seconds);
-    if (s_exercises[i].side != SIDE_LEFT && off <= least_off) {
-      s_count = i + 1;
-      least_off = off;
-    }
-  }
+// Whether this exercise is the right side of the one before it.
+static bool prv_is_other_side(int index) {
+  return index > 0 && index < s_all &&
+         workouts_is_other_side(&s_exercises[index], &s_exercises[index - 1]);
 }
 
-// Marks the exercise that is left now as skipped if less than half of it is done. The ones that
-// come (again) aren't.
-static void prv_mark_skipped(int index) {
-  if (!s_resting) {
-    s_exercises[s_index].skipped = 2 * s_elapsed < s_duration;
+// Moves the end of a random workout, so that it has as many seconds of exercise as at first,
+// without the skipped ones.
+static void prv_move_end(void) {
+  int seconds = 0;
+  for (s_count = 0; s_count < s_all && seconds < s_wished; s_count++) {
+    if (seconds + s_exercises[s_count].seconds >= s_wished) {
+      workouts_avoid_sides(s_exercises, s_count, s_all);
+    }
+    seconds += s_exercises[s_count].skipped ? 0 : s_exercises[s_count].seconds;
   }
-  for (int i = index; i < s_with_spares; i++) {
-    s_exercises[i].skipped = false;
+  if (prv_is_other_side(s_count)) {
+    s_count++;
   }
-  workouts_mark_long_rests(s_exercises, s_with_spares);
 }
 
 // Goes to the next part or the one before. After the last one, the workout is done; before
@@ -767,16 +752,27 @@ static void prv_step(bool ahead) {
   int index = s_index;
   bool resting = false;
   if (ahead && !s_resting) {
-    index++;
+    // An exercise counts as done once it buzzes for the end. If the left side is skipped, so is
+    // the right one. Not in 7 Min Workout, which stays as it is.
+    const bool skipped = ALL_WORKOUTS && s_duration - s_elapsed > BUZZ_MS;
+    do {
+      s_exercises[index++].skipped = skipped;
+    } while (skipped && prv_is_other_side(index));
     resting = true;
   } else if (!ahead && !s_resting && index > 0 && workouts_rest_before(&s_exercises[index]) > 0) {
     resting = true;
   } else if (!ahead && index > 0) {
     index--;
+    if (prv_is_other_side(index) && s_exercises[index - 1].skipped) {
+      index--;  // both were skipped at once
+    }
   }
-  if (prv_has_spares()) {
-    prv_mark_skipped(index);
-    prv_move_end(index, resting);
+  for (int i = index; i < s_all; i++) {
+    s_exercises[i].skipped = false;
+  }
+  if (s_workout == WORKOUT_RANDOM) {
+    workouts_mark_long_rests(s_exercises, s_all);
+    prv_move_end();
   }
   if (index < s_count) {
     prv_begin(index, resting);
@@ -868,13 +864,12 @@ static void prv_paused_clicks(void *context) {
 // ---------------------------------------------------------------------------
 
 static void prv_read_workout(void) {
-  int all;
-  s_count = workouts_get_exercises(s_workout, s_exercises, &all);
-  s_with_spares = 0;
-  s_spent = 0;
+  s_count = workouts_get_exercises(s_workout, s_exercises, &s_all);
   s_duration = 1000 * s_exercises[0].seconds;
-  s_wished = prv_seconds_in_all();
-  s_with_spares = all > s_count ? all : 0;
+  s_wished = 0;
+  for (int i = 0; i < s_count; i++) {
+    s_wished += s_exercises[i].seconds;
+  }
 }
 
 static void prv_load(Window *window) {

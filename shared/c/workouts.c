@@ -219,6 +219,11 @@ int workouts_rest_before(const Exercise *exercise) {
   return workouts_rest_is_long(exercise) ? s_durations.long_rest : s_durations.rest;
 }
 
+bool workouts_is_other_side(const Exercise *exercise, const Exercise *before) {
+  return before->side == SIDE_LEFT && exercise->side == SIDE_RIGHT &&
+         exercise->name == before->name;
+}
+
 // Marks the exercises that come after a long rest. Call it for each exercise of a workout, in
 // order, with the one before it (NULL for the first). "done" counts between the calls.
 static void prv_mark_long_rest(Exercise *exercise, const Exercise *before, int *done) {
@@ -228,8 +233,7 @@ static void prv_mark_long_rest(Exercise *exercise, const Exercise *before, int *
     return;
   }
   // Two sides are one exercise, without a long rest between them.
-  if (before->side == SIDE_LEFT && exercise->side == SIDE_RIGHT &&
-      exercise->name == before->name) {
+  if (workouts_is_other_side(exercise, before)) {
     return;
   }
   *done += before->skipped ? 0 : 1;
@@ -243,6 +247,23 @@ void workouts_mark_long_rests(Exercise *exercises, int count) {
   int done;
   for (int i = 0; i < count; i++) {
     prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
+  }
+}
+
+void workouts_avoid_sides(Exercise *exercises, int at, int count) {
+  if (exercises[at].side != SIDE_LEFT) {
+    return;
+  }
+  for (int i = at + 2; i + 1 < count; i++) {
+    // Never the same one twice in a row, neither here nor where it is taken away.
+    if (exercises[i].side == SIDE_NONE && exercises[i - 1].name != exercises[i + 1].name &&
+        (at == 0 || exercises[i].name != exercises[at - 1].name)) {
+      const Exercise found = exercises[i];
+      memmove(&exercises[at + 1], &exercises[at], (i - at) * sizeof(Exercise));
+      exercises[at] = found;
+      workouts_mark_long_rests(exercises, count);
+      return;
+    }
   }
 }
 
@@ -272,26 +293,25 @@ int workouts_random_minutes(void) {
 
 static int prv_choose_exercises(Exercise *exercises) {
   static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
-  random_workout_choose(
-      s_random_type, s_equipment,
-      random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest), steps);
-  // Long rests take time too, so it ends at the exercise that comes closest to the minutes.
-  int count = 0;
-  int least_off = 60 * s_random_minutes;
-  int seconds = 0;
-  int done;
+  random_workout_choose(s_random_type, s_equipment, steps);
   for (int i = 0; i < MAX_RANDOM_STEPS; i++) {
     prv_set_known(&exercises[i], steps[i].id, steps[i].side);
     exercises[i].seconds = s_durations.exercise / (steps[i].half ? 2 : 1);
-    prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
-    seconds += exercises[i].seconds + (i > 0 ? workouts_rest_before(&exercises[i]) : 0);
-    const int off = abs(60 * s_random_minutes - seconds);
-    if (exercises[i].side != SIDE_LEFT && (count == 0 || off <= least_off)) {
-      count = i + 1;
-      least_off = off;
+  }
+  workouts_mark_long_rests(exercises, MAX_RANDOM_STEPS);
+  // It ends with the exercise that makes the minutes full.
+  int seconds = 0;
+  for (int i = 0; i < MAX_RANDOM_STEPS; i++) {
+    seconds += i > 0 ? workouts_rest_before(&exercises[i]) : 0;
+    if (seconds + exercises[i].seconds >= 60 * s_random_minutes) {
+      workouts_avoid_sides(exercises, i, MAX_RANDOM_STEPS);
+    }
+    seconds += exercises[i].seconds;
+    if (seconds >= 60 * s_random_minutes && exercises[i].side != SIDE_LEFT) {
+      return i + 1;
     }
   }
-  return count;
+  return MAX_RANDOM_STEPS;
 }
 
 bool workouts_can_have_long_rests(int workout) {

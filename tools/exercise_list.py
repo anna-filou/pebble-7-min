@@ -7,7 +7,7 @@
 # (name, type, notes). The type is where random workouts use it; NONE is for the ones that are only
 # in 7-Minute Advanced. In the notes:
 #   sides   it has a left and a right side, two steps after each other
-#   jumps   both feet leave the floor. For a setting to leave those out, which comes later
+#   jumps   both feet leave the floor. For a setting to leave those out, an idea for later (notes/ideas.md)
 #   dumbbells, kettlebell, short_band, long_band   it needs them: only in random workouts if they are switched on
 #           (with two of them, either will do, whichever the figure shows)
 # design/exercises.md says how each one goes. The drawings are in

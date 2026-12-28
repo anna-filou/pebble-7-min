@@ -4,7 +4,7 @@ All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment exce
 chair, and those marked **Dumbbells**, **Kettlebell**, **Short band** (a loop around the legs) or **Long band** (a loop to stand on), which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
-those out comes later (the owner's idea).
+those out is an idea for later (`notes/ideas.md`).
 
 "Full body" has no list: it takes turns between upper body, lower body, core and cardio.
 
