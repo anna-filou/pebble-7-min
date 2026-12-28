@@ -12,6 +12,7 @@ static const struct {
   const char *name;
   int bit;
 } s_equipment[] = {
+  { "Bodyweight", EQUIPMENT_NO_BODYWEIGHT },  // the switch is on without the bit
   { "Dumbbells", EQUIPMENT_DUMBBELLS },
   { "Kettlebell", EQUIPMENT_KETTLEBELL },
   { "Short band", EQUIPMENT_SHORT_BAND },
@@ -20,12 +21,17 @@ static const struct {
 
 static List s_list;
 
+static bool prv_is_on(int i) {
+  const bool has_bit = workouts_equipment() & s_equipment[i].bit;
+  return s_equipment[i].bit == EQUIPMENT_NO_BODYWEIGHT ? !has_bit : has_bit;
+}
+
 void equipment_screen_write(char *text, size_t size) {
-  snprintf(text, size, "None");
+  text[0] = '\0';
   size_t length = 0;
   int count = 0;
   for (int i = 0; i < (int)ARRAY_LENGTH(s_equipment); i++) {
-    if ((workouts_equipment() & s_equipment[i].bit) && length < size) {
+    if (prv_is_on(i) && length < size) {
       length += snprintf(text + length, size - length, "%s%s", length > 0 ? ", " : "",
                          s_equipment[i].name);
       count++;
@@ -76,7 +82,7 @@ static void prv_draw_header(GContext *ctx, const Layer *cell, uint16_t section, 
 
 static void prv_draw_row(GContext *ctx, const Layer *cell, MenuIndex *index, void *context) {
   menu_cell_basic_draw(ctx, cell, s_equipment[index->row].name, NULL, NULL);
-  prv_draw_box(ctx, cell, workouts_equipment() & s_equipment[index->row].bit);
+  prv_draw_box(ctx, cell, prv_is_on(index->row));
 }
 
 static void prv_select(MenuLayer *menu, MenuIndex *index, void *context) {

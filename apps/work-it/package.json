@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.13.2",
+  "version": "0.14.0",
   "keywords": [
     "pebble-app"
   ],
@@ -669,6 +669,11 @@
           "type": "raw",
           "name": "FIGURE_BAND_GOOD_MORNINGS",
           "file": "figures/band_good_mornings.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_RUSSIAN_TWISTS",
+          "file": "figures/weighted_russian_twists.bin"
         }
       ]
     }

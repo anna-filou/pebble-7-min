@@ -21,23 +21,44 @@ typedef struct {
 static const Known s_known[] = { CLASSIC_EXERCISES(AS_KNOWN) MORE_EXERCISES(AS_KNOWN) };
 #define KNOWN_COUNT ((int)(sizeof(s_known) / sizeof(s_known[0])))
 
+static bool fits(const Known *known, int equipment) {
+  return known->equipment == EQUIPMENT_NONE ? !(equipment & EQUIPMENT_NO_BODYWEIGHT)
+                                            : (known->equipment & equipment) != 0;
+}
+
+// Whether a type has at least "least" exercises, not counting the ones with two sides
+static bool has(int type, int equipment, int least) {
+  for (int i = 0; i < KNOWN_COUNT; i++) {
+    least -= s_known[i].type == type && !s_known[i].sides && fits(&s_known[i], equipment);
+  }
+  return least <= 0;
+}
+
 static void check(int type, int equipment, int count) {
   RandomStep steps[MAX_RANDOM_STEPS + 1];
   memset(steps, 0xEE, sizeof(steps));
   random_workout_choose(type, equipment, count, steps);
   assert(steps[count].id == 0xEE);  // nothing past the end
 
+  if (type != FULL_BODY && !has(type, equipment, 2)) {
+    equipment &= ~EQUIPMENT_NO_BODYWEIGHT;  // too few others
+  }
+
   int times[KNOWN_COUNT] = { 0 };
   int previous_type = -1;
   for (int i = 0; i < count; i++) {
     const Known *known = &s_known[steps[i].id];
     assert(steps[i].id < KNOWN_COUNT);
-    assert(!(known->equipment & ~equipment));  // nothing that isn't there
+    assert(fits(known, equipment));  // nothing that isn't there
     // The type; full body takes turns between four
     assert(type == FULL_BODY ? known->type >= UPPER_BODY && known->type <= CARDIO
                              : known->type == type);
     if (type == FULL_BODY && previous_type >= 0) {
-      assert(known->type == (previous_type == CARDIO ? UPPER_BODY : previous_type + 1));
+      int next = previous_type;
+      do {
+        next = next == CARDIO ? UPPER_BODY : next + 1;
+      } while (!has(next, equipment, 1));
+      assert(known->type == next);
     }
     previous_type = known->type;
     // Never the same one twice in a row
@@ -47,7 +68,7 @@ static void check(int type, int equipment, int count) {
     // sides may not fit any more)
     if (i + 2 < count) {
       for (int other = 0; other < KNOWN_COUNT; other++) {
-        assert(s_known[other].type != known->type || (s_known[other].equipment & ~equipment) ||
+        assert(s_known[other].type != known->type || !fits(&s_known[other], equipment) ||
                times[other] >= times[steps[i].id]);
       }
     }
@@ -74,7 +95,9 @@ int main(void) {
   for (int round = 0; round < 3000; round++) {
     for (int type = FULL_BODY; type < TYPE_COUNT; type++) {
       // every combination
-      check(type, round % 16, 1 + rand() % MAX_RANDOM_STEPS);
+      if (round % 32 != EQUIPMENT_NO_BODYWEIGHT) {  // the watch and the phone don't allow it alone
+        check(type, round % 32, 1 + rand() % MAX_RANDOM_STEPS);
+      }
     }
   }
 
@@ -85,10 +108,16 @@ int main(void) {
   assert(random_workout_equipment(CARDIO) == EQUIPMENT_NONE);
   assert(random_workout_equipment(STRETCHING) == EQUIPMENT_NONE);
 
+  // Without bodyweight exercises, there is enough for these
+  assert(has(UPPER_BODY, EQUIPMENT_DUMBBELLS | EQUIPMENT_NO_BODYWEIGHT, 5));
+  assert(has(LOWER_BODY, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 5));
+  assert(has(CORE, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 3));
+  assert(!has(CARDIO, EQUIPMENT_NO_BODYWEIGHT | all_equipment, 1));
+
   // One of each, to read
   for (int type = FULL_BODY; type < TYPE_COUNT; type++) {
     RandomStep steps[17];
-    random_workout_choose(type, EQUIPMENT_LONG_BAND, 17, steps);
+    random_workout_choose(type, EQUIPMENT_DUMBBELLS | EQUIPMENT_NO_BODYWEIGHT, 17, steps);
     printf("%s:", random_workout_name(type));
     for (int i = 0; i < 17; i++) {
       printf(" %s%s;", s_known[steps[i].id].name, steps[i].side == SIDE_LEFT ? " (L)" :

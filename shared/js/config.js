@@ -110,8 +110,10 @@ function durationSection(app) {
 }
 
 // What the random workouts can use. phone.js adds the bits of the ones that are switched on, and
-// the watch gets that number (EQUIPMENT_... in random_workout.h).
+// the watch gets that number (EQUIPMENT_... in random_workout.h). Bodyweight is the other way
+// round: its bit means that it is off.
 var EQUIPMENT = [
+  { key: 'BODYWEIGHT', label: 'Bodyweight', bit: 16, bitWhenOff: true },
   { key: 'DUMBBELLS', label: 'Dumbbells', bit: 1 },
   { key: 'KETTLEBELL', label: 'Kettlebell', bit: 2 },
   { key: 'SHORT_BAND', label: 'Short band', bit: 4 },

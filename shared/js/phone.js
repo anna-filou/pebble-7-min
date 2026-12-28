@@ -109,7 +109,8 @@ module.exports = function(Clay, app) {
       MOVE_PAUSED: settings.movePaused
     };
     makeConfig.EQUIPMENT.forEach(function(equipment) {
-      values[equipment.key] = Boolean(settings.equipment & equipment.bit);
+      values[equipment.key] = Boolean(settings.equipment & equipment.bit) !==
+        Boolean(equipment.bitWhenOff);
     });
     for (var i = 0; i < custom.MAX_WORKOUTS; i++) {
       var workout = settings.workouts[i] || { name: '', exercises: '' };
@@ -144,8 +145,12 @@ module.exports = function(Clay, app) {
     }
     var equipmentBits = 0;
     makeConfig.EQUIPMENT.forEach(function(equipment) {
-      equipmentBits += value(equipment.key) ? equipment.bit : 0;
+      equipmentBits += Boolean(value(equipment.key)) !== Boolean(equipment.bitWhenOff) ?
+        equipment.bit : 0;
     });
+    if (equipmentBits === 16) {  // everything is off: then there are only the bodyweight exercises
+      equipmentBits = 0;
+    }
     var rest = parseInt(value('REST'), 10);
     var longRest = parseInt(value('LONG_REST'), 10);
     var clock = parseInt(value('CLOCK'), 10);

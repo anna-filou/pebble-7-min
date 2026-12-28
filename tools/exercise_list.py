@@ -9,6 +9,7 @@
 #   sides   it has a left and a right side, two steps after each other
 #   jumps   both feet leave the floor. For a setting to leave those out, which comes later
 #   dumbbells, kettlebell, short_band, long_band   it needs them: only in random workouts if they are switched on
+#           (with two of them, either will do, whichever the figure shows)
 # design/exercises.md says how each one goes. The drawings are in
 # tools/mockup/exercises.py and more_exercises.py; one without a drawing shows only its name.
 
@@ -104,26 +105,26 @@ MORE=[
     ('Bicep curls','UPPER_BODY','dumbbells'),
     ('Overhead press','UPPER_BODY','dumbbells'),
     ('Side raises','UPPER_BODY','dumbbells'),
-    ('Front raises','UPPER_BODY','dumbbells'),
+    ('Front raises','UPPER_BODY','dumbbells kettlebell'),
     ('Bent-over flys','UPPER_BODY','dumbbells'),
     ('Triceps kickbacks','UPPER_BODY','dumbbells'),
-    ('Triceps extensions','UPPER_BODY','dumbbells'),
+    ('Triceps extensions','UPPER_BODY','dumbbells kettlebell'),
     ('Floor press','UPPER_BODY','dumbbells'),
-    ('Goblet squats','LOWER_BODY','dumbbells'),
-    ('Deadlifts','LOWER_BODY','dumbbells'),
-    ('Wood chops','CORE','sides dumbbells'),
+    ('Goblet squats','LOWER_BODY','dumbbells kettlebell'),
+    ('Deadlifts','LOWER_BODY','dumbbells kettlebell'),
+    ('Wood chops','CORE','sides dumbbells kettlebell'),
     ('Plank rows','CORE','dumbbells'),
 
-    ('One-arm row','UPPER_BODY','sides kettlebell'),
-    ('One-arm press','UPPER_BODY','sides kettlebell'),
-    ('Upright row','UPPER_BODY','kettlebell'),
-    ('Halo','UPPER_BODY','kettlebell'),
+    ('One-arm row','UPPER_BODY','sides dumbbells kettlebell'),
+    ('One-arm press','UPPER_BODY','sides dumbbells kettlebell'),
+    ('Upright row','UPPER_BODY','dumbbells kettlebell'),
+    ('Halo','UPPER_BODY','dumbbells kettlebell'),
     ('Kettlebell swings','LOWER_BODY','kettlebell'),
-    ('Single leg deadlifts','LOWER_BODY','sides kettlebell'),
-    ('Thrusters','LOWER_BODY','kettlebell'),
-    ('Weighted sit-ups','CORE','kettlebell'),
-    ('Standing twists','CORE','kettlebell'),
-    ('Sumo squats','LOWER_BODY','kettlebell'),
+    ('Single leg deadlifts','LOWER_BODY','sides dumbbells kettlebell'),
+    ('Thrusters','LOWER_BODY','dumbbells kettlebell'),
+    ('Weighted sit-ups','CORE','dumbbells kettlebell'),
+    ('Standing twists','CORE','dumbbells kettlebell'),
+    ('Sumo squats','LOWER_BODY','dumbbells kettlebell'),
 
     ('Pull-aparts','UPPER_BODY','long_band'),
     ('External rotations','UPPER_BODY','short_band'),
@@ -147,4 +148,6 @@ MORE=[
     ('Band lunges','LOWER_BODY','sides long_band'),
     ('Band deadlifts','LOWER_BODY','long_band'),
     ('Band good mornings','LOWER_BODY','long_band'),
+
+    ('Weighted Russian twists','CORE','dumbbells kettlebell'),
 ]

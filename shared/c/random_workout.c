@@ -41,6 +41,21 @@ int random_workout_equipment(WorkoutType type) {
   return equipment;
 }
 
+static bool prv_fits(int i, int equipment) {
+  return s_choices[i].equipment == EQUIPMENT_NONE ? !(equipment & EQUIPMENT_NO_BODYWEIGHT)
+                                                  : (s_choices[i].equipment & equipment) != 0;
+}
+
+// How many exercises of a type fit, without the ones with two sides: at the end of a workout,
+// there may be no room for those.
+static int prv_count_fitting(WorkoutType type, int equipment) {
+  int count = 0;
+  for (int i = 0; i < CHOICE_COUNT; i++) {
+    count += s_choices[i].type == type && !s_choices[i].sides && prv_fits(i, equipment);
+  }
+  return count;
+}
+
 void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
   unsigned char times[CHOICE_COUNT];  // how often each has been used
   int last[CHOICE_COUNT];             // the step where it was used last
@@ -49,11 +64,20 @@ void random_workout_choose(WorkoutType type, int equipment, int count, RandomSte
     last[i] = -WISHED_GAP;
   }
 
+  if (type != FULL_BODY && prv_count_fitting(type, equipment) < 2) {
+    equipment &= ~EQUIPMENT_NO_BODYWEIGHT;
+  }
+
   int turn = rand() % 4;
   for (int at = 0; at < count;) {
-    const int now = type == FULL_BODY ? UPPER_BODY + turn++ % 4 : (int)type;
+    int now = type;
+    if (type == FULL_BODY) {
+      do {
+        now = UPPER_BODY + turn++ % 4;
+      } while (prv_count_fitting(now, equipment) == 0);
+    }
     // At the end, there may be no room for both sides.
-    #define POSSIBLE(i) (s_choices[i].type == now && !(s_choices[i].equipment & ~equipment) && \
+    #define POSSIBLE(i) (s_choices[i].type == now && prv_fits(i, equipment) && \
                          (!s_choices[i].sides || at + 2 <= count))
 
     int fewest = 255;

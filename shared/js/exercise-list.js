@@ -119,5 +119,6 @@ module.exports = [
   { name: 'Band front squats', sides: false },
   { name: 'Band lunges', sides: true },
   { name: 'Band deadlifts', sides: false },
-  { name: 'Band good mornings', sides: false }
+  { name: 'Band good mornings', sides: false },
+  { name: 'Weighted Russian twists', sides: false }
 ];

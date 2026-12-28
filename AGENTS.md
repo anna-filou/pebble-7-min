@@ -195,11 +195,17 @@ its artwork.
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
 - Equipment (Work It, B of mockup 47, and 48): a row "Equipment" under "Start" of random workouts opens a list with
   switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Dumbbells,
-  one kettlebell, a short band and a long band. With more than two of them on, the row says "3 of 4" or "All", because the names don't fit. Types
+  one kettlebell, a short band and a long band. With more than two switches on, the row says "3 of 5" or "All", because the names don't fit. Types
   without such exercises (cardio, stretching) don't show the row. To add one: a bit in `random_workout.h`, a note in
   `tools/exercise_list.py` (and `export-figures.py`, `figures.py`), a line in `equipment_screen.c` and one in `config.js`.
   Of more upper body exercises without equipment, the owner wanted only diamond push-ups.
-- No exercises that are too easy to be one: the owner had step touch and overhead arm claps removed.
+- "Bodyweight" is the first switch of the equipment, on by default. Off, random workouts have only exercises with what is on: full body leaves
+  out cardio then, and one type alone with fewer than two such exercises (core with a long band) uses bodyweight ones anyway. With everything
+  off, it goes on again. In the numbers for the watch it is a bit that means "off" (16), so older settings still work.
+- Dumbbells or a kettlebell: an exercise that is much the same with either (goblet squats, halo, thrusters...) is used with both, whichever
+  the figure shows (the owner's idea). In `exercise_list.py` it has both notes. Not the ones that need two dumbbells, nor kettlebell swings.
+- No exercises that are too easy to be one: the owner had step touch and overhead arm claps removed. Arm circles, good mornings and standing side
+  crunches stay: they are a little rest in a long workout.
 - Two kinds of exercise bands, both closed loops: the short one goes around the legs, the long one (what the owner has and means by "bands") is stood on, for
   exercises as with weights. Pull-aparts and pull-downs need the long one.
 - The seven short band exercises follow Sworkit's videos (`resistance-loop-...`, `no-moneys`). `band` in `body.py` draws two strands, or it looks like a stick; in the hands, the hands are on top.
@@ -208,7 +214,7 @@ its artwork.
   a hook. From the front, the closed loop shows: a line from hand to hand, or two strands at each side. From the side, it is one line.
   The owner's corrections: hands wide apart in the shoulder press; in the bent-over row, the legs almost straight, the hips far back and the body
   tilted well forward, but less than with dumbbells (too upright looked hunched); in the front squats the band goes around the outside of the legs. Names start with "Band", as many are there with dumbbells too.
-- The ten kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
+- The eleven kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
   its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up. In the swings it goes back between the legs
   (`through` in `body.py`: the near leg is in front of it); in single leg deadlifts it hangs in front of the leg, never over it (the owner's corrections).
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
@@ -228,7 +234,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 119 take 145 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 120 take 146 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

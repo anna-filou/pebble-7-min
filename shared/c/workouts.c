@@ -300,8 +300,9 @@ int workouts_equipment(void) {
 }
 
 void workouts_set_equipment(int equipment) {
-  s_equipment = equipment;
-  persist_write_int(KEY_EQUIPMENT, equipment);
+  // With nothing else, there are only the bodyweight exercises.
+  s_equipment = equipment == EQUIPMENT_NO_BODYWEIGHT ? EQUIPMENT_NONE : equipment;
+  persist_write_int(KEY_EQUIPMENT, s_equipment);
   prv_set_unsent();
 }
 

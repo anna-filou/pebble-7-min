@@ -105,6 +105,12 @@ near=g(Q=(155,58),N=(192,155),S=(135,212),s=(275,155),E=(112,325),A=(258,302),e=
 mid=g(Q=(150,60),N=(185,162),S=(187,178),s=(187,178),E=(240,240),A=(308,150),e=(240,240),a=(308,150),t=.35,order='B !l !L !Q !a !A')
 far=g(Q=(155,58),N=(180,155),S=(250,160),s=(160,190),E=(335,222),A=(390,245),e=(335,222),a=(390,245),t=.35,hold=.15)
 M['Russian twists']=Traced([mid,near,dict(mid,order='a B !Q !A !l !L'),far],to)
+def held_low(k,o,**q):                                      # a kettlebell, both hands on the ball; it goes down beside the thighs
+    k={**k,**g(**q)};k.update(Z=((k['A'][0]+k['a'][0])/2,k['A'][1]+50),order=o);return k
+over=dict(E=(268,185),A=(352,128),e=(268,185),a=(352,128))
+BESIDE,BEHIND='B !l !L !Q !a Z !A','a B !Q Z !A !l !L'
+M['Weighted Russian twists']=Traced([held_low(mid,BESIDE,**over),held_low(near,BESIDE,E=(150,308),A=(262,268),a=(276,262),e=(325,215)),
+    held_low(mid,BEHIND,**over),held_low(far,BEHIND,E=(300,240),A=(352,205),e=(300,240),a=(352,205))],to,bells='ball')
 to=photo(.18,420,478)
 LG=dict(H=(410,425),K=(322,325),F=(258,425),k=(340,295),f=(278,392))
 a4=at(80,20,**LG,Q=(580,325),N=(545,415),S=(550,428),s=(505,380),E=(440,430),A=(305,425),e=(465,365),a=(420,362),t=.4,hold=.15,order='a l B !Q !L !A')

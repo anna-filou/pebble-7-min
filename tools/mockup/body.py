@@ -177,7 +177,8 @@ class Traced(Move):
     parts from back to front (B body, Q head, A a arms, L l legs, or T t only the thigh and C c only
     the calf and foot; S the shoulders again, for an arm that comes from behind them), with ! for a white edge (a thigh's edge shows only when the knee bends). It
     lasts until the next key that has one. to: turns a point of the photo into one of the drawing.
-    bells: a dumbbell in each hand; or, with a point Z in the keys, one kettlebell in both, its ball towards Z. Without
+    bells: a dumbbell in each hand; or, with a point Z in the keys, one kettlebell in both, its ball towards Z
+    (or, with bells='ball', the hands on the ball and the handle on the other side). Without
     W or w, Z in order draws it.
     W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
     dumbbell in both hands; V or v before the body: the other arm, which is behind the body when that is seen from the side.
@@ -200,7 +201,7 @@ class Traced(Move):
         N,H=J['N'],J['H'];g=J.get;S,s_,P,p=g('S',N),g('s',N),g('P',H),g('p',H)
         turn=round(3*max(0,1-math.dist(P,p)/8))*1.4/3      # for a body that turns (W, w): no edge while the hips are side by side
         both=((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2) if 'a' in J else None
-        bell=lambda:kettle(both,ang(both,J['Z'])) if 'Z' in J else disc(both)
+        bell=lambda:kettle(add(both,ang(J['Z'],both),14*(s.bells=='ball')),ang(both,J['Z'])) if 'Z' in J else disc(both)
         for q in [r for a,r in s.orders if a<=t][-1]:
             e,n=q[0]=='!',q[-1]
             if n=='Z':o+=bell();continue

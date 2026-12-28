@@ -26,15 +26,15 @@ those out comes later (the owner's idea).
 | Bicep curls | | Dumbbells |
 | Overhead press | From the shoulders straight up | Dumbbells |
 | Side raises | Straight arms, out to shoulder height | Dumbbells |
-| Front raises | Straight arms, forward to shoulder height | Dumbbells |
+| Front raises | Straight arms, forward to shoulder height | Dumbbells or kettlebell |
 | Bent-over flys | Bent forward, arms out to the sides | Dumbbells |
 | Triceps kickbacks | Bent forward, elbows still, stretch the arms back | Dumbbells |
-| Triceps extensions | Elbows up, from behind the head to straight arms | Dumbbells |
+| Triceps extensions | Elbows up, from behind the head to straight arms | Dumbbells or kettlebell |
 | Floor press | On the back, from the chest straight up | Dumbbells |
-| One-arm row | Bent forward, one hand on the front knee, pull it up to the side | Kettlebell, L/R |
-| One-arm press | From the shoulder straight up | Kettlebell, L/R |
-| Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell |
-| Halo | Both hands, in a circle around the head | Kettlebell |
+| One-arm row | Bent forward, one hand on the front knee, pull it up to the side | Kettlebell or dumbbell, L/R |
+| One-arm press | From the shoulder straight up | Kettlebell or dumbbell, L/R |
+| Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell or dumbbell |
+| Halo | Both hands, in a circle around the head | Kettlebell or dumbbell |
 | Pull-aparts | Arms in front, pull it apart to the sides at chest height | Long band |
 | External rotations | Elbows at the sides, turn the forearms outwards | Short band |
 | Pull-downs | From overhead down to the chest, pulling it apart | Long band |
@@ -65,12 +65,12 @@ those out comes later (the owner's idea).
 | Fire hydrants | On hands and knees, lift one bent knee to the side | L/R |
 | Single leg squats | Down on one leg, the other out in front | L/R |
 | Side lunge, press | Wide step, stand up, press overhead, other side | Dumbbells |
-| Goblet squats | One dumbbell held upright at the chest | Dumbbells |
-| Deadlifts | Straight back, lower them to the shins | Dumbbells |
+| Goblet squats | One dumbbell held upright at the chest | Dumbbells or kettlebell |
+| Deadlifts | Straight back, lower them to the shins | Dumbbells or kettlebell |
 | Kettlebell swings | Hips back, then push them forward, so it swings up to shoulder height | Kettlebell |
-| Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell, L/R |
-| Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell |
-| Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell |
+| Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell or dumbbell, L/R |
+| Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell or dumbbell |
+| Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell or dumbbell |
 | Short band squats | It is above the knees: push them apart | Short band |
 | Side taps | It is below the knees: tap to the side, taking turns | Short band |
 | Standing kickbacks | It is around the calves: one straight leg back | Short band, L/R |
@@ -99,10 +99,11 @@ those out comes later (the owner's idea).
 | Hollow body | On the back, arms along the body, shoulders and legs off the floor | Holds still |
 | In and out abs | Sitting, pull the knees in and push them out | |
 | Standing side crunches | Standing, elbow to the knee of the same side, taking turns | |
-| Wood chops | One dumbbell in both hands, from beside one knee up over the other shoulder | Dumbbells, L/R |
+| Wood chops | One dumbbell in both hands, from beside one knee up over the other shoulder | Dumbbells or kettlebell, L/R |
 | Plank rows | In a push-up position, pull one up to the side, taking turns | Dumbbells |
-| Weighted sit-ups | Straight arms up all the time | Kettlebell |
-| Standing twists | Straight arms in front, turn from side to side | Kettlebell |
+| Weighted sit-ups | Straight arms up all the time | Kettlebell or dumbbell |
+| Standing twists | Straight arms in front, turn from side to side | Kettlebell or dumbbell |
+| Weighted Russian twists | Sitting, leaning back, take it from beside one hip to the other | Kettlebell or dumbbell |
 | Leg openers | On the back, legs just off the floor, open and close them | Short band |
 
 ## Cardio
@@ -174,8 +175,11 @@ or small variations.
 - An L/R exercise counts as two, and its sides follow each other.
 - Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell", "Short band" or "Long band" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
+- Those marked "or" need only one of the two, whichever the figure shows.
+- With "Bodyweight" off, only exercises with the equipment that is on are used. Full body then leaves out the types that have none (cardio).
+  One type alone with fewer than two uses bodyweight exercises anyway.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 119 figures take 147 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 120 figures take 146 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

@@ -10,13 +10,14 @@ typedef enum {
   NONE  // never in a random workout
 } WorkoutType;
 
-// What an exercise needs. Bits, so a number can also say what the owner of the watch has. The
-// numbers are the same in config.js.
+// What an exercise needs (with two of them, either will do). Bits, so a number can also say what
+// the owner of the watch has. The numbers are the same in config.js.
 #define EQUIPMENT_NONE 0
 #define EQUIPMENT_DUMBBELLS 1
 #define EQUIPMENT_KETTLEBELL 2
 #define EQUIPMENT_SHORT_BAND 4  // exercise bands: a loop around the legs,
 #define EQUIPMENT_LONG_BAND 8   // and one to stand on, as long as the arms can stretch it
+#define EQUIPMENT_NO_BODYWEIGHT 16  // only exercises that use one of those above
 
 #define MAX_RANDOM_STEPS 240  // 60 minutes of 15 seconds each, without rests
 
@@ -32,7 +33,8 @@ int random_workout_count(int minutes, int exercise_seconds, int rest_seconds);
 
 // Chooses "count" steps with rand(). An exercise with two sides takes two, left and right.
 // None comes back before all of its type have been used. "equipment" is what there is; exercises
-// that need something else are left out.
+// that need something else are left out. Without bodyweight exercises, full body leaves out the
+// types that have no others. One type alone uses them anyway if it has fewer than two others.
 void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps);
 
 // All equipment that exercises of a type can use.
