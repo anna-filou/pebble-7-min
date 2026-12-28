@@ -1,6 +1,6 @@
 # Exercises for Work It's random workouts
 
-All in the app since Work It 0.5.0 (`tools/exercise_list.py`). No equipment except a wall and a sturdy
+Listed in `tools/exercise_list.py`. No equipment except a wall and a sturdy
 chair, and those marked **Dumbbells**, **Kettlebell**, **Short band** (a loop around the legs) or **Long band** (a loop to stand on), which are only used if that is switched on. All have a figure (mockups 38 to 42). **L/R** means left and right, as two steps after each other.
 **Holds still** means that a pose is held. Its figure doesn't move either, except for a few that show how to get into the pose.
 **Jumps** means that both feet leave the floor, running on the spot included. A setting to leave
@@ -49,6 +49,11 @@ those out is an idea for later (`notes/ideas.md`).
 | Band bicep curls | Under the feet, elbows at the sides | Long band |
 | Band bent-over row | Under the feet, hips back, body tilted forward, pull it to the chest | Long band |
 | Band seated row | Around the feet, legs straight, pull it to the belly | Long band |
+| Renegade row and push-up | Push up and row each dumbbell from a plank | Dumbbells |
+| Alternating front raises | Raise one straight arm at a time | Dumbbells |
+| One-arm triceps kickback | Brace the free hand and straighten the working arm | Dumbbells, L/R |
+| Dumbbell snatch | Bring one weight from the floor through shoulder height to overhead | Dumbbells, L/R |
+| Weighted push-up and rotation | Turn from a push-up and raise one weight overhead | Dumbbells |
 
 ## Lower body
 
@@ -87,6 +92,15 @@ those out is an idea for later (`notes/ideas.md`).
 | Band lunges | Under the front foot, hands at the shoulders | Long band, L/R |
 | Band deadlifts | Under the feet, hips back, straight arms | Long band |
 | Band good mornings | Under the feet and over the shoulders, bend forward from the hips | Long band |
+| Shoulder bridge | Hold the hips up while extending and lifting alternate legs | |
+| Close-stance kettlebell squat | Raise the bell while lowering with the feet together | Kettlebell |
+| Kettlebell kneel-to-stand | Alternate the leading leg while holding the bell overhead | Kettlebell |
+| Kettlebell front squat | Squat with the bell racked at one shoulder | Kettlebell, L/R |
+| Kettlebell suitcase deadlift | Lift the bell from beside one foot | Kettlebell, L/R |
+| Tightrope balance | Hinge on one leg and reach toward the planted foot with the opposite hand | |
+| Curtsy lunge pulse | Cross one leg behind the other and pulse low | L/R |
+| Dumbbell reverse lunge | Step back with one leg while holding dumbbells at the sides | Dumbbells, L/R |
+| One-arm dumbbell swing | Swing one weight up from between the legs | Dumbbells, L/R |
 
 ## Core
 
@@ -114,6 +128,14 @@ those out is an idea for later (`notes/ideas.md`).
 | Weighted crunches | On the back, shins up, weight over the chest, curl the upper back | Dumbbells or kettlebell |
 | Weighted side bends | Weight in one hand, bend to that side and to the other | Dumbbells or kettlebell, L/R |
 | Leg openers | On the back, legs just off the floor, open and close them | Short band |
+| Corkscrew | Circle the straight legs together in each direction while lying down | |
+| Crow pose | Balance on the hands with knees on the upper arms | Holds still |
+| Kettlebell double reach | Curl up and bring the bell forward with the legs raised | Kettlebell |
+| Kettlebell leg sway | Sway bent legs side to side while holding the bell up | Kettlebell |
+| V balance | Hold the feet up and lean back with both knees bent | Holds still |
+| Bent-leg twist | Sway both bent legs side to side with the arms spread | |
+| Kettlebell figure-eight pass | Pass the bell from hand to hand under alternate raised thighs | Kettlebell |
+| Dumbbell reach-up | Curl up and reach a dumbbell toward the feet with legs raised | Dumbbells |
 
 ## Cardio
 
@@ -169,7 +191,7 @@ or small variations.
 | Why | Exercises |
 | --- | --- |
 | Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells without a band (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
-| Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
+| Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, full curtsy lunges, frog jumps |
 | Too hard to do with a long band (the owner's choice) | Russian twists and side bends with it: in the app in 0.15.0 only |
 | Too easy (the owner's choice) | Overhead arm claps, step touch: in the app until 0.13.1 |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
@@ -191,5 +213,4 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources for each watch (and 4.4 MB for the .pbw, which has all six; it is 1.9 MB). All 129 figures take 159 KB: about 1 KB for a moving one
-of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.
+All 151 figures take about 199 KiB. With the other assets, the largest watch resource pack is about 212 KiB, under the 256 KiB budget.

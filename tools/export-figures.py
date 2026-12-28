@@ -47,7 +47,8 @@ def commands(shapes):
             (a,b),(x,y)=pts;yield command([(a,b),(x,b),(x,y),(a,y)],c,0,True,True)
         elif kind=='taper':yield command(taper(pts,w),c,min(w)+e,True,True)
 def film(m):
-    n=max(1,round(m.period*FPS));frames=[]          # (commands, milliseconds)
+    fps=getattr(m,"export_fps",FPS)
+    n=max(1,round(m.period*fps));frames=[]          # (commands, milliseconds)
     for i in range(n):
         ms=round((i+1)*m.period*1000/n)-round(i*m.period*1000/n);c=list(commands(m.shapes(i*m.period/n)))
         if frames and frames[-1][0]==c:frames[-1][1]+=ms     # nothing moved: the same frame, longer

@@ -32,7 +32,7 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
   60 minutes. The exercises are different each time, and none comes back before all of its type have
   been used. Exercises with a left and a right side take two turns. The workout ends with the
   exercise that makes the minutes full. Under "Equipment", dumbbells, a kettlebell, a short and a long exercise band can be
-  switched on: their exercises (32, 23, 7 and 14) are then mixed in with the upper body, lower body and core ones.
+  switched on: their exercises are then mixed in with the upper body, lower body and core ones.
   Switch "Bodyweight" off there to get only exercises with your equipment.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,
   with a rest between them to turn over.

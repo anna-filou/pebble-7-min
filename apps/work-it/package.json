@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "keywords": [
     "pebble-app"
   ],
@@ -719,6 +719,116 @@
           "type": "raw",
           "name": "FIGURE_ONE_ARM_CURL",
           "file": "figures/one_arm_curl.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_RENEGADE_ROW_AND_PUSH_UP",
+          "file": "figures/renegade_row_and_push_up.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_SHOULDER_BRIDGE",
+          "file": "figures/shoulder_bridge.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CORKSCREW",
+          "file": "figures/corkscrew.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CROW_POSE",
+          "file": "figures/crow_pose.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_DOUBLE_REACH",
+          "file": "figures/kettlebell_double_reach.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_LEG_SWAY",
+          "file": "figures/kettlebell_leg_sway.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_V_BALANCE",
+          "file": "figures/v_balance.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BENT_LEG_TWIST",
+          "file": "figures/bent_leg_twist.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CLOSE_STANCE_KETTLEBELL_SQUAT",
+          "file": "figures/close_stance_kettlebell_squat.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_KNEEL_TO_STAND",
+          "file": "figures/kettlebell_kneel_to_stand.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_FRONT_SQUAT",
+          "file": "figures/kettlebell_front_squat.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_FIGURE_EIGHT_PASS",
+          "file": "figures/kettlebell_figure_eight_pass.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_KETTLEBELL_SUITCASE_DEADLIFT",
+          "file": "figures/kettlebell_suitcase_deadlift.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_TIGHTROPE_BALANCE",
+          "file": "figures/tightrope_balance.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_CURTSY_LUNGE_PULSE",
+          "file": "figures/curtsy_lunge_pulse.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DUMBBELL_REVERSE_LUNGE",
+          "file": "figures/dumbbell_reverse_lunge.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DUMBBELL_REACH_UP",
+          "file": "figures/dumbbell_reach_up.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ALTERNATING_FRONT_RAISES",
+          "file": "figures/alternating_front_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ONE_ARM_TRICEPS_KICKBACK",
+          "file": "figures/one_arm_triceps_kickback.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_DUMBBELL_SNATCH",
+          "file": "figures/dumbbell_snatch.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_PUSH_UP_AND_ROTATION",
+          "file": "figures/weighted_push_up_and_rotation.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ONE_ARM_DUMBBELL_SWING",
+          "file": "figures/one_arm_dumbbell_swing.bin"
         }
       ]
     }

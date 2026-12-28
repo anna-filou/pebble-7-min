@@ -450,3 +450,321 @@ def pp(u,arm=('a',112,246),**o):                            # half a squat, from
 M['Push press']=Move([pp(0,t=.2,hold=.12),pp(.3,t=.22),pp(.62,t=.2,hold=.08),pp(.3,t=.15),pp(0,t=.3),pp(0,R(262),t=.55,hold=.25)],'aapp',hands='d')
 one_curl=lambda arm,**o:K((50,HY),UP,arm,('a',92,95),(50,FL),(50,FL),**o)
 M['One-arm curl']=Move([one_curl(('a',92,95),t=.6,hold=.1),one_curl(('a',95,218),t=.6,hold=.2)],'aapp',extra=one())
+
+
+# --- Additional exercises from the Sworkit demos
+
+M['Renegade row and push-up']=Move([
+    b(hb,hba,t=.6,hold=.1),
+    b(lb,lba,t=.55,hold=.08,head=lba+4),
+    b(hb,hba,t=.45),
+    b(hb,hba,na=ROW,t=.45,hold=.14),
+    b(hb,hba,t=.45),
+    b(hb,hba,fa=(49,61),t=.45,hold=.14),
+],'pppp',elbow=-1,knee=1,hands='d')
+
+
+def shoulder_bridge(near,far,**timing):
+    return dict(br((54.4,74.5),156.5,**timing),nl=near,fl=far)
+
+bridge_foot=(75,FL)
+bridge_forward=(92,63)
+bridge_up=(66,35)
+M['Shoulder bridge']=Move([
+    shoulder_bridge(bridge_foot,bridge_foot,t=.5,hold=.15),
+    shoulder_bridge(bridge_forward,bridge_foot,t=.55),
+    shoulder_bridge(bridge_up,bridge_foot,t=.55,hold=.5),
+    shoulder_bridge(bridge_forward,bridge_foot,t=.5),
+    shoulder_bridge(bridge_foot,bridge_foot,t=.5,hold=.15),
+    shoulder_bridge(bridge_foot,bridge_forward,t=.55),
+    shoulder_bridge(bridge_foot,bridge_up,t=.55,hold=.5),
+    shoulder_bridge(bridge_foot,bridge_forward,t=.5),
+],'pppp',elbow=-1,knee=-1)
+
+
+# In the corkscrew both arms lie along the mat, directed toward the hips.
+cork_body=dict(Q=(19,83),N=(36,85),H=(61,87),S=(35,89),s=(37,81),
+               P=(58,89),p=(64,85),E=(47,93),A=(61,94),e=(49,83),a=(62,84))
+def corkscrew(near,far,**timing):
+    return dict(cork_body,K=part(cork_body['P'],near,.5),F=near,
+                k=part(cork_body['p'],far,.5),f=far,**timing)
+
+cork_top=corkscrew((59,49),(64,44),t=.48,hold=.12,order='a l B !Q !L !A')
+cork_near=corkscrew((77,78),(82,73),t=.45)
+cork_low=corkscrew((97,77),(101,72),t=.45)
+cork_far=corkscrew((78,52),(83,47),t=.45)
+M['Corkscrew']=Traced([cork_top,cork_near,cork_low,cork_far,
+                      cork_top,cork_far,cork_low,cork_near])
+
+
+# The thighs tuck into the same hip silhouette. Only the shins need an edge
+# where they cross the upper arms.
+crow_floor=dict(Q=(29,50),N=(44,55),H=(68,63),S=(45,58),s=(47,53),
+                E=(44,74),A=(43,90),e=(48,70),a=(48,82),
+                K=(52,73),F=(64,89),k=(56,69),f=(67,84),
+                t=.6,hold=.3,order='a l B !Q !A !C L')
+crow_lean=dict(crow_floor,Q=(23,60),N=(38,59),H=(62,48),S=(39,62),s=(43,56),
+               E=(46,76),e=(50,69),K=(50,70),F=(64,82),k=(54,64),f=(68,76),
+               t=.45,hold=0)
+crow_hold=dict(crow_lean,Q=(20,64),N=(36,59),H=(59,43),S=(37,61),s=(41,56),
+               E=(47,75),e=(50,68),K=(48,65),F=(67,68),k=(52,60),f=(66,63),
+               t=.55,hold=2)
+M['Crow pose']=Traced([crow_floor,crow_lean,crow_hold,crow_lean],body=(16,WT))
+
+
+def double_reach(curl,look,arm,legs,**timing):
+    return K((55,85),180,arm,arm,legs,legs,head=look,curl=curl,**timing)
+
+M['Kettlebell double reach']=Move([
+    double_reach(0,186,('a',200,193),('a',348,4),t=.35,hold=.15),
+    double_reach(25,210,('a',260,209),('a',302,6),t=.35),
+    double_reach(43,226,('a',303,228),('a',272,5),t=.35,hold=.22),
+    double_reach(25,210,('a',260,209),('a',302,6),t=.35),
+],'aaaa',extra=along)
+
+
+floor_twist_body=dict(Q=(19,79),N=(36,83),H=(61,87),S=(34,87),s=(39,77),
+                     P=(58,89),p=(64,85),E=(37,93),A=(49,99),e=(33,75),a=(21,72))
+def twist_legs(near_knee,near_foot,far_knee,far_foot,**timing):
+    return dict(floor_twist_body,K=near_knee,F=near_foot,k=far_knee,f=far_foot,**timing)
+
+twist_middle=twist_legs((57,68),(77,68),(63,64),(84,64),t=.55,hold=.1)
+twist_near=twist_legs((64,96),(83,96),(68,90),(87,91),t=.6,hold=.2)
+twist_far=twist_legs((52,63),(71,59),(58,57),(77,54),t=.6,hold=.2)
+twist_poses=[twist_middle,twist_near,twist_middle,twist_far]
+twist_order='a l B !Q !A !L'
+
+def raised_bell(J):
+    return kettle(J['A'],270)
+
+weighted_twists=[
+    dict(pose,E=(35,65),A=(35,54),e=(38,64),a=(38,53),order=twist_order)
+    for pose in twist_poses
+]
+M['Kettlebell leg sway']=Traced(weighted_twists,top=raised_bell)
+
+
+seat_pose=K((54,87),248,R(56),R(56),(80,FL),(80,FL),t=.7,hold=.15,head=255)
+balance_pose=K((54,87),226,R(44),R(44),(85,68),(83,65),t=.7,hold=2.2,head=251)
+M['V balance']=Move([seat_pose,balance_pose],'aapp',knee=-1)
+
+# A higher view gives the knees room to travel visibly to either side of the
+# body. The thighs and the spacing between the knees roll together at the hip.
+def bent_leg_twist(roll,**timing):
+    hip=(61,66)
+    def project(along,across,height):
+        return (hip[0]+along-.39*across,hip[1]+.34*along+.79*across-.62*height)
+    def leg(side):
+        across,height=side*cos(roll),-side*sin(roll)
+        thigh_across,thigh_height=across+20*sin(roll),height+20*cos(roll)
+        return (project(0,across,height),project(0,thigh_across,thigh_height),
+                project(20,thigh_across,thigh_height))
+    P,K,F=leg(7)
+    p,k,f=leg(-7)
+    return dict(Q=(15,49),N=(33,56),H=hip,S=(30,62),s=(36,50),
+                E=(25,73),A=(19,84),e=(41,40),a=(46,28),
+                P=P,K=K,F=F,p=p,k=k,f=f,**timing)
+
+M['Bent-leg twist']=Traced([
+    bent_leg_twist(0,t=.72,hold=.1,order=twist_order),
+    bent_leg_twist(62,t=.72,hold=.24),
+    bent_leg_twist(0,t=.72,hold=.1),
+    bent_leg_twist(-62,t=.72,hold=.24),
+])
+
+
+def close_squat(depth,**timing):
+    hip,torso,head=squat(.72*depth,True)
+    arm=('a',89+156*depth,209+44*depth)
+    return K(hip,torso,arm,arm,(50,FL),(50,FL),head=head,**timing)
+
+M['Close-stance kettlebell squat']=Move(squats(close_squat),'aapp',knee=1,extra=held)
+
+
+def overhead_kneel(hip_y,left,right,**timing):
+    left_arm=('v',-2,-16,7,-33)
+    right_arm=('v',2,-16,-7,-33)
+    return K((50,hip_y),UP,left_arm,right_arm,left,right,**timing)
+
+standing_leg=('v',0,20,0,39.9)
+kneel_left=('v',-9,15,-14,22)
+kneel_right=('v',9,15,14,22)
+left_forward=('v',-7,1,-7,22)
+right_forward=('v',7,1,7,22)
+kneel_cycle=[
+    overhead_kneel(HY,standing_leg,standing_leg,t=.5,hold=.12),
+    overhead_kneel(61,('v',-5,17,-8,24),('v',6,9,6,28),t=.35),
+    overhead_kneel(68,kneel_left,right_forward,t=.45,hold=.15),
+    overhead_kneel(70,kneel_left,kneel_right,t=.48,hold=.18),
+    overhead_kneel(68,left_forward,kneel_right,t=.55,hold=.12),
+]
+def opposite_kneel(pose):
+    return dict(pose,nl=flip(pose['fl']),fl=flip(pose['nl']))
+
+M['Kettlebell kneel-to-stand']=Move(kneel_cycle+[opposite_kneel(pose) for pose in kneel_cycle],
+                                   'vvvv',front=True,bent=True,behind=True,extra=lambda J,t:((),kettle(mid(J),270)))
+# The uncompressed two-sided sequence must also fit in older watches' working memory.
+M['Kettlebell kneel-to-stand'].export_fps=9
+
+
+def front_squat(depth,**timing):
+    hip,torso,head=squat(.9*depth,True)
+    rack=('a',126+4*depth,229+4*depth)
+    free=('a',89+28*depth,94+31*depth)
+    return K(hip,torso,rack,free,(50,FL),(50,FL),head=head,**timing)
+
+def front_rack(J,t):
+    # One hand holds the handle, with the bell resting against the outside
+    # of the forearm at the shoulder.
+    return (),kettle(J['na'][2],10)
+
+M['Kettlebell front squat']=Move(squats(front_squat),'aapp',extra=front_rack)
+
+
+def figure_eight_pose(near_hand,far_hand,grip,**changes):
+    return dict(FR,E=part(FR['S'],near_hand,.48),A=near_hand,
+                e=part(FR['s'],far_hand,.48),a=far_hand,
+                G=grip,Z=(grip[0],grip[1]+16)) | changes
+
+# Lift the receiving-side knee. The gripping hand goes behind that leg for the handoff.
+eight_left=figure_eight_pose((28,47),(71,46),(28,47),t=.28,hold=.10,
+                           order='L B !Q !A !a Z !l')
+eight_lift=figure_eight_pose((44,47),(69,42),(44,47),k=(61,52),f=(65,72),t=.22)
+eight_pass=figure_eight_pose((61,47),(61,47),(61,47),k=(59,43),f=(62,67),t=.20)
+eight_receive=figure_eight_pose((48,51),(69,46),(69,46),k=(60,48),f=(64,72),t=.32)
+eight_lower=figure_eight_pose((30,48),(73,49),(73,49),k=(59,64),f=(59,86),t=.20)
+eight_poses=[eight_left,eight_lift,eight_pass,eight_receive,eight_lower]
+M['Kettlebell figure-eight pass']=Traced(
+    eight_poses+[dict(other(pose),G=(100-pose['G'][0],pose['G'][1])) for pose in eight_poses],
+    bells=True)
+
+
+def suitcase_depth(depth,**timing):
+    hip=(50+15*depth,HY+11.5*depth)
+    torso=UP-48*depth
+    shoulder_x,shoulder_y=add(hip,torso,TORSO)
+    grip=(48,shoulder_y+math.sqrt(28.9**2-(48-shoulder_x)**2))
+    return K(hip,torso,grip,R(88-9*depth),
+             (50,FL),(50,FL),head=torso+8*depth,**timing)
+
+M['Kettlebell suitcase deadlift']=Move(squats(suitcase_depth,.65,.7),'papp',elbow=-1,extra=one())
+
+
+def tightrope_pose(depth,**timing):
+    hip=(56+4*depth,HY+.5*depth)
+    torso=UP-78*depth
+    return K(hip,torso,R(96-40*depth),R(93-3*depth),
+             (56,FL),R(90-93*depth),head=torso+5*depth,**timing)
+
+tightrope_poses=[
+    tightrope_pose(0,t=.65,hold=.16),
+    tightrope_pose(.58,t=.45),
+    tightrope_pose(1,t=.5,hold=.25),
+    tightrope_pose(.58,t=.55),
+]
+M['Tightrope balance']=Move(tightrope_poses+[swap(pose) for pose in tightrope_poses],
+                            'aapa',knee=1)
+
+
+curtsy_bottom=dict(Q=(46,20),N=(46,43),H=(47,64),S=(35,39),s=(57,39),
+                   P=(43,65),p=(53,64),E=(33,53),A=(45,35),e=(59,53),a=(49,35),
+                   K=(43,69),F=(42,FL),k=(38,84),f=(27,82),
+                   t=.32,hold=.05,order='l B !L !Q !A !a')
+curtsy_up=dict(curtsy_bottom,Q=(46,13),N=(46,36),H=(47,57),S=(35,32),s=(57,32),
+               P=(43,58),p=(53,57),E=(33,46),A=(45,28),e=(59,46),a=(49,28),
+               K=(43,68),k=(41,79),t=.34)
+M['Curtsy lunge pulse']=Traced([curtsy_up,curtsy_bottom])
+
+
+reverse_stand=dict(Q=(36,3),N=(39,21),H=(43,50),E=(40,35),A=(39,49),
+                   e=(43,34),a=(43,48),K=(41,70),F=(41,FL),k=(45,69),f=(46,FL),
+                   t=.35,hold=.18,order='a l B !Q !L !A')
+reverse_step=dict(reverse_stand,Q=(34,9),N=(39,27),H=(49,55),
+                  E=(39,41),A=(37,55),e=(43,40),a=(44,54),
+                  K=(38,70),k=(65,67),f=(80,82),t=.41,hold=0)
+reverse_low=dict(reverse_stand,Q=(41,25),N=(47,43),H=(60,69),
+                 E=(45,56),A=(44,70),e=(50,56),a=(51,69),
+                 K=(41,69),k=(61,89),f=(81,87),t=.4,hold=.18)
+M['Dumbbell reverse lunge']=Traced([
+    reverse_stand,reverse_step,reverse_low,dict(reverse_step,t=.39)
+],bells=True)
+
+
+def dumbbell_reach_up(curl,look,arm,**timing):
+    return K((55,85),180,R(arm),R(arm),R(278),R(278),head=look,curl=curl,**timing)
+
+M['Dumbbell reach-up']=Move([
+    dumbbell_reach_up(0,186,266,t=.58,hold=.12),
+    dumbbell_reach_up(58,241,304,t=.58,hold=.24),
+],'aaaa',hands='d')
+
+
+def alternating_raise(near,far,**timing):
+    return K((50,HY),UP,near,far,(48,FL),(53,FL),**timing)
+
+M['Alternating front raises']=Move([
+    alternating_raise(HANG,HANG,t=.52,hold=.1),
+    alternating_raise(R(181),HANG,t=.55,hold=.18),
+    alternating_raise(HANG,HANG,t=.52,hold=.1),
+    alternating_raise(HANG,R(181),t=.55,hold=.18),
+],'aapp',hands='d')
+
+
+def near_dumbbell(J,t):
+    return (),disc(J['na'][2])
+
+kickback_base=dict(Q=(25,22),N=(40,32),H=(61,52),S=(40,32),s=(37,37),
+                   P=(63,54),p=(59,51),E=(54,34),e=(36,52),a=(42,65),
+                   K=(68,73),F=(79,FL),k=(42,69),f=(44,FL),
+                   order='a l B !L !Q !A')
+def kickback_pose(forearm,**timing):
+    return dict(kickback_base,A=add(kickback_base['E'],forearm,FORE),**timing)
+
+M['One-arm triceps kickback']=Traced([
+    kickback_pose(146,t=.15,hold=.12),
+    kickback_pose(102,t=.15),
+    kickback_pose(58,t=.17),
+    kickback_pose(8,t=.17,hold=.25),
+    kickback_pose(58,t=.15),
+    kickback_pose(102,t=.15),
+],top=lambda joints:disc(joints['A']))
+
+
+def dumbbell_snatch(depth,arm,free_arm,**timing):
+    hip,torso,head=squat(depth,True)
+    return K(hip,torso,arm,free_arm,(50,FL),(50,FL),head=head,**timing)
+
+snatch_free=('a',89,92)
+snatch_low=dumbbell_snatch(.91,('a',84,86),('a',104,107),t=.24,hold=.18)
+snatch_pull=dumbbell_snatch(.4,('a',125,190),('a',96,100),t=.2)
+snatch_rack=dumbbell_snatch(0,('a',130,250),snatch_free,t=.15)
+snatch_top=dumbbell_snatch(0,R(251),snatch_free,t=.35,hold=.28)
+snatch_hang=dumbbell_snatch(0,HANG,snatch_free,t=.48)
+M['Dumbbell snatch']=Move([snatch_low,snatch_pull,snatch_rack,snatch_top,
+                         dict(snatch_rack,t=.27),snatch_hang],
+                        'aapp',extra=near_dumbbell)
+
+
+def weighted_rotation(near,far,**timing):
+    return K(hb,hba,near,far,(98,88.5),(98,88.5),head=hba-4,**timing)
+
+rotation_poses=[
+    weighted_rotation(G,G,t=.55,hold=.08),
+    b(lb,lba,t=.55,hold=.06,head=lba+4),
+    weighted_rotation(G,G,t=.5),
+    weighted_rotation(R(274),G,t=.55,hold=.36),
+]
+M['Weighted push-up and rotation']=Move(both(rotation_poses),'vvpp',elbow=-1,hands='d')
+
+
+def dumbbell_swing(depth,arm,**timing):
+    pose=swing(depth,arm,**timing)
+    pose['fa']=('a',164-16*depth,174-14*depth)
+    return pose
+
+M['One-arm dumbbell swing']=Move([
+    dumbbell_swing(1,77,t=.23,hold=.08),
+    dumbbell_swing(.45,112,t=.31),
+    dumbbell_swing(0,186,t=.32,hold=.12),
+    dumbbell_swing(.4,115,t=.28),
+],'aapp',extra=lambda J,t:((),(),disc(J['na'][2])),through=True)
