@@ -158,7 +158,5 @@ MORE=[
     ('Weighted side bends','CORE','sides dumbbells kettlebell'),
     ('Hammer curls','UPPER_BODY','dumbbells'),
     ('Push press','UPPER_BODY','dumbbells'),
-    ('One-arm curl','UPPER_BODY','halves kettlebell'),
-    ('Band side bends','CORE','sides long_band'),
-    ('Band Russian twists','CORE','long_band'),
+    ('One-arm curl','UPPER_BODY','sides kettlebell'),
 ]

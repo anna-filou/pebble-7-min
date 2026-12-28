@@ -105,7 +105,6 @@ near=g(Q=(155,58),N=(192,155),S=(135,212),s=(275,155),E=(112,325),A=(258,302),e=
 mid=g(Q=(150,60),N=(185,162),S=(187,178),s=(187,178),E=(240,240),A=(308,150),e=(240,240),a=(308,150),t=.35,order='B !l !L !Q !a !A')
 far=g(Q=(155,58),N=(180,155),S=(250,160),s=(160,190),E=(335,222),A=(390,245),e=(335,222),a=(390,245),t=.35,hold=.15)
 M['Russian twists']=Traced([mid,near,dict(mid,order='a B !Q !A !l !L'),far],to)
-mid_,near_,far_=mid,near,far
 def held_low(k,o,**q):                                      # a kettlebell, both hands on the ball; it goes down beside the thighs
     k={**k,**g(**q)};k.update(Z=((k['A'][0]+k['a'][0])/2,k['A'][1]+50),order=o);return k
 over=dict(E=(268,185),A=(352,128),e=(268,185),a=(352,128))
@@ -428,8 +427,9 @@ def hang(k):                                                # both hands on the 
     k=dict(k);k.update(na=('v',-1,14.5,7.5,27.3),fa=('v',1,14.5,-7.5,27.3));return k
 M['Weighted side lunges']=Move([hang(q) for m in(1,-1) for q in side_lunge(m)[:4]],'vvpp',front=True,extra=two)
 M['Weighted calf raises']=Traced([q0,q1],photo(.24,465,487,True),foot=8.6,bells=True)
-wb=lambda h,a,**o:br(h,a,**o)|dict.fromkeys(('na','fa'),(h[0]-4,h[1]-12))
-M['Weighted glute bridges']=Move([wb((56,86),180,t=.6,hold=.1),wb((54.4,74.5),156.5,t=.6,hold=.35)],'pppp',elbow=-1,knee=-1,hands='d')
+def wb(h,a,**o):                                            # the weight is on the hips, the elbows stay on the floor
+    p=add(add(h,a,8),a+90,9);return br(h,a,**o)|dict(na=p,fa=p)
+M['Weighted glute bridges']=Move([wb((56,86),180,t=.6,hold=.1),wb((54.4,74.5),156.5,t=.6,hold=.35)],'pppp',elbow=1,knee=-1,hands='d')
 def wc(curl,look,arm,**o):                                  # as in Crunches, with the shins up and the weight over the chest
     return K((55,85),180,R(arm),R(arm),('a',290,2),('a',290,2),head=look,curl=curl,**o)
 M['Weighted crunches']=Move([wc(0,186,282,t=.7,hold=.15),wc(50,236,306,t=.7,hold=.25)],'aaaa',hands='d')
@@ -445,17 +445,8 @@ def bar(p,a):
     return [box(x-e,y-e,X+e,Y+e,c) for e,c in((1.4,1),(0,0)) for x,y,X,Y in((-13,-6.5,-7.4,6.5),(7.4,-6.5,13,6.5),(-9,-2.6,9,2.6))]
 def hammer(J,t):return (),(),bar(J['na'][2],ang(*J['na'][1:])+90)      # the thumbs are up, so the dumbbells are seen from their side
 M['Hammer curls']=Move([stand(('a',92,98),t=.6,hold=.1),stand(('a',95,210),t=.6,hold=.15)],'aapp',extra=hammer)
-pp=lambda y,up,**o:lat(50,HY+y,(42.6,FL),(57.4,FL),up,**o)
-M['Push press']=Move([pp(0,0,t=.3,hold=.12),pp(4.5,0,t=.25,hold=.05),pp(0,1,t=.6,hold=.25)],'vvpp',front=True,bent=True,hands='e')
+def pp(u,arm=('a',112,246),**o):                            # half a squat, from the side, then the press
+    h,a,q=squat(u,True);return K(h,a,arm,arm,(50,FL),(50,FL),head=q,**o)
+M['Push press']=Move([pp(0,t=.2,hold=.12),pp(.3,t=.22),pp(.62,t=.2,hold=.08),pp(.3,t=.15),pp(0,t=.3),pp(0,R(262),t=.55,hold=.25)],'aapp',hands='d')
 one_curl=lambda arm,**o:K((50,HY),UP,arm,('a',92,95),(50,FL),(50,FL),**o)
 M['One-arm curl']=Move([one_curl(('a',92,95),t=.6,hold=.1),one_curl(('a',95,218),t=.6,hold=.2)],'aapp',extra=one())
-def loop(J,t):                                              # one end in the left hand, the other under that foot
-    return strand((35,SOLE),(50,SOLE)),band(J['na'][2],(35,SOLE-2),past=0,w=5.6)+holds(J,'na')
-M['Band side bends']=Move(bends,'vppp',front=True,extra=loop)
-FLAT=dict(H=(265,345),K=(396,345),F=(527,345),X=(527,262),k=(396,345),f=(527,345),x=(527,262))
-def around(J):                                              # from the hands, around the feet
-    x,y=J['F'];return strand(((J['A'][0]+J['a'][0])/2,(J['A'][1]+J['a'][1])/2),(x+4,y-7))
-def sat(k,o,**q):k={**k,**at(80,20,**FLAT,**q)};return dict(k,order=o)
-fore=dict(E=(268,205),A=(350,150),e=(268,205),a=(350,150))
-M['Band Russian twists']=Traced([sat(mid_,'B !l !L G !Q !a !A',**fore),sat(near_,'B !l !L G !Q !a !A',E=(150,308),A=(262,268),a=(276,262),e=(325,215)),
-    sat(mid_,'a B !Q G !A !l !L',**fore),sat(far_,'a B !Q G !A !l !L',E=(300,240),A=(362,205),e=(300,240),a=(362,205))],photo(.152,455,405,True),foot=8.6,top=around)

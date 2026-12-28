@@ -33,7 +33,7 @@ those out comes later (the owner's idea).
 | Floor press | On the back, from the chest straight up | Dumbbells |
 | One-arm row | Bent forward, one hand on the front knee, pull it up to the side | Kettlebell or dumbbell, L/R |
 | One-arm press | From the shoulder straight up | Kettlebell or dumbbell, L/R |
-| One-arm curl | Elbow at the side, bring it up to the shoulder | Kettlebell, L/R, half each |
+| One-arm curl | Elbow at the side, bring it up to the shoulder | Kettlebell, L/R |
 | Hammer curls | As bicep curls, with the thumbs up | Dumbbells |
 | Push press | Bend the knees a little, then press both up | Dumbbells |
 | Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell or dumbbell |
@@ -113,8 +113,6 @@ those out comes later (the owner's idea).
 | Weighted Russian twists | Sitting, leaning back, take it from beside one hip to the other | Kettlebell or dumbbell |
 | Weighted crunches | On the back, shins up, weight over the chest, curl the upper back | Dumbbells or kettlebell |
 | Weighted side bends | Weight in one hand, bend to that side and to the other | Dumbbells or kettlebell, L/R |
-| Band side bends | Under one foot and in that hand, bend to the other side | Long band, L/R |
-| Band Russian twists | Sitting, legs flat, around the feet, take the hands from one hip to the other | Long band |
 | Leg openers | On the back, legs just off the floor, open and close them | Short band |
 
 ## Cardio
@@ -172,6 +170,7 @@ or small variations.
 | --- | --- |
 | Almost the same as one in the list | Wide push-ups, wall push-ups, swimmer (supermans), plank walk out (inchworms), plank knee taps (shoulder taps), sumo squats without a weight, chair pose (wall sit), squat with back kick, single leg bridge, clam shells without a band (side leg raises), laying toe touch (crunches), scissor kicks (flutter kicks), running in place, skipping and fast feet (high knees), star jumps and squat jacks (jumping jacks), triangle (windmill), happy baby (knees to chest), bridge pose (glute bridges), wide leg forward fold, lower trunk rotation (seated twist) |
 | Hard to do well, for little extra | Archer, spiderman, dive bomber and pike push-ups, V sit-ups, supine windshield wipers, curtsy lunges, frog jumps |
+| Too hard to do with a long band (the owner's choice) | Russian twists and side bends with it: in the app in 0.15.0 only |
 | Too easy (the owner's choice) | Overhead arm claps, step touch: in the app until 0.13.1 |
 | Needs room to move | Bear crawl, crab walk, side shuffle |
 
@@ -183,7 +182,7 @@ or small variations.
 - Nothing comes back until every exercise of that type has been used.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.
-- An L/R exercise counts as two, and its sides follow each other. "L/R, half each" counts as one: each side takes half the time.
+- The two sides of an L/R exercise follow each other. Each takes half the time, so together they count as one. In stretching, each takes the full time.
 - Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell", "Short band" or "Long band" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
 - Those marked "or" need only one of the two, whichever the figure shows.
@@ -192,5 +191,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 131 figures take 162 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources for each watch (and 4.4 MB for the .pbw, which has all six; it is 1.9 MB). All 129 figures take 159 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

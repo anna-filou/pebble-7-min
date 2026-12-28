@@ -12,7 +12,7 @@
 
 typedef struct {
   const char *name;
-  Sides sides;
+  bool sides;
   int type;
   int equipment;
 } Known;
@@ -42,7 +42,7 @@ static void check(int type, int equipment, int count) {
   assert(steps[made].id == 0xEE);  // nothing past the end
   int halves = 0;
   for (int i = 0; i < made; i++) {
-    assert(steps[i].half == (s_known[steps[i].id].sides == TWO_HALVES));
+    assert(steps[i].half == (s_known[steps[i].id].sides && s_known[steps[i].id].type != STRETCHING));
     halves += steps[i].half;
   }
   assert(made - halves / 2 == count || made == MAX_RANDOM_STEPS);  // together as long as "count"
@@ -120,7 +120,6 @@ int main(void) {
   assert(has(UPPER_BODY, EQUIPMENT_DUMBBELLS | EQUIPMENT_NO_BODYWEIGHT, 5));
   assert(has(LOWER_BODY, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 5));
   assert(has(CORE, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 3));
-  assert(has(CORE, EQUIPMENT_LONG_BAND | EQUIPMENT_NO_BODYWEIGHT, 1));
   assert(!has(CARDIO, EQUIPMENT_NO_BODYWEIGHT | all_equipment, 1));
 
   // One of each, to read

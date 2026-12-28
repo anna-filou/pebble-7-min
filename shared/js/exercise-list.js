@@ -129,7 +129,5 @@ module.exports = [
   { name: 'Weighted side bends', sides: true },
   { name: 'Hammer curls', sides: false },
   { name: 'Push press', sides: false },
-  { name: 'One-arm curl', sides: true },
-  { name: 'Band side bends', sides: true },
-  { name: 'Band Russian twists', sides: false }
+  { name: 'One-arm curl', sides: true }
 ];

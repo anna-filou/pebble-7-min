@@ -88,13 +88,13 @@ if __name__=='__main__':
     print('total',total)
     note='Made by tools/export-figures.py from tools/exercise_list.py. Change them there, not here.'
     with open(ROOT+'/shared/c/exercise_list.h','w') as f:
-        f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, whether it has a left and a right side, type in random workouts, equipment)'%note)
+        f.write('// %s\n#pragma once\n\n// X(id, name, figure or 0, has a left and a right side, type in random workouts, equipment)'%note)
         for label,group in (('CLASSIC',CLASSIC),('MORE',MORE)):
-            rows=['  X(%s, "%s", %s, %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','TWO_SIDES' if 'sides' in notes else 'TWO_HALVES' if 'halves' in notes else 'ONE_SIDE',type,' | '.join('EQUIPMENT_'+e.upper() for e in ('dumbbells','kettlebell','short_band','long_band') if e in notes) or 'EQUIPMENT_NONE') for n,type,notes in group]
+            rows=['  X(%s, "%s", %s, %s, %s, %s)'%(slug(n).upper(),n,'RESOURCE_ID_FIGURE_'+slug(n).upper() if n in M else '0','true' if 'sides' in notes else 'false',type,' | '.join('EQUIPMENT_'+e.upper() for e in ('dumbbells','kettlebell','short_band','long_band') if e in notes) or 'EQUIPMENT_NONE') for n,type,notes in group]
             f.write('\n#define %s_EXERCISES(X) \\\n'%label+' \\\n'.join(rows)+'\n')
     with open(ROOT+'/shared/js/exercise-list.js','w') as f:
         f.write('// %s\n// The order is the same as on the watch: an exercise is sent as its place in this list.\nmodule.exports = [\n'%note)
-        f.write(',\n'.join("  { name: '%s', sides: %s }"%(n.replace("'","\\'"),'true' if 'sides' in notes or 'halves' in notes else 'false') for n,type,notes in CLASSIC+MORE)+'\n];\n')
+        f.write(',\n'.join("  { name: '%s', sides: %s }"%(n.replace("'","\\'"),'true' if 'sides' in notes else 'false') for n,type,notes in CLASSIC+MORE)+'\n];\n')
     for app,group in (('7-min-workout',CLASSIC),('work-it',CLASSIC+MORE)):
         path=ROOT+'/apps/%s/package.json'%app;package=json.load(open(path));resources=package['pebble']['resources']
         resources['media']=[m for m in resources['media'] if not m['file'].startswith('figures/')]+[{'type':'raw','name':'FIGURE_'+slug(n).upper(),'file':'figures/%s.bin'%slug(n)} for n in drawn(group)]

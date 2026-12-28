@@ -182,7 +182,7 @@ class Traced(Move):
     W or w, Z in order draws it.
     W or w in order: a body that turns, as wide as from the side: both arms, with the near or the far one in front, and one
     dumbbell in both hands; V or v before the body: the other arm, which is behind the body when that is seen from the side.
-    top(points): more to draw, on top, or where G is in order.
+    top(points): more to draw, on top.
     What is in front may change while the hips are side by side (8 apart): then no edges show it."""
     def __init__(s,keys,to=lambda x,y:(x,y),body=(WH,WT),foot=7,bells=False,top=None):
         s.names=[n for n in 'QNHSsPpEAeaKFXkfxZ' if n in keys[0]];s.to,s.body,s.foot,s.bells,s.top=to,body,foot,bells,top
@@ -205,7 +205,6 @@ class Traced(Move):
         for q in [r for a,r in s.orders if a<=t][-1]:
             e,n=q[0]=='!',q[-1]
             if n=='Z':o+=bell();continue
-            if n=='G':o+=s.top(J);continue
             if n in 'WwVv':
                 arms=[[J['S'],J['E'],J['A']],[J['s'],J['e'],J['a']]]          # the far one, the near one
                 if n in 'WV':arms.reverse()
@@ -247,7 +246,7 @@ class Traced(Move):
                     (x,y),(X,Y),(u,v)=(P if near else p,J[a[0]],J[a[1]]);w=round(3*max(0,min(1,(abs((ang((X,Y),(u,v))-ang((x,y),(X,Y))+180)%360-180)-15)/50)))*1.4/3
                 if e and w:o+=[(*q,1,w) for q in leg]
                 o+=[(*q,0,0) for q in leg]
-        if s.top and 'G' not in [r for a,r in s.orders if a<=t][-1]:o+=s.top(J)
+        if s.top:o+=s.top(J)
         return [(k,[(100-x,y) for x,y in q],w,c,e) for k,q,w,c,e in o] if mirror else o
 class Turned:
     """A move seen from the front, on its side on the floor, with the head to the right."""

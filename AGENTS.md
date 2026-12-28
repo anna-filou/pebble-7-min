@@ -204,11 +204,14 @@ its artwork.
   off, it goes on again. In the numbers for the watch it is a bit that means "off" (16), so older settings still work.
 - Dumbbells or a kettlebell: an exercise that is much the same with either (goblet squats, halo, thrusters...) is used with both, whichever
   the figure shows (the owner's idea). In `exercise_list.py` it has both notes. Not the ones that need two dumbbells, nor kettlebell swings.
-- "One-arm curl" is bicep curls for a kettlebell. Its two sides take half the time each (the owner's choice; `halves` in
-  `exercise_list.py`), so together they count as one exercise. The sides of all others take the full time each.
+- "One-arm curl" is bicep curls for a kettlebell.
+- In random workouts, the two sides of an exercise take half the time each, so together they count as one; those of a stretch take the full time each
+  (the owner's choice).
 - "Weighted ..." is the name of a bodyweight exercise with a dumbbell or a kettlebell, "Band ..." with the long band.
   Hammer curls show the dumbbells from their side, as the thumbs are up; that is what tells them from bicep curls. In the weighted crunches
-  the shins are up, or they look like the weighted sit-ups. In the band Russian twists the legs lie flat, so the band shows on both sides.
+  the shins are up, or they look like the weighted sit-ups. The push press is seen from the side:
+  from the front, the knees only went outwards, not like a squat. On the back, the elbows are on the floor side, never above the arm (glute bridges).
+  The owner had band side bends and band Russian twists removed: too hard to do.
 - No exercises that are too easy to be one: the owner had step touch and overhead arm claps removed. Arm circles, good mornings and standing side
   crunches stay: they are a little rest in a long workout.
 - Two kinds of exercise bands, both closed loops: the short one goes around the legs, the long one (what the owner has and means by "bands") is stood on, for
@@ -239,7 +242,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 131 take 162 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 129 take 159 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

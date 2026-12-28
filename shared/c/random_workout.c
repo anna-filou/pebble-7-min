@@ -5,7 +5,7 @@
 #include "exercise_list.h"
 
 typedef struct {
-  unsigned char sides;
+  bool sides;
   unsigned char type;
   unsigned char equipment;
 } Choice;
@@ -77,10 +77,10 @@ int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep
         now = UPPER_BODY + turn++ % 4;
       } while (prv_count_fitting(now, equipment) == 0);
     }
+    const int for_sides = now == STRETCHING ? 2 : 1;  // a stretch takes the full time on each side
     // At the end, there may be no room for both sides.
     #define POSSIBLE(i) (s_choices[i].type == now && prv_fits(i, equipment) && \
-                         (s_choices[i].sides == ONE_SIDE || at + 2 <= MAX_RANDOM_STEPS) && \
-                         (s_choices[i].sides != TWO_SIDES || used + 2 <= count))
+                         (!s_choices[i].sides || (at + 2 <= MAX_RANDOM_STEPS && used + for_sides <= count)))
 
     int fewest = 255;
     for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -99,13 +99,13 @@ int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep
     }
     #undef POSSIBLE
 
-    const Sides sides = s_choices[chosen].sides;
-    const bool half = sides == TWO_HALVES;
-    steps[at++] = (RandomStep) { chosen, sides == ONE_SIDE ? SIDE_NONE : SIDE_LEFT, half };
-    if (sides != ONE_SIDE) {
+    const bool sides = s_choices[chosen].sides;
+    const bool half = sides && for_sides == 1;
+    steps[at++] = (RandomStep) { chosen, sides ? SIDE_LEFT : SIDE_NONE, half };
+    if (sides) {
       steps[at++] = (RandomStep) { chosen, SIDE_RIGHT, half };
     }
-    used += sides == TWO_SIDES ? 2 : 1;
+    used += sides ? for_sides : 1;
     times[chosen]++;
     last[chosen] = at - 1;
   }

@@ -12,7 +12,7 @@ COLS,W,H,K,TOP=4,204,192,1.4,66                # a cell in pixels, and the scale
 N,MS=160,60                              # every figure moves a whole number of times
 def font(name,size): return ImageFont.truetype(next(iter(glob.glob('/usr/share/fonts/**/%s.ttf'%name,recursive=True))),size)
 FONT,SMALL,SMALLER,TITLE=font('DejaVuSans-Bold',14),font('DejaVuSans',12),font('DejaVuSans',16),font('DejaVuSans-Bold',28)
-NOTES={'sides':'left and right','halves':'L/R (half each)','jumps':'jumps','dumbbells':'dumbbells','kettlebell':'kettlebell','short_band':'short band','long_band':'long band'}
+NOTES={'sides':'left and right','jumps':'jumps','dumbbells':'dumbbells','kettlebell':'kettlebell','short_band':'short band','long_band':'long band'}
 def cell(n,i):
     m=M[n];t=i*max(1,round(N*MS/1000/m.period))%N/N*m.period
     P=[b for k in range(40) for b in body.bounds(m.shapes(m.period*k/40))]

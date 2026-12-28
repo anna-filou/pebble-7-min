@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "keywords": [
     "pebble-app"
   ],
@@ -719,16 +719,6 @@
           "type": "raw",
           "name": "FIGURE_ONE_ARM_CURL",
           "file": "figures/one_arm_curl.bin"
-        },
-        {
-          "type": "raw",
-          "name": "FIGURE_BAND_SIDE_BENDS",
-          "file": "figures/band_side_bends.bin"
-        },
-        {
-          "type": "raw",
-          "name": "FIGURE_BAND_RUSSIAN_TWISTS",
-          "file": "figures/band_russian_twists.bin"
         }
       ]
     }

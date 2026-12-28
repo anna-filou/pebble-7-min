@@ -28,7 +28,7 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
   60 minutes. The exercises are different each time, and none comes back before all of its type have
   been used. Exercises with a left and a right side take two turns. The workout ends as close to the
   minutes as whole exercises allow. Under "Equipment", dumbbells, a kettlebell, a short and a long exercise band can be
-  switched on: their exercises (32, 23, 7 and 16) are then mixed in with the upper body, lower body and core ones.
+  switched on: their exercises (32, 23, 7 and 14) are then mixed in with the upper body, lower body and core ones.
   Switch "Bodyweight" off there to get only exercises with your equipment.
 - **7-Minute Workout:** 12 exercises of 30 seconds. The side plank is 15 seconds on each side,
   with a rest between them to turn over.
@@ -51,7 +51,7 @@ still take the minutes you picked. The 7-minute workouts have no long rests.
 
 ## Settings (on the phone)
 
-- **Exercise duration:** 30 seconds, or 15 to 60. Each side of the side plank takes half of it. "7-Minute Advanced" has some that take twice as long.
+- **Exercise duration:** 30 seconds, or 15 to 60. The left and right side of an exercise take half of it each, except in stretches. "7-Minute Advanced" has some that take twice as long.
   In your own workouts, it counts for the exercises without a number.
 - **Rest between exercises:** 5 seconds, or none to 60.
 - **Long rest:** 30 seconds, or none to 120. It takes the place of a normal rest, so it must be longer.
