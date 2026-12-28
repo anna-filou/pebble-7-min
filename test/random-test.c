@@ -35,18 +35,20 @@ static bool has(int type, int equipment, int least) {
 }
 
 static void check(int type, int equipment, int count) {
-  RandomStep steps[MAX_RANDOM_STEPS + 1];
+  RandomStep steps[MAX_RANDOM_STEPS + 1];  // with the spares
   memset(steps, 0xEE, sizeof(steps));
   const int made = random_workout_choose(type, equipment, count, steps);
   assert(made <= MAX_RANDOM_STEPS);
-  assert(steps[made].id == 0xEE);  // nothing past the end
+  assert(steps[MAX_RANDOM_STEPS].id == 0xEE);  // nothing past the end
   int halves = 0;
   for (int i = 0; i < made; i++) {
     assert(steps[i].half == (s_known[steps[i].id].sides && s_known[steps[i].id].type != STRETCHING));
     halves += steps[i].half;
   }
   assert(made - halves / 2 == count || made == MAX_RANDOM_STEPS);  // together as long as "count"
-  count = made;
+  const int end = made;
+  count = MAX_RANDOM_STEPS;  // the spares follow the same rules
+  assert(end == count || steps[end].side != SIDE_RIGHT);  // the end isn't between two sides
 
   if (type != FULL_BODY && !has(type, equipment, 2)) {
     equipment &= ~EQUIPMENT_NO_BODYWEIGHT;  // too few others
@@ -74,7 +76,7 @@ static void check(int type, int equipment, int count) {
 
     // Nothing comes back before all of its type have been used (near the end, the ones with two
     // sides may not fit any more)
-    if (i + 3 < count) {
+    if (i + 3 < end || (i >= end && i + 3 < count)) {
       for (int other = 0; other < KNOWN_COUNT; other++) {
         assert(s_known[other].type != known->type || !fits(&s_known[other], equipment) ||
                times[other] >= times[steps[i].id]);

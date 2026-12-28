@@ -22,7 +22,7 @@ Random workouts on your Pebble, different every time. Pick what to train and for
 - Create your own workouts in the Pebble app
 - See how much time is left and which exercise comes next
 - Get a vibration when it’s time to rest or start the next exercise
-- Pause, resume, or skip exercises with the watch buttons
+- Pause, resume, or skip exercises with the watch buttons. Skip one in a random workout, and another takes its place, so you still get your full time
 - Set exercise and rest durations on your watch or in the Pebble app, with a longer rest every few exercises
 - Choose a countdown ring or bar, its color, and whether to show the clock and workout progress
 

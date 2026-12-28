@@ -156,6 +156,7 @@ static void prv_read_name(Reader *reader, char *name) {
 }
 
 static void prv_set_known(Exercise *exercise, int id, Side side) {
+  exercise->skipped = false;
   exercise->name = s_known[id].name;
   exercise->figure = s_known[id].figure;
   exercise->side = side;
@@ -171,6 +172,7 @@ static void prv_read_exercise(Reader *reader, Exercise *exercise, char *own_name
     exercise->seconds = 1;
   }
   prv_read_name(reader, own_name);
+  exercise->skipped = false;
   exercise->name = own_name;
   exercise->figure = 0;
   exercise->side = SIDE_NONE;
@@ -230,10 +232,17 @@ static void prv_mark_long_rest(Exercise *exercise, const Exercise *before, int *
       exercise->name == before->name) {
     return;
   }
-  (*done)++;
+  *done += before->skipped ? 0 : 1;
   if (*done >= s_durations.long_rest_every) {
     exercise->long_rest = true;
     *done = 0;
+  }
+}
+
+void workouts_mark_long_rests(Exercise *exercises, int count) {
+  int done;
+  for (int i = 0; i < count; i++) {
+    prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
   }
 }
 
@@ -263,7 +272,7 @@ int workouts_random_minutes(void) {
 
 static int prv_choose_exercises(Exercise *exercises) {
   static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
-  const int most = random_workout_choose(
+  random_workout_choose(
       s_random_type, s_equipment,
       random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest), steps);
   // Long rests take time too, so it ends at the exercise that comes closest to the minutes.
@@ -271,7 +280,7 @@ static int prv_choose_exercises(Exercise *exercises) {
   int least_off = 60 * s_random_minutes;
   int seconds = 0;
   int done;
-  for (int i = 0; i < most; i++) {
+  for (int i = 0; i < MAX_RANDOM_STEPS; i++) {
     prv_set_known(&exercises[i], steps[i].id, steps[i].side);
     exercises[i].seconds = s_durations.exercise / (steps[i].half ? 2 : 1);
     prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
@@ -346,7 +355,7 @@ void workouts_write_name(const Exercise *exercise, char *name) {
            exercise->side == SIDE_LEFT ? ", left" : exercise->side == SIDE_RIGHT ? ", right" : "");
 }
 
-int workouts_get_exercises(int workout, Exercise *exercises) {
+static int prv_get_exercises(int workout, Exercise *exercises) {
 #if ALL_WORKOUTS
   if (workout == WORKOUT_RANDOM) {
     return prv_choose_exercises(exercises);
@@ -368,12 +377,17 @@ int workouts_get_exercises(int workout, Exercise *exercises) {
   prv_read_name(&reader, name);
   int count = prv_read_byte(&reader);
   count = count > MAX_CUSTOM_EXERCISES ? MAX_CUSTOM_EXERCISES : count;
-  int done;
   for (int i = 0; i < count; i++) {
     prv_read_exercise(&reader, &exercises[i], s_own_names[i]);
     exercises[i].seconds = exercises[i].seconds * s_stretch_to / s_stretch_from;
-    prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
   }
+  workouts_mark_long_rests(exercises, count);
+  return count;
+}
+
+int workouts_get_exercises(int workout, Exercise *exercises, int *with_spares) {
+  const int count = prv_get_exercises(workout, exercises);
+  *with_spares = ALL_WORKOUTS && workout == WORKOUT_RANDOM ? MAX_EXERCISES : count;
   return count;
 }
 

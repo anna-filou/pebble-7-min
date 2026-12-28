@@ -19,6 +19,7 @@ typedef struct {
   uint16_t seconds;
   uint8_t side;                // on the right side, the figure faces the other way
   bool long_rest;              // the rest before it can be a long one
+  bool skipped;                // so it doesn't count for the next long rest
 } Exercise;
 
 typedef struct {
@@ -49,8 +50,11 @@ void workouts_deinit(void);
 int workouts_count(void);   // without the random one
 void workouts_get_info(int workout, WorkoutInfo *info);
 // Copies the workout's exercises (up to MAX_EXERCISES) and returns how many there are.
-// WORKOUT_RANDOM has other exercises each time.
-int workouts_get_exercises(int workout, Exercise *exercises);
+// WORKOUT_RANDOM has other exercises each time, and spares after them, for when one is skipped:
+// "with_spares" is how many there are then.
+int workouts_get_exercises(int workout, Exercise *exercises, int *with_spares);
+// Places the long rests again, after exercises were skipped.
+void workouts_mark_long_rests(Exercise *exercises, int count);
 // The name as shown, with its side ("Side plank, left"), in NAME_BYTES bytes.
 void workouts_write_name(const Exercise *exercise, char *name);
 

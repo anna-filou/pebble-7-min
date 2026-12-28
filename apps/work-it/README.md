@@ -16,7 +16,8 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 - The watch counts the end of an exercise down: a short buzz 2 seconds before, another 1 second
   before, and a long one at the end. It buzzes twice when the next exercise starts.
 - DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
-  the next one, then to that exercise, and so on.
+  the next one, then to that exercise, and so on. In a random workout, skipping an exercise doesn't
+  make it shorter: another one comes at the end instead.
 - SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the workout. During a
   pause, icons beside the buttons show what they do.
 - At each change, the backlight comes on for a moment, as with a flick of the wrist. The

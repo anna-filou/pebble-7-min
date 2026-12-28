@@ -34,8 +34,8 @@ const char *random_workout_name(WorkoutType type);
 // How many exercises come closest to a number of minutes, with a rest between them.
 int random_workout_count(int minutes, int exercise_seconds, int rest_seconds);
 
-// Chooses steps with rand() that take as long as "count" exercises, and returns how many there
-// are (at most MAX_RANDOM_STEPS). An exercise with two sides takes two steps, left and right:
+// Fills all MAX_RANDOM_STEPS steps with rand(), and returns how many of them take as long as "count"
+// exercises. The ones after that are spares, for when an exercise is skipped. An exercise with two sides takes two steps, left and right:
 // each half as long, or as long as another exercise if it is a stretch.
 // None comes back before all of its type have been used. "equipment" is what there is; exercises
 // that need something else are left out. Without bodyweight exercises, full body leaves out the

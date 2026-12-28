@@ -194,6 +194,10 @@ its artwork.
   its own under "Rest", not both in one row, although it is below the edge at first (the owner's choice).
   The screen says "LONG REST" instead of "NEXT". Not in the 7-minute workouts, never between the two
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
+- Skipping in random workouts (Work It) doesn't make them shorter (the owner's idea: someone who can't do an exercise still wants the 20
+  minutes). Another exercise comes at the end, and UP takes it away again (`prv_move_end` in `workout_screen.c`; `random_workout_choose`
+  makes spares). A skipped exercise (less than half done) doesn't count for the long rests, or the time would jump. The two sides of an exercise are skipped one by one.
+  The 7-minute and custom workouts are fixed lists and do get shorter.
 - Equipment (Work It, B of mockup 47, and 48): a row "Equipment" under "Start" of random workouts opens a list with
   switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Dumbbells,
   one kettlebell, a short band and a long band. With more than two switches on, the row says "3 of 5" or "All", because the names don't fit. Types

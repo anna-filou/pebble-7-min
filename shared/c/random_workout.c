@@ -70,7 +70,8 @@ int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep
   int turn = rand() % 4;
   int at = 0;
   int used = 0;  // the time, in exercises
-  while (used < count && at < MAX_RANDOM_STEPS) {
+  int steps_for_count = 0;
+  while (at < MAX_RANDOM_STEPS) {
     int now = type;
     if (type == FULL_BODY) {
       do {
@@ -78,9 +79,10 @@ int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep
       } while (prv_count_fitting(now, equipment) == 0);
     }
     const int for_sides = now == STRETCHING ? 2 : 1;  // a stretch takes the full time on each side
-    // At the end, there may be no room for both sides.
+    // At the end of the workout and of all steps, there may be no room for both sides.
+    const int room = used < count ? count - used : for_sides;
     #define POSSIBLE(i) (s_choices[i].type == now && prv_fits(i, equipment) && \
-                         (!s_choices[i].sides || (at + 2 <= MAX_RANDOM_STEPS && used + for_sides <= count)))
+                         (!s_choices[i].sides || (at + 2 <= MAX_RANDOM_STEPS && for_sides <= room)))
 
     int fewest = 255;
     for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -108,6 +110,9 @@ int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep
     used += sides ? for_sides : 1;
     times[chosen]++;
     last[chosen] = at - 1;
+    if (used <= count) {
+      steps_for_count = at;
+    }
   }
-  return at;
+  return steps_for_count;
 }
