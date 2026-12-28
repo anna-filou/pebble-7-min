@@ -18,7 +18,7 @@ Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, a
 - DOWN goes ahead and UP goes back, one part at a time: from an exercise to the rest before
   the next one, then to that exercise, and so on. DOWN on the left side of an exercise
   skips the right side too. In a random workout, skipping doesn't make it shorter: another exercise
-  comes at the end instead.
+  comes at the end instead. After two thirds of an exercise (20 of 30 seconds), it counts as done.
 - SELECT pauses and resumes. BACK pauses too, and a second BACK leaves the workout. During a
   pause, icons beside the buttons show what they do.
 - At each change, the backlight comes on for a moment, as with a flick of the wrist. The

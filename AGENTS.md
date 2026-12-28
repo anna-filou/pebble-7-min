@@ -197,11 +197,11 @@ its artwork.
   sides of an exercise, and only if longer than the normal rest. They count in the length of random workouts.
 - Skipping in random workouts (Work It) doesn't make them shorter (the owner's idea: someone who can't do an exercise still wants the 20
   minutes). Another exercise comes at the end, and UP takes it away again (`prv_move_end` in `workout_screen.c`; `random_workout_choose`
-  makes spares). An exercise that is skipped partway doesn't count at all: no exercise time may get lost, so always round up (the owner's
-  rule), also for the length of the workout. It doesn't count for the long rests either, or the time would jump.
+  makes spares). An exercise that is skipped partway doesn't count at all, but from two thirds on (20 of 30 seconds) it counts as done and
+  isn't replaced, so that many skips don't make the workout much longer (the owner's rules). The length of the workout is rounded up. It doesn't count for the long rests either, or the time would jump.
   The 7-minute and custom workouts are fixed lists and do get shorter.
 - DOWN during the left side skips the right side too, and UP then goes back to the left one (Work It, all workouts; the owner's choice).
-  From the last 2 seconds on (the buzzes), an exercise counts as done, so DOWN goes to the right side then.
+  After two thirds of the left side, it counts as done, so DOWN goes to the right side then.
 - Equipment (Work It, B of mockup 47, and 48): a row "Equipment" under "Start" of random workouts opens a list with
   switches, which are also on the phone. What is on is mixed in with the exercises without equipment. Dumbbells,
   one kettlebell, a short band and a long band. With more than two switches on, the row says "3 of 5" or "All", because the names don't fit. Types

@@ -27,8 +27,8 @@
 // BACK leaves. The action bar is black, or white beside a black frame, to stand apart from it.
 //
 // DOWN during the left side of an exercise skips the right side too. In a random workout, skipping
-// an exercise doesn't make the workout shorter: another one comes at the end instead. Going back
-// takes it away again.
+// an exercise doesn't make the workout shorter: another one comes at the end instead, unless two
+// thirds of it were done. Going back takes it away again.
 //
 // The watch counts the end of an exercise down: a mild buzz 2 seconds before, another 1 second
 // before, and a strong one at the end.
@@ -96,7 +96,6 @@
 #define LEFT_SPACE (LARGE ? 5 : 3)       // between the figure and the digits
 #define LEFT_FONT_TOP (LARGE ? 10 : 7)   // empty space above the digits in the font
 
-#define BUZZ_MS 2000                     // before the end of an exercise: the first buzz
 #define REDRAW_MS 62                     // 16 times a second, as the figures
 
 // ---------------------------------------------------------------------------
@@ -618,7 +617,7 @@ static void prv_update(Animation *animation, const AnimationProgress progress) {
   const uint32_t before = s_elapsed;
   s_elapsed = s_start + (uint32_t)((uint64_t)(s_duration - s_start) * progress /
                                    ANIMATION_NORMALIZED_MAX);
-  if (!s_resting && (prv_passed(before, BUZZ_MS) || prv_passed(before, 1000))) {
+  if (!s_resting && (prv_passed(before, 2000) || prv_passed(before, 1000))) {
     prv_buzz_mildly();
   }
   if (s_elapsed / REDRAW_MS != before / REDRAW_MS) {
@@ -752,9 +751,9 @@ static void prv_step(bool ahead) {
   int index = s_index;
   bool resting = false;
   if (ahead && !s_resting) {
-    // An exercise counts as done once it buzzes for the end. If the left side is skipped, so is
-    // the right one. Not in 7 Min Workout, which stays as it is.
-    const bool skipped = ALL_WORKOUTS && s_duration - s_elapsed > BUZZ_MS;
+    // After two thirds, an exercise counts as done. If the left side is skipped, so is the right
+    // one. Not in 7 Min Workout, which stays as it is.
+    const bool skipped = ALL_WORKOUTS && 3 * s_elapsed < 2 * s_duration;
     do {
       s_exercises[index++].skipped = skipped;
     } while (skipped && prv_is_other_side(index));
