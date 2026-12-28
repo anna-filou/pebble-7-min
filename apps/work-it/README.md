@@ -1,5 +1,7 @@
 # Work It
 
+[![Get it on the Pebble App Store](https://img.shields.io/badge/Get_it_on-Pebble_App_Store-55FF55)](https://apps.repebble.com/99e4930c529c4b6194df3d2f)
+
 Workouts on your Pebble: random ones, the 7-Minute Workout, 7-Minute Advanced, and your own.
 
 <img src="screenshots/emery_0_demo.gif" alt="Choosing a random workout, and three exercises, with the time sped up" width="200">
