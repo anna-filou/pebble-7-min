@@ -5,7 +5,7 @@ name in large type, and a thick frame that empties as the time runs out.
 
 - **7 Min Workout** (`apps/7-min-workout`): the 7-Minute Workout and nothing else. No menu: it
   opens paused at the first exercise. Meant to stay this simple (the owner's decision). Finished as far
-  as the owner is concerned (0.6.5, may become 1.0): keep its look and behaviour
+  as the owner is concerned (in the store since 0.6.7, then 1.0.0): keep its look and behaviour
   exactly as they are unless asked. New work is for Work It only. The code is still shared as much as
   possible, so a change in `shared/` that 7 Min Workout can't show (such as smaller files) goes to both.
   An exercise has the same figure in both apps, always (the owner's rule): one file in `shared/figures`.
@@ -19,7 +19,8 @@ page) is in `shared/`, once. Never copy code between the apps: put it in `shared
 in README.md. After a change in `shared/`, build and check both apps, and give the new version
 number to the ones you send.
 
-**Status: first builds.** The apps work in the emulator on all platforms; the owner tests on
+**Status:** 7 Min Workout is in the store; Work It goes there as 1.0.0 (texts: `apps/work-it/STORE-LISTING.md`),
+and gets more exercises later. The apps work in the emulator on all platforms; the owner tests on
 the watch. The mockups are in `design/mockups/`. Inspired by 7-Minute+ by Ycleptic Studios
 (credit it in the README and the store listing). The figures are our own drawings; don't copy
 its artwork.
@@ -277,7 +278,7 @@ The files named here are in `shared/c` and `shared/js`.
    page always has 10 workout sections and `page-script.js` hides the unused ones.
 8. **Exercises**: `tools/exercise_list.py` lists them all; `tools/export-figures.py` makes the
    lists for the watch and the phone from it. An exercise's place in the list is stored in custom
-   workouts, so add new ones at the end only. To give one a figure, draw it in
+   workouts, so add new ones at the end only, and never move or remove one now that Work It is about to be in the store. To give one a figure, draw it in
    `tools/mockup/more_exercises.py` under the same name and run the export.
 9. **Random workouts**: `random_workout.c` chooses the steps (tests: `test/random-test.c`).
    `workouts.c` has them as the workout `WORKOUT_RANDOM`, made anew each time it is opened.

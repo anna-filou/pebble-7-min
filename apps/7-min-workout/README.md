@@ -1,5 +1,7 @@
 # 7 Min Workout
 
+[![Get it on the Pebble App Store](https://img.shields.io/badge/Get_it_on-Pebble_App_Store-55FF55)](https://apps.repebble.com/822190dfe1114394a1805f6e)
+
 A 7-minute workout on your Pebble: 12 exercises, each with a moving figure and its name in
 large type. A thick frame shows the time that is left. Open the app, press SELECT, and go.
 

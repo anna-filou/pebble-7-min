@@ -4,8 +4,7 @@ Two apps that share most of their code:
 
 - **[7 Min Workout](apps/7-min-workout/)**: the 7-minute workout and nothing else. It opens
   ready to start.
-- **[Work It](apps/work-it/)**: random workouts, both 7-minute workouts, and your own. Not
-  finished.
+- **[Work It](apps/work-it/)**: random workouts, both 7-minute workouts, and your own.
 
 <table>
   <tr>
