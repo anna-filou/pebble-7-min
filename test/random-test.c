@@ -12,7 +12,7 @@
 
 typedef struct {
   const char *name;
-  bool sides;
+  Sides sides;
   int type;
   int equipment;
 } Known;
@@ -37,8 +37,16 @@ static bool has(int type, int equipment, int least) {
 static void check(int type, int equipment, int count) {
   RandomStep steps[MAX_RANDOM_STEPS + 1];
   memset(steps, 0xEE, sizeof(steps));
-  random_workout_choose(type, equipment, count, steps);
-  assert(steps[count].id == 0xEE);  // nothing past the end
+  const int made = random_workout_choose(type, equipment, count, steps);
+  assert(made <= MAX_RANDOM_STEPS);
+  assert(steps[made].id == 0xEE);  // nothing past the end
+  int halves = 0;
+  for (int i = 0; i < made; i++) {
+    assert(steps[i].half == (s_known[steps[i].id].sides == TWO_HALVES));
+    halves += steps[i].half;
+  }
+  assert(made - halves / 2 == count || made == MAX_RANDOM_STEPS);  // together as long as "count"
+  count = made;
 
   if (type != FULL_BODY && !has(type, equipment, 2)) {
     equipment &= ~EQUIPMENT_NO_BODYWEIGHT;  // too few others
@@ -66,7 +74,7 @@ static void check(int type, int equipment, int count) {
 
     // Nothing comes back before all of its type have been used (near the end, the ones with two
     // sides may not fit any more)
-    if (i + 2 < count) {
+    if (i + 3 < count) {
       for (int other = 0; other < KNOWN_COUNT; other++) {
         assert(s_known[other].type != known->type || !fits(&s_known[other], equipment) ||
                times[other] >= times[steps[i].id]);
@@ -112,14 +120,16 @@ int main(void) {
   assert(has(UPPER_BODY, EQUIPMENT_DUMBBELLS | EQUIPMENT_NO_BODYWEIGHT, 5));
   assert(has(LOWER_BODY, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 5));
   assert(has(CORE, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 3));
+  assert(has(CORE, EQUIPMENT_LONG_BAND | EQUIPMENT_NO_BODYWEIGHT, 1));
   assert(!has(CARDIO, EQUIPMENT_NO_BODYWEIGHT | all_equipment, 1));
 
   // One of each, to read
   for (int type = FULL_BODY; type < TYPE_COUNT; type++) {
-    RandomStep steps[17];
-    random_workout_choose(type, EQUIPMENT_DUMBBELLS | EQUIPMENT_NO_BODYWEIGHT, 17, steps);
+    RandomStep steps[MAX_RANDOM_STEPS];
+    const int count = random_workout_choose(
+        type, EQUIPMENT_KETTLEBELL | EQUIPMENT_NO_BODYWEIGHT, 17, steps);
     printf("%s:", random_workout_name(type));
-    for (int i = 0; i < 17; i++) {
+    for (int i = 0; i < count; i++) {
       printf(" %s%s;", s_known[steps[i].id].name, steps[i].side == SIDE_LEFT ? " (L)" :
              steps[i].side == SIDE_RIGHT ? " (R)" : "");
     }

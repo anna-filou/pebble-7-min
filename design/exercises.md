@@ -33,6 +33,9 @@ those out comes later (the owner's idea).
 | Floor press | On the back, from the chest straight up | Dumbbells |
 | One-arm row | Bent forward, one hand on the front knee, pull it up to the side | Kettlebell or dumbbell, L/R |
 | One-arm press | From the shoulder straight up | Kettlebell or dumbbell, L/R |
+| One-arm curl | Elbow at the side, bring it up to the shoulder | Kettlebell, L/R, half each |
+| Hammer curls | As bicep curls, with the thumbs up | Dumbbells |
+| Push press | Bend the knees a little, then press both up | Dumbbells |
 | Upright row | Both hands, from the hips up to the chest, elbows high | Kettlebell or dumbbell |
 | Halo | Both hands, in a circle around the head | Kettlebell or dumbbell |
 | Pull-aparts | Arms in front, pull it apart to the sides at chest height | Long band |
@@ -71,6 +74,10 @@ those out comes later (the owner's idea).
 | Single leg deadlifts | On one leg, bend forward with the other straight back | Kettlebell or dumbbell, L/R |
 | Thrusters | Squat with it at the chest, stand up and press it overhead | Kettlebell or dumbbell |
 | Sumo squats | Feet wide, knees out, it hangs between the legs | Kettlebell or dumbbell |
+| Weighted lunges | A step forward, alternating | Dumbbells or kettlebell |
+| Weighted side lunges | A wide step to the side, the weight between the legs, alternating | Dumbbells or kettlebell |
+| Weighted calf raises | Up on the toes | Dumbbells or kettlebell |
+| Weighted glute bridges | On the back, the weight on the hips, lift them | Dumbbells or kettlebell |
 | Short band squats | It is above the knees: push them apart | Short band |
 | Side taps | It is below the knees: tap to the side, taking turns | Short band |
 | Standing kickbacks | It is around the calves: one straight leg back | Short band, L/R |
@@ -104,6 +111,10 @@ those out comes later (the owner's idea).
 | Weighted sit-ups | Straight arms up all the time | Kettlebell or dumbbell |
 | Standing twists | Straight arms in front, turn from side to side | Kettlebell or dumbbell |
 | Weighted Russian twists | Sitting, leaning back, take it from beside one hip to the other | Kettlebell or dumbbell |
+| Weighted crunches | On the back, shins up, weight over the chest, curl the upper back | Dumbbells or kettlebell |
+| Weighted side bends | Weight in one hand, bend to that side and to the other | Dumbbells or kettlebell, L/R |
+| Band side bends | Under one foot and in that hand, bend to the other side | Long band, L/R |
+| Band Russian twists | Sitting, legs flat, around the feet, take the hands from one hip to the other | Long band |
 | Leg openers | On the back, legs just off the floor, open and close them | Short band |
 
 ## Cardio
@@ -172,7 +183,7 @@ or small variations.
 - Nothing comes back until every exercise of that type has been used.
 - With full body, upper body, lower body, core and cardio follow each other in that order, starting
   at any of them.
-- An L/R exercise counts as two, and its sides follow each other.
+- An L/R exercise counts as two, and its sides follow each other. "L/R, half each" counts as one: each side takes half the time.
 - Dumbbell, kettlebell and band exercises are mixed in with the others if "Dumbbells", "Kettlebell", "Short band" or "Long band" is on (a row before the workout, and on the
   phone). "Push-up, row, burpee" and "Deadlift, curl, press" stay in 7-Minute Advanced only.
 - Those marked "or" need only one of the two, whichever the figure shows.
@@ -181,5 +192,5 @@ or small variations.
 
 ## Room for the figures
 
-The Pebble store allows 256 KB of resources. All 120 figures take 146 KB: about 1 KB for a moving one
+The Pebble store allows 256 KB of resources. All 131 figures take 162 KB: about 1 KB for a moving one
 of the random workouts, 3 to 7 KB for one seen from an angle, and 0.2 KB for one that holds still.

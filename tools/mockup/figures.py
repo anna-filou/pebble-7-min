@@ -12,7 +12,7 @@ COLS,W,H,K,TOP=4,204,192,1.4,66                # a cell in pixels, and the scale
 N,MS=160,60                              # every figure moves a whole number of times
 def font(name,size): return ImageFont.truetype(next(iter(glob.glob('/usr/share/fonts/**/%s.ttf'%name,recursive=True))),size)
 FONT,SMALL,SMALLER,TITLE=font('DejaVuSans-Bold',14),font('DejaVuSans',12),font('DejaVuSans',16),font('DejaVuSans-Bold',28)
-NOTES={'sides':'left and right','jumps':'jumps','dumbbells':'dumbbells','kettlebell':'kettlebell','short_band':'short band','long_band':'long band'}
+NOTES={'sides':'left and right','halves':'L/R (half each)','jumps':'jumps','dumbbells':'dumbbells','kettlebell':'kettlebell','short_band':'short band','long_band':'long band'}
 def cell(n,i):
     m=M[n];t=i*max(1,round(N*MS/1000/m.period))%N/N*m.period
     P=[b for k in range(40) for b in body.bounds(m.shapes(m.period*k/40))]
@@ -24,7 +24,7 @@ def frame(a):
     title,rows,i=a;h=H+44;im=Image.new('L',(COLS*W+4,-(-len(rows)//COLS)*h+4+TOP),120);d=ImageDraw.Draw(im)
     d.rectangle((0,0,im.width,TOP),fill=255);d.text((14,10),'%s: %d'%(title,len(rows)),fill=0,font=TITLE)
     count={w:sum(w in note for _,note in rows) for w in NOTES}
-    d.text((14,42),', '.join('%d %s'%(n,{'sides':'left and right','jumps':'jumps','dumbbells':'dumbbells','kettlebell':'kettlebell','short_band':'short band','long_band':'long band'}[w]) for w,n in count.items() if n),fill=70,font=SMALLER)
+    d.text((14,42),', '.join('%d %s'%(n,NOTES[w]) for w,n in count.items() if n),fill=70,font=SMALLER)
     for j,(n,note) in enumerate(rows):
         x,y=j%COLS*W+4,j//COLS*h+4+TOP
         d.rectangle((x,y,x+W-5,y+h-5),fill=255);im.paste(cell(n,i).crop((2,0,W-2,H-1)),(x,y+41))

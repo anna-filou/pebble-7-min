@@ -204,17 +204,22 @@ its artwork.
   off, it goes on again. In the numbers for the watch it is a bit that means "off" (16), so older settings still work.
 - Dumbbells or a kettlebell: an exercise that is much the same with either (goblet squats, halo, thrusters...) is used with both, whichever
   the figure shows (the owner's idea). In `exercise_list.py` it has both notes. Not the ones that need two dumbbells, nor kettlebell swings.
+- "One-arm curl" is bicep curls for a kettlebell. Its two sides take half the time each (the owner's choice; `halves` in
+  `exercise_list.py`), so together they count as one exercise. The sides of all others take the full time each.
+- "Weighted ..." is the name of a bodyweight exercise with a dumbbell or a kettlebell, "Band ..." with the long band.
+  Hammer curls show the dumbbells from their side, as the thumbs are up; that is what tells them from bicep curls. In the weighted crunches
+  the shins are up, or they look like the weighted sit-ups. In the band Russian twists the legs lie flat, so the band shows on both sides.
 - No exercises that are too easy to be one: the owner had step touch and overhead arm claps removed. Arm circles, good mornings and standing side
   crunches stay: they are a little rest in a long workout.
 - Two kinds of exercise bands, both closed loops: the short one goes around the legs, the long one (what the owner has and means by "bands") is stood on, for
   exercises as with weights. Pull-aparts and pull-downs need the long one.
 - The seven short band exercises follow Sworkit's videos (`resistance-loop-...`, `no-moneys`). `band` in `body.py` draws two strands, or it looks like a stick; in the hands, the hands are on top.
   Left out, because Work It has them without a band: donkey kicks, fire hydrants, hip raises and side leg lifts.
-- The 14 long band exercises follow Sworkit's `resistance-band-...` videos (a tube with handles there) and free-exercise-db's photos. None needs a door or
+- The long band exercises follow Sworkit's `resistance-band-...` videos (a tube with handles there) and free-exercise-db's photos. None needs a door or
   a hook. From the front, the closed loop shows: a line from hand to hand, or two strands at each side. From the side, it is one line.
   The owner's corrections: hands wide apart in the shoulder press; in the bent-over row, the legs almost straight, the hips far back and the body
   tilted well forward, but less than with dumbbells (too upright looked hunched); in the front squats the band goes around the outside of the legs. Names start with "Band", as many are there with dumbbells too.
-- The eleven kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
+- The kettlebell exercises have one kettlebell each. They follow Sworkit's videos (`kettlebell-...`), except thrusters and sumo squats (from free-exercise-db's photos), which it doesn't have. `kettle` in `body.py` draws it: always with
   its handle seen from the front, so it is easy to recognize. In thrusters and sit-ups the ball is up. In the swings it goes back between the legs
   (`through` in `body.py`: the near leg is in front of it); in single leg deadlifts it hangs in front of the leg, never over it (the owner's corrections).
 - Custom workouts (Work It): an "Add custom workout" button on the settings page, as
@@ -234,7 +239,7 @@ The files named here are in `shared/c` and `shared/js`.
 1. **Figures**: `tools/export-figures.py` samples each exercise 16 times a
    second and makes a Pebble Draw Command sequence, which the watch's own code
    draws. They are not GIFs or bitmaps. The files (`shared/figures/`) are packed: the 18 of the
-   7-Minute Workouts take 32 KB instead of 149 KB, and all 120 take 146 KB. `pack` in `export-figures.py` describes the format, and
+   7-Minute Workouts take 32 KB instead of 149 KB, and all 131 take 162 KB. `pack` in `export-figures.py` describes the format, and
    `prv_unpack` in `figure.c` turns a file back into the sequence in memory. The SDK has no
    function for a sequence in memory, but its layout is the same as in a .pdc file after the first
    8 bytes.

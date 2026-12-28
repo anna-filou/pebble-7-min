@@ -1,7 +1,7 @@
 {
   "name": "work-it",
   "author": "PET Projects",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "keywords": [
     "pebble-app"
   ],
@@ -674,6 +674,61 @@
           "type": "raw",
           "name": "FIGURE_WEIGHTED_RUSSIAN_TWISTS",
           "file": "figures/weighted_russian_twists.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_LUNGES",
+          "file": "figures/weighted_lunges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_SIDE_LUNGES",
+          "file": "figures/weighted_side_lunges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_CALF_RAISES",
+          "file": "figures/weighted_calf_raises.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_GLUTE_BRIDGES",
+          "file": "figures/weighted_glute_bridges.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_CRUNCHES",
+          "file": "figures/weighted_crunches.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_WEIGHTED_SIDE_BENDS",
+          "file": "figures/weighted_side_bends.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_HAMMER_CURLS",
+          "file": "figures/hammer_curls.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_PUSH_PRESS",
+          "file": "figures/push_press.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_ONE_ARM_CURL",
+          "file": "figures/one_arm_curl.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_SIDE_BENDS",
+          "file": "figures/band_side_bends.bin"
+        },
+        {
+          "type": "raw",
+          "name": "FIGURE_BAND_RUSSIAN_TWISTS",
+          "file": "figures/band_russian_twists.bin"
         }
       ]
     }

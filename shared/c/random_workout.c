@@ -1,12 +1,11 @@
 #include "random_workout.h"
 
-#include <stdbool.h>
 #include <stdlib.h>
 
 #include "exercise_list.h"
 
 typedef struct {
-  bool sides;
+  unsigned char sides;
   unsigned char type;
   unsigned char equipment;
 } Choice;
@@ -56,7 +55,7 @@ static int prv_count_fitting(WorkoutType type, int equipment) {
   return count;
 }
 
-void random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
+int random_workout_choose(WorkoutType type, int equipment, int count, RandomStep *steps) {
   unsigned char times[CHOICE_COUNT];  // how often each has been used
   int last[CHOICE_COUNT];             // the step where it was used last
   for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -69,7 +68,9 @@ void random_workout_choose(WorkoutType type, int equipment, int count, RandomSte
   }
 
   int turn = rand() % 4;
-  for (int at = 0; at < count;) {
+  int at = 0;
+  int used = 0;  // the time, in exercises
+  while (used < count && at < MAX_RANDOM_STEPS) {
     int now = type;
     if (type == FULL_BODY) {
       do {
@@ -78,7 +79,8 @@ void random_workout_choose(WorkoutType type, int equipment, int count, RandomSte
     }
     // At the end, there may be no room for both sides.
     #define POSSIBLE(i) (s_choices[i].type == now && prv_fits(i, equipment) && \
-                         (!s_choices[i].sides || at + 2 <= count))
+                         (s_choices[i].sides == ONE_SIDE || at + 2 <= MAX_RANDOM_STEPS) && \
+                         (s_choices[i].sides != TWO_SIDES || used + 2 <= count))
 
     int fewest = 255;
     for (int i = 0; i < CHOICE_COUNT; i++) {
@@ -97,12 +99,15 @@ void random_workout_choose(WorkoutType type, int equipment, int count, RandomSte
     }
     #undef POSSIBLE
 
-    const bool sides = s_choices[chosen].sides;
-    steps[at++] = (RandomStep) { chosen, sides ? SIDE_LEFT : SIDE_NONE };
-    if (sides) {
-      steps[at++] = (RandomStep) { chosen, SIDE_RIGHT };
+    const Sides sides = s_choices[chosen].sides;
+    const bool half = sides == TWO_HALVES;
+    steps[at++] = (RandomStep) { chosen, sides == ONE_SIDE ? SIDE_NONE : SIDE_LEFT, half };
+    if (sides != ONE_SIDE) {
+      steps[at++] = (RandomStep) { chosen, SIDE_RIGHT, half };
     }
+    used += sides == TWO_SIDES ? 2 : 1;
     times[chosen]++;
     last[chosen] = at - 1;
   }
+  return at;
 }

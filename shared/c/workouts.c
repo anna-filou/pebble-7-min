@@ -263,8 +263,9 @@ int workouts_random_minutes(void) {
 
 static int prv_choose_exercises(Exercise *exercises) {
   static RandomStep steps[MAX_RANDOM_STEPS];  // too large for the stack
-  const int most = random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest);
-  random_workout_choose(s_random_type, s_equipment, most, steps);
+  const int most = random_workout_choose(
+      s_random_type, s_equipment,
+      random_workout_count(s_random_minutes, s_durations.exercise, s_durations.rest), steps);
   // Long rests take time too, so it ends at the exercise that comes closest to the minutes.
   int count = 0;
   int least_off = 60 * s_random_minutes;
@@ -272,7 +273,7 @@ static int prv_choose_exercises(Exercise *exercises) {
   int done;
   for (int i = 0; i < most; i++) {
     prv_set_known(&exercises[i], steps[i].id, steps[i].side);
-    exercises[i].seconds = s_durations.exercise;
+    exercises[i].seconds = s_durations.exercise / (steps[i].half ? 2 : 1);
     prv_mark_long_rest(&exercises[i], i > 0 ? &exercises[i - 1] : NULL, &done);
     seconds += exercises[i].seconds + (i > 0 ? workouts_rest_before(&exercises[i]) : 0);
     const int off = abs(60 * s_random_minutes - seconds);

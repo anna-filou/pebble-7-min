@@ -120,5 +120,16 @@ module.exports = [
   { name: 'Band lunges', sides: true },
   { name: 'Band deadlifts', sides: false },
   { name: 'Band good mornings', sides: false },
-  { name: 'Weighted Russian twists', sides: false }
+  { name: 'Weighted Russian twists', sides: false },
+  { name: 'Weighted lunges', sides: false },
+  { name: 'Weighted side lunges', sides: false },
+  { name: 'Weighted calf raises', sides: false },
+  { name: 'Weighted glute bridges', sides: false },
+  { name: 'Weighted crunches', sides: false },
+  { name: 'Weighted side bends', sides: true },
+  { name: 'Hammer curls', sides: false },
+  { name: 'Push press', sides: false },
+  { name: 'One-arm curl', sides: true },
+  { name: 'Band side bends', sides: true },
+  { name: 'Band Russian twists', sides: false }
 ];

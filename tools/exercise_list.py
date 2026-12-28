@@ -150,4 +150,15 @@ MORE=[
     ('Band good mornings','LOWER_BODY','long_band'),
 
     ('Weighted Russian twists','CORE','dumbbells kettlebell'),
+    ('Weighted lunges','LOWER_BODY','dumbbells kettlebell'),
+    ('Weighted side lunges','LOWER_BODY','dumbbells kettlebell'),
+    ('Weighted calf raises','LOWER_BODY','dumbbells kettlebell'),
+    ('Weighted glute bridges','LOWER_BODY','dumbbells kettlebell'),
+    ('Weighted crunches','CORE','dumbbells kettlebell'),
+    ('Weighted side bends','CORE','sides dumbbells kettlebell'),
+    ('Hammer curls','UPPER_BODY','dumbbells'),
+    ('Push press','UPPER_BODY','dumbbells'),
+    ('One-arm curl','UPPER_BODY','halves kettlebell'),
+    ('Band side bends','CORE','sides long_band'),
+    ('Band Russian twists','CORE','long_band'),
 ]
